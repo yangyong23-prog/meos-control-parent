@@ -231,7 +231,7 @@ public class OptBatchUploader<T> {
                 T item;
                 try {
                     item = mapper.readValue(line, type);
-                } catch (IOException e) {
+                } catch (tools.jackson.core.JacksonException e) {
                     // 无法解析的行同样按毒消息处理，不能让它中断整轮重放
                     deadLine(line);
                     continue;

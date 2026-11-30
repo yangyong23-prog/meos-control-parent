@@ -90,7 +90,7 @@ final class OptSubscribePoints {
                         add(out, current, item.asText());
                     }
                 }
-            } else if (v.isContainerNode()) {
+            } else if (v.isContainer()) {
                 walk(v, current, out);
             }
         }

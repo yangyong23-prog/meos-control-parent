@@ -44,14 +44,14 @@ public class FlywayBasicDatasourceConfiguration implements InitializingBean, Log
         ClassicConfiguration configuration = (ClassicConfiguration) flyway.getConfiguration();
         configuration.setLocations(new Location("classpath:db/flyway/meos_control_common"));
         configuration.setDefaultSchema(BASIC_DATASOURCE_NAME);
-        configuration.setSchemas(BASIC_DATASOURCE_NAME);
+        configuration.setSchemas(new String[]{BASIC_DATASOURCE_NAME});
         // 为了保证执行手动验证文件逻辑和自动验证文件逻辑一致, 强制指定为[true]
-        configuration.setIgnorePendingMigrations(true);
+        configuration.setIgnoreMigrationPatterns("*:pending");
         // 避免重复验证, 强制指定为[false]
         configuration.setValidateOnMigrate(false);
         Flyway newFlyway = Flyway.configure().configuration(new ClassicConfiguration(configuration)).load();
         ValidateResult validateResult = newFlyway.validateWithResult();
-        if (!validateResult.validationSuccessful && !configuration.isCleanOnValidationError()) {
+        if (!validateResult.validationSuccessful) {
             if (CollectionUtils.isNotEmpty(validateResult.invalidMigrations)) {
                 for (ValidateOutput invalidMigration : validateResult.invalidMigrations) {
                     LogExecutor.instance().error(log, LOG_TAG, "文件验证失败", Arrays.asList(
@@ -61,7 +61,7 @@ public class FlywayBasicDatasourceConfiguration implements InitializingBean, Log
                     ));
                 }
             }
-            throw new FlywayValidateException(validateResult.errorDetails);
+            throw new FlywayValidateException(validateResult.errorDetails, validateResult.getAllErrorMessages());
         }
         MigrateResult migrateResult = newFlyway.migrate();
         logInstance().info("Flyway执行完毕", Pair.of("migrateResult", JSONObject.toJSONString(migrateResult)));

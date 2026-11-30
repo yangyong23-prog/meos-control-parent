@@ -1,8 +1,7 @@
 package com.persagy.apccontrol.websocket;
 
 import com.google.common.collect.Sets;
-import io.netty.channel.ChannelId;
-import org.yeauty.pojo.Session;
+import org.springframework.web.socket.WebSocketSession;
 
 import java.util.Collections;
 import java.util.Map;
@@ -22,7 +21,7 @@ public class WSClientCache {
     /**
      * 关联关系
      */
-    private static final Map<ChannelId, WSClient> MAPPING = new ConcurrentHashMap<>();
+    private static final Map<String, WSClient> MAPPING = new ConcurrentHashMap<>();
 
     /**
      * 更具项目ID获取所有WSClient
@@ -49,11 +48,13 @@ public class WSClientCache {
      * 注销客户端
      *
      * @param projectId 项目ID
-     * @param session   {@link Session}
+     * @param session   {@link WebSocketSession}
      */
-    public static void cancel(String projectId, Session session) {
-        WSClient client = MAPPING.remove(session.id());
-        CLIENTS.computeIfAbsent(projectId, e -> Sets.newConcurrentHashSet()).remove(client);
+    public static void cancel(String projectId, WebSocketSession session) {
+        WSClient client = MAPPING.remove(session.getId());
+        if (client != null && projectId != null) {
+            CLIENTS.computeIfAbsent(projectId, e -> Sets.newConcurrentHashSet()).remove(client);
+        }
     }
 
     /**
@@ -63,7 +64,7 @@ public class WSClientCache {
         for (Set<WSClient> clients : CLIENTS.values()) {
             for (WSClient client : clients) {
                 String projectId = client.getProjectId();
-                Session session = client.getSession();
+                WebSocketSession session = client.getSession();
 
                 if (!session.isOpen()) {
                     cancel(projectId, session);

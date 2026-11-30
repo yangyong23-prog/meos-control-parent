@@ -29,9 +29,10 @@ import java.util.function.LongSupplier;
 public class OptTwinWriteLedger {
 
     public static final String KEY_PREFIX = "apc:twinWrite:";
-    private static final ObjectMapper MAPPER = new ObjectMapper()
-            .configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true)
-            .findAndRegisterModules();
+    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builder()
+            .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
+            .enable(tools.jackson.databind.cfg.DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
+            .build();
     private static final String[] IDENTITY_FIELDS = {"objectId", "classCode", "paramCode", "infoCode"};
 
     private final OptRealtimeStore store;

@@ -1,11 +1,14 @@
 package com.persagy.apccontrol.websocket;
 
 import com.persagy.apccontrol.basic.model.enumtype.FunctionTypeEnum;
-import io.netty.channel.ChannelId;
 import lombok.Getter;
 import org.springframework.util.Assert;
-import org.yeauty.pojo.Session;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.util.Objects;
 
 /**
@@ -17,20 +20,25 @@ import java.util.Objects;
 @Getter
 public class WSClient {
 
+    /** 单个客户端发送超时（毫秒）与缓冲上限（字节），超出后关闭该会话 */
+    private static final int SEND_TIME_LIMIT_MS = 10_000;
+    private static final int BUFFER_SIZE_LIMIT = 4 * 1024 * 1024;
+
     private final String projectId;
 
     private final FunctionTypeEnum functionType;
 
-    private final ChannelId channelId;
+    private final String channelId;
 
-    private final Session session;
+    private final WebSocketSession session;
 
 
-    public WSClient(String projectId, FunctionTypeEnum functionType, Session session) {
+    public WSClient(String projectId, FunctionTypeEnum functionType, WebSocketSession session) {
         this.projectId = projectId;
         this.functionType = functionType;
-        this.channelId = session.id();
-        this.session = session;
+        this.channelId = session.getId();
+        // 推送来自多个线程，WebSocketSession 本身不支持并发发送
+        this.session = new ConcurrentWebSocketSessionDecorator(session, SEND_TIME_LIMIT_MS, BUFFER_SIZE_LIMIT);
     }
 
     /**
@@ -38,7 +46,11 @@ public class WSClient {
      */
     public void send(String message) {
         Assert.notNull(message, "message cat not be null");
-        session.sendText(message);
+        try {
+            session.sendMessage(new TextMessage(message));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     @Override

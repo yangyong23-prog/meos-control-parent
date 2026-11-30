@@ -20,7 +20,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.jackson.JsonComponentModule;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -37,7 +36,6 @@ public class LightingStatisticsServiceImpl implements LightingStatisticsService 
 
     private final LightingService lightingService;
     private final Executor executor;
-    private final JsonComponentModule jsonComponentModule;
 
     @Override
     public StatisticsVO getLightingStatistics(StatisticsTypeEnum type) {

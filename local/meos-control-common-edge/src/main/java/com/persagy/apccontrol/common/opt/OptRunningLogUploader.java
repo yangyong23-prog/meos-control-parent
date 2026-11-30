@@ -40,7 +40,7 @@ public class OptRunningLogUploader {
                         paasDatatransferClient.sendDataToKafka(part);
                     }
                 },
-                capacity, PaasDataCacheVo.MAX_LIMIT, Paths.get(spoolFile), spoolMaxBytes, objectMapper.copy())
+                capacity, PaasDataCacheVo.MAX_LIMIT, Paths.get(spoolFile), spoolMaxBytes, objectMapper)
                 .start();
     }
 

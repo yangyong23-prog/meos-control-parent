@@ -71,7 +71,6 @@ spring:
     target: 'latest'
     # 当检验失败时是否调用 [clean] 指令, 默认值为 [false]
     # Warning: [clean] 指令将会清空数据库重头执行迁移
-    clean-on-validation-error: false
     # 是否禁用Clean指令, 默认值为 [true]
     clean-disabled: true
     # 运行基线迁移时的版本号, 默认值为 [1]

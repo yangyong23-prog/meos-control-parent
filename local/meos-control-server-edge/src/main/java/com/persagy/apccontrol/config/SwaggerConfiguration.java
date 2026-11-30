@@ -3,10 +3,10 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import io.swagger.v3.oas.models.parameters.HeaderParameter;
-import org.springdoc.core.GroupedOpenApi;
+import org.springdoc.core.models.GroupedOpenApi;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.context.annotation.Bean;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * Swagger配置
