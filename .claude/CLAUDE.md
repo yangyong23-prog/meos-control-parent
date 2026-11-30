@@ -129,7 +129,7 @@ mapper.selectBatchIds(ids); // ✅ CORRECT — batch query
 ## 配置
 
 - 应用通过 `bootstrap.yml` 从 Nacos 读取配置
-- 共享配置: `x-common.yml`
+- 共享配置: 边缘端 `x-common-edge.yml`（bootstrap 中 `${persagy.nacos.shared-config:x-common-edge.yml}`，x-common.yml 按规划下线）；saas 端仍为 `x-common.yml`
 - 本地 profile: `application-local.yml`
 
 ---

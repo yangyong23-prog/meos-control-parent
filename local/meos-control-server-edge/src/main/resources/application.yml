@@ -1,7 +1,7 @@
 # 引擎图标host,需要修改为对应环境host
-system.legend.icon.host: ${external-url.paas.paas-filetransfer.service}/downloadFromDB/
+system.legend.icon.host: ${external-url.paas.paas-filetransfer.service:}/downloadFromDB/
 # minio的图标host
-edge.graph.pic.host: ${external-url.paas.paas-datatransfer.service}/downloadFile?fileURL=${minio.url}
+edge.graph.pic.host: ${external-url.paas.paas-datatransfer.service:}/downloadFile?fileURL=${minio.url:}
 
 # 边缘端异常事件服务
 persagy.serviceName.exp: yiheng-server-edge
