@@ -80,6 +80,10 @@ spring:
       server-addr: ${persagy.nacos.ip}:${persagy.nacos.port}
       config:
         enabled: true
+        # 原 bootstrap 方式下 Nacos 配置优先级高于 jar 内的 application-{profile}.yml；
+        # config import 默认（local）会被 jar 内 profile 文件的默认值盖住（如 paas.mqtt.auth-type），
+        # remote 让 Nacos 按 profile 级别参与排序，恢复"Nacos 覆盖 jar 默认值"的旧行为
+        preference: remote
         file-extension: yml
         namespace: ${persagy.nacos.namespace}
         group: ${persagy.nacos.group}
