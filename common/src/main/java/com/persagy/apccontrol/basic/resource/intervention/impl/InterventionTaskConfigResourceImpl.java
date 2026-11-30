@@ -19,7 +19,6 @@ import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.validate.utility.annotation.jsr.NonNull;
 import org.apache.commons.collections4.IterableUtils;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
@@ -39,7 +38,7 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
         implements InterventionTaskConfigResource {
 
     @Override
-    public List<InterventionTaskConfig> queryList(@NonNull RunningMonitorTypeEnum runningMonitorType,
+    public List<InterventionTaskConfig> queryList(@org.jspecify.annotations.NonNull RunningMonitorTypeEnum runningMonitorType,
                                                   RunningMonitorSecondTypeEnum runningMonitorSecondType,
                                                   DemandInstanceTypeEnum demandInstanceType,
                                                   Collection<String> instanceIds,
@@ -76,7 +75,7 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
     }
 
     @Override
-    public List<InterventionTaskConfigVO> queryListByVO(@NonNull RunningMonitorTypeEnum runningMonitorType,
+    public List<InterventionTaskConfigVO> queryListByVO(@org.jspecify.annotations.NonNull RunningMonitorTypeEnum runningMonitorType,
                                                         RunningMonitorSecondTypeEnum RunningMonitorSecondType,
                                                         @Nullable DemandInstanceTypeEnum DemandInstanceType,
                                                         @NonNull Collection<String> instanceIds,
@@ -87,7 +86,7 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
 
     @Override
     public InterventionTaskConfigVO listByTaskId(
-            @NonNull RunningMonitorTypeEnum runningMonitorType,
+            @org.jspecify.annotations.NonNull RunningMonitorTypeEnum runningMonitorType,
             @Nullable RunningMonitorSecondTypeEnum runningMonitorSecondType,
             @NonNull Long taskId) {
         List<InterventionTaskConfig> configs = this.lambdaQuery()
@@ -110,7 +109,7 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
     }
 
     @Override
-    public List<InterventionTaskConfigVO> queryListByTime(@NonNull RunningMonitorTypeEnum runningMonitorType,
+    public List<InterventionTaskConfigVO> queryListByTime(@org.jspecify.annotations.NonNull RunningMonitorTypeEnum runningMonitorType,
                                                           RunningMonitorSecondTypeEnum runningMonitorSecondType,
                                                           @NonNull LocalDateTime taskTime) {
 
@@ -153,11 +152,11 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
     }
 
     @Override
-    public List<InterventionTaskConfig> queryListByTypeAndInstanceIds(@NonNull RunningMonitorTypeEnum runningMonitorType,
+    public List<InterventionTaskConfig> queryListByTypeAndInstanceIds(@org.jspecify.annotations.NonNull RunningMonitorTypeEnum runningMonitorType,
                                                                       @Nullable RunningMonitorSecondTypeEnum runningMonitorSecondType,
-                                                                      @NonNull InterventionTaskConfigDataTypeEnum type,
+                                                                      @org.jspecify.annotations.NonNull InterventionTaskConfigDataTypeEnum type,
                                                                       @Nullable InterventionInstanceTypeEnum instanceType,
-                                                                      @NonNull Collection<String> instanceIds) {
+                                                                      @org.jspecify.annotations.NonNull Collection<String> instanceIds) {
         return this.lambdaQuery()
                 .eq(InterventionTaskConfig::getProjectId, ContextUtil.getProjectId())
                 .eq(InterventionTaskConfig::getRunningMonitorType, runningMonitorType)

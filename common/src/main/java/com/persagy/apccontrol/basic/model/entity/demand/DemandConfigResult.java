@@ -53,7 +53,7 @@ public class DemandConfigResult extends BaseAssignIdDO implements Serializable {
     /**
      * 最终合并后的配置JSON
      */
-    @TableField(value = "final_config_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "final_config_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JsonNode finalConfigJson;
 
     /**
@@ -71,7 +71,7 @@ public class DemandConfigResult extends BaseAssignIdDO implements Serializable {
     /**
      * 从自身到项目的继承链路JSON
      */
-    @TableField(value = "inherit_instances_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "inherit_instances_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JsonNode inheritInstancesJson;
 
     /**

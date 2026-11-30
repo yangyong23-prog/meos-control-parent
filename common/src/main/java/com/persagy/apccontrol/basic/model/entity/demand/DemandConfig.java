@@ -63,7 +63,7 @@ public class DemandConfig extends BaseAssignIdDO implements Serializable {
     /**
      * 配置数据
      */
-    @TableField(value = "config_data", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "config_data", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JsonNode configData;
 
     /**

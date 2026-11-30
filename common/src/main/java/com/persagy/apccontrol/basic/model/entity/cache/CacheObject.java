@@ -76,7 +76,7 @@ public class CacheObject extends BaseInputIdDO implements Serializable {
      *
      * @since v7.260701.0
      */
-    @TableField(value = "floor_id", updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "floor_id", updateStrategy = FieldStrategy.ALWAYS)
     private String floorId;
 
     /**
@@ -84,7 +84,7 @@ public class CacheObject extends BaseInputIdDO implements Serializable {
      *
      * @since v7.260701.0
      */
-    @TableField(value = "building_id", updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "building_id", updateStrategy = FieldStrategy.ALWAYS)
     private String buildingId;
 
     /**
@@ -94,7 +94,7 @@ public class CacheObject extends BaseInputIdDO implements Serializable {
      *
      * @since v7.260701.0
      */
-    @TableField(value = "monitoring_surveillance_status", updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "monitoring_surveillance_status", updateStrategy = FieldStrategy.ALWAYS)
     private String monitoringSurveillanceStatus;
 
     /**
@@ -102,6 +102,6 @@ public class CacheObject extends BaseInputIdDO implements Serializable {
      *
      * @since v7.260701.0
      */
-    @TableField(value = "object_data", updateStrategy = FieldStrategy.IGNORED)
+    @TableField(value = "object_data", updateStrategy = FieldStrategy.ALWAYS)
     private String objectData;
 }

@@ -1,7 +1,8 @@
 package com.persagy.apccontrol.basic.model.entity;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import cn.afterturn.easypoi.excel.annotation.Excel;
+import org.apache.fesod.sheet.annotation.ExcelIgnoreUnannotated;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
 import com.persagy.apccontrol.basic.utils.JSON;
@@ -25,6 +26,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
+@ExcelIgnoreUnannotated
 @Data
 @EqualsAndHashCode(callSuper = true)
 @TableName(value = "rc_running_log", autoResultMap = true)
@@ -47,7 +49,7 @@ public class RcRunningLog extends SynDTO {
     /**
      * 对象名称
      */
-    @Excel(name = "操作对象", orderNum = "4")
+    @ExcelProperty(value = "操作对象", order = 4)
     private String objectName;
     /**
      * 对象类型
@@ -74,7 +76,7 @@ public class RcRunningLog extends SynDTO {
     private RunningLogCategoryEnum thirdLevelCategory;
 
     @TableField(exist = false)
-    @Excel(name = "日志分类", orderNum = "1")
+    @ExcelProperty(value = "日志分类", order = 1)
     private String logCategory;
 
     /**
@@ -86,7 +88,7 @@ public class RcRunningLog extends SynDTO {
      * 日志标识1,人工/2:自动
      */
     @TableField(exist = false)
-    @Excel(name = "日志标识", orderNum = "2")
+    @ExcelProperty(value = "日志标识", order = 2)
     private String logType;
     /**
      * 关键字
@@ -99,7 +101,7 @@ public class RcRunningLog extends SynDTO {
     @TableField(typeHandler = FastjsonTypeHandler.class)
     private RunningLogContentDto content;
 
-    @Excel(name = "操作内容", orderNum = "5")
+    @ExcelProperty(value = "操作内容", order = 5)
     @TableField(exist = false)
     private String contentDetail;
 
@@ -112,7 +114,7 @@ public class RcRunningLog extends SynDTO {
     /**
      * 生效开始时间
      */
-    @Excel(name = "生效时间", orderNum = "6")
+    @ExcelProperty(value = "生效时间", order = 6)
     @TableField(exist = false)
     private String effectTime;
 
@@ -131,13 +133,13 @@ public class RcRunningLog extends SynDTO {
     /**
      * 调整原因
      */
-    @Excel(name = "操作原因", orderNum = "7")
+    @ExcelProperty(value = "操作原因", order = 7)
     private String reason;
 
     /**
      * 操作人
      */
-    @Excel(name = "操作人", orderNum = "3")
+    @ExcelProperty(value = "操作人", order = 3)
     private String createUser;
 
     /**
@@ -146,7 +148,7 @@ public class RcRunningLog extends SynDTO {
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd HH:mm:ss")
     private LocalDateTime createTime;
 
-    @Excel(name = "操作时间")
+    @ExcelProperty(value = "操作时间", order = 0)
     @TableField(exist = false)
     private String logTime;
 

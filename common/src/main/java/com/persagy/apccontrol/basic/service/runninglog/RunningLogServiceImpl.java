@@ -1,8 +1,7 @@
 package com.persagy.apccontrol.basic.service.runninglog;
-import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import cn.afterturn.easypoi.excel.ExcelExportUtil;
-import cn.afterturn.easypoi.excel.entity.ExportParams;
+import com.persagy.apccontrol.basic.utils.ExcelGenerate;import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
+
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.IdUtil;
 import com.persagy.apccontrol.basic.utils.JSON;
@@ -33,7 +32,6 @@ import org.apache.poi.ss.usermodel.Workbook;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
@@ -233,7 +231,7 @@ public class RunningLogServiceImpl implements RunningLogService {
             });
         }
         String fileName = LocaleMessageUtil.getMessage("key_2f264796a74a460292841a17f0f7105c");
-        Workbook workbook = ExcelExportUtil.exportExcel(new ExportParams(null, fileName), RcRunningLog.class, dataList);
+        Workbook workbook = ExcelGenerate.toWorkbook(RcRunningLog.class, dataList, fileName);
         String fileKey = downFileService.handlerDownLoadByWorkbook(workbook, fileName);
         return fileKey;
     }

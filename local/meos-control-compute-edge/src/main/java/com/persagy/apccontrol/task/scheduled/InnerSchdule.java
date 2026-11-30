@@ -25,8 +25,6 @@ import com.persagy.apccontrol.basic.model.enumtype.ShellConfigSceneEnum;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdClassCodeEnum;
 import com.persagy.apccontrol.basic.outside.feign.service.DtpTwinClientService;
 import com.persagy.apccontrol.basic.service.BizDtpRwdService;
-import com.persagy.apccontrol.basic.outside.feign.service.DtpTwinClientService;
-import com.persagy.apccontrol.basic.service.BizDtpRwdService;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.util.json.JsonUtils;

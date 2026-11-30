@@ -1,7 +1,8 @@
 package com.persagy.apccontrol.basic.model.vo.log;
 
 
-import cn.afterturn.easypoi.excel.annotation.Excel;
+import org.apache.fesod.sheet.annotation.ExcelIgnoreUnannotated;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
 import com.baomidou.mybatisplus.annotation.TableField;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
@@ -9,36 +10,37 @@ import lombok.Data;
 /**
  * 运行日志VO
  */
+@ExcelIgnoreUnannotated
 @Data
 public class RunningLogDownloadVO {
     
     @TableField(exist = false)
-    @Excel(name = "日志分类", orderNum = "1")
+    @ExcelProperty(value = "日志分类", order = 1)
     private String logCategory;
     
-    @Excel(name = "日志标识", orderNum = "2")
+    @ExcelProperty(value = "日志标识", order = 2)
     private String logType;
     
     @Schema(description = "操作人名称(默认'系统')")
-    @Excel(name = "操作人", orderNum = "3")
+    @ExcelProperty(value = "操作人", order = 3)
     private String createUser;
     
     @Schema(description = "操作对象名称")
-    @Excel(name = "操作对象", orderNum = "4")
+    @ExcelProperty(value = "操作对象", order = 4)
     private String objectName;
     
     @Schema(description = "操作内容")
-    @Excel(name = "操作内容", orderNum = "5")
+    @ExcelProperty(value = "操作内容", order = 5)
     private String contentDesc;
     
-    @Excel(name = "生效时间", orderNum = "6")
+    @ExcelProperty(value = "生效时间", order = 6)
     @TableField(exist = false)
     private String effectTime;
     
-    @Excel(name = "操作原因", orderNum = "7")
+    @ExcelProperty(value = "操作原因", order = 7)
     private String reason;
     
-    @Excel(name = "操作时间")
+    @ExcelProperty(value = "操作时间", order = 0)
     @TableField(exist = false)
     private String logTime;
     

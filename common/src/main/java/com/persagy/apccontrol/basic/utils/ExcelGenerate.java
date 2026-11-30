@@ -2,6 +2,7 @@ package com.persagy.apccontrol.basic.utils;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 
+import org.apache.fesod.sheet.FesodSheet;
 import org.apache.fesod.sheet.write.metadata.style.WriteCellStyle;
 import org.apache.fesod.sheet.write.metadata.style.WriteFont;
 import org.apache.fesod.sheet.write.style.HorizontalCellStyleStrategy;
@@ -10,6 +11,13 @@ import org.apache.poi.ss.usermodel.BorderStyle;
 import org.apache.poi.ss.usermodel.HorizontalAlignment;
 import org.apache.poi.ss.usermodel.IndexedColors;
 import org.apache.poi.ss.usermodel.VerticalAlignment;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.List;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -131,5 +139,26 @@ public class ExcelGenerate {
      */
     public static String formatExcelStr(String value) {
         return Objects.nonNull(value) ? value : DEFAULT_EMPTY_NUMBER_VALUE;
+    }
+
+    /**
+     * 按 {@code @ExcelProperty} 注解把数据写成单个 sheet 的 Workbook
+     *
+     * <p>替代原 easypoi {@code ExcelExportUtil.exportExcel(new ExportParams(null, sheetName), clazz, data)}，
+     * 调用方仍拿到 POI {@link Workbook}，下载流程不变。
+     *
+     * @param clazz     数据类型（带 fesod 注解）
+     * @param data      数据
+     * @param sheetName sheet 名称
+     * @return Workbook
+     */
+    public static Workbook toWorkbook(Class<?> clazz, List<?> data, String sheetName) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        FesodSheet.write(out, clazz).sheet(sheetName).doWrite(data);
+        try {
+            return new XSSFWorkbook(new ByteArrayInputStream(out.toByteArray()));
+        } catch (IOException e) {
+            throw new IllegalStateException("生成 Excel 失败", e);
+        }
     }
 }

@@ -12,8 +12,8 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.task.TaskExecutionAutoConfiguration;
 import org.springframework.boot.autoconfigure.task.TaskExecutionProperties;
-import org.springframework.boot.task.TaskExecutorBuilder;
-import org.springframework.boot.task.TaskExecutorCustomizer;
+import org.springframework.boot.task.ThreadPoolTaskExecutorBuilder;
+import org.springframework.boot.task.ThreadPoolTaskExecutorCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Primary;
@@ -50,7 +50,7 @@ public class AsyncTaskConfigurer extends AsyncConfigurerSupport {
     @Autowired
     private TaskExecutionProperties properties;
     @Autowired
-    private ObjectProvider<TaskExecutorCustomizer> taskExecutorCustomizers;
+    private ObjectProvider<ThreadPoolTaskExecutorCustomizer> taskExecutorCustomizers;
     @Autowired
     private ObjectProvider<TaskDecorator> taskDecorator;
     
@@ -72,7 +72,7 @@ public class AsyncTaskConfigurer extends AsyncConfigurerSupport {
     }
 
     @Bean
-    public TaskExecutorCustomizer taskExecutorCustomizer() {
+    public ThreadPoolTaskExecutorCustomizer taskExecutorCustomizer() {
         return taskExecutor -> taskExecutor.setRejectedExecutionHandler(REJECTED_EXECUTION_HANDLER);
     }
 
@@ -84,7 +84,7 @@ public class AsyncTaskConfigurer extends AsyncConfigurerSupport {
     @Override
     public Executor getAsyncExecutor() {
         TaskExecutionProperties.Pool pool = properties.getPool();
-        TaskExecutorBuilder builder = new TaskExecutorBuilder();
+        ThreadPoolTaskExecutorBuilder builder = new ThreadPoolTaskExecutorBuilder();
         builder = builder.queueCapacity(pool.getQueueCapacity());
         builder = builder.corePoolSize(pool.getCoreSize());
         builder = builder.maxPoolSize(pool.getMaxSize());

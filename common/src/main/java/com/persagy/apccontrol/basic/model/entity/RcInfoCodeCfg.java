@@ -70,13 +70,13 @@ public class RcInfoCodeCfg {
     /**
      * 信息点别名
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String aliasName;
 
     /**
      * 缩略名称，后端不处理，前端自行处理
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String abbreviationName;
 
     /**
@@ -89,13 +89,13 @@ public class RcInfoCodeCfg {
     /**
      * 信息点合并编码
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String mergeCode;
 
     /**
      * 信息点合并名称
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String mergeName;
 
     /**
@@ -106,13 +106,13 @@ public class RcInfoCodeCfg {
     /**
      * 单位名称
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private String unit;
 
     /**
      * 换算系数。页面展示的数值=采集数据*换算系数
      */
-    @TableField(updateStrategy = FieldStrategy.IGNORED)
+    @TableField(updateStrategy = FieldStrategy.ALWAYS)
     private BigDecimal scale;
 
     /**

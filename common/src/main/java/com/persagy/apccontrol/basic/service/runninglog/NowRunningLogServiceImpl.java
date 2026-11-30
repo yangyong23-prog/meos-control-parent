@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.service.runninglog;
 
-import cn.afterturn.easypoi.excel.ExcelExportUtil;
-import cn.afterturn.easypoi.excel.entity.ExportParams;
+import com.persagy.apccontrol.basic.utils.ExcelGenerate;
 import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.google.common.collect.Sets;
@@ -117,8 +116,7 @@ public class NowRunningLogServiceImpl implements NowRunningLogService {
         });
         
         String fileName = LocaleMessageUtil.getMessage("key_2f264796a74a460292841a17f0f7105c");
-        Workbook workbook = ExcelExportUtil.exportExcel(new ExportParams(null, fileName), RunningLogDownloadVO.class,
-                voList);
+        Workbook workbook = ExcelGenerate.toWorkbook(RunningLogDownloadVO.class, voList, fileName);
         return downFileService.handlerDownLoadByWorkbook(workbook, fileName);
     }
     

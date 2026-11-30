@@ -1116,7 +1116,7 @@ public class RunAnalysisServiceImpl implements RunAnalysisService {
      * @return {@link List }<{@link AnalysisDataTreeVO.ObjectInfo }>
      */
     private List<AnalysisDataTreeVO.ObjectInfo> buildObjectInfoList(@NonNull List<String> classCodeList, @NonNull Map<String, List<DtpRwdObjectDTO>> rwdObjectClassCodeMap,
-                                                                    @org.jetbrains.annotations.Nullable JSONObject classCodeConditionMap, Map<String, Map<String, Set<String>>> classCodeObjectIdInfoCodesMap,
+                                                                    @org.jspecify.annotations.Nullable JSONObject classCodeConditionMap, Map<String, Map<String, Set<String>>> classCodeObjectIdInfoCodesMap,
                                                                     String infoCode) {
         List<AnalysisDataTreeVO.ObjectInfo> resultList = new ArrayList<>();
         classCodeList.forEach(classCode -> {
