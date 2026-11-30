@@ -216,6 +216,8 @@
                     <encoding>${project.build.sourceEncoding}</encoding>
                     <!-- 允许参数配置 -->
                     <parameters>true</parameters>
+                    <!-- JDK 23+ 默认不再隐式执行注解处理器，显式开启（Lombok / MapStruct） -->
+                    <proc>full</proc>
                     <compilerArgs>
                         <arg>-Xmaxerrs</arg>
                         <arg>10000</arg>

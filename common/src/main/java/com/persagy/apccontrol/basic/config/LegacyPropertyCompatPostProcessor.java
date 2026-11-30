@@ -17,7 +17,7 @@ import java.util.Map;
  * Nacos 中现有的 {@code spring.redis.*}、{@code spring.datasource.druid.*}、
  * {@code spring.datasource.dynamic.datasource.<primary>.*} 在 Boot 4 下不再生效。
  * 为了升级镜像时不必同步改 Nacos，这里把旧键映射为新键，作为最低优先级的属性源追加：
- * 只要配置了新键（{@code spring.data.redis.*}、{@code spring.datasource.*}、{@code spring.datasource.hikari.*}），新键优先。
+ * 只要配置了新键（{@code spring.data.redis.*}、{@code spring.datasource.*}、{@code spring.datasource.druid.*}），新键优先。
  * Nacos 改为新键后，本类不再产生任何映射。
  */
 public class LegacyPropertyCompatPostProcessor implements EnvironmentPostProcessor, Ordered {
@@ -34,12 +34,8 @@ public class LegacyPropertyCompatPostProcessor implements EnvironmentPostProcess
             {"driver-class-name", "spring.datasource.driver-class-name"},
     };
 
-    private static final String[][] DRUID_POOL = {
-            {"min-idle", "spring.datasource.hikari.minimum-idle"},
-            {"max-active", "spring.datasource.hikari.maximum-pool-size"},
-            {"max-wait", "spring.datasource.hikari.connection-timeout"},
-            {"validation-query", "spring.datasource.hikari.connection-test-query"},
-    };
+    private static final String DYNAMIC_DRUID = "spring.datasource.dynamic.druid.";
+    private static final String DRUID = "spring.datasource.druid.";
 
     @Override
     public void postProcessEnvironment(ConfigurableEnvironment environment, SpringApplication application) {
@@ -78,9 +74,17 @@ public class LegacyPropertyCompatPostProcessor implements EnvironmentPostProcess
                 putIfAbsent(environment, mapped, pair[1], environment.getProperty(prefix + pair[0]));
             }
         }
-        for (String prefix : new String[]{"spring.datasource.dynamic.druid.", "spring.datasource.druid."}) {
-            for (String[] pair : DRUID_POOL) {
-                putIfAbsent(environment, mapped, pair[1], environment.getProperty(prefix + pair[0]));
+        // 连接池由 ys-databases 以 new DruidDataSource() + @ConfigurationProperties("spring.datasource.druid") 创建，
+        // 旧配置的池参数写在 dynamic-datasource 的 spring.datasource.dynamic.druid.* 下，原样平移过去
+        for (PropertySource<?> source : environment.getPropertySources()) {
+            if (!(source instanceof EnumerablePropertySource<?> enumerable) || SOURCE_NAME.equals(source.getName())) {
+                continue;
+            }
+            for (String name : enumerable.getPropertyNames()) {
+                if (name.startsWith(DYNAMIC_DRUID)) {
+                    putIfAbsent(environment, mapped, DRUID + name.substring(DYNAMIC_DRUID.length()),
+                            environment.getProperty(name));
+                }
             }
         }
     }

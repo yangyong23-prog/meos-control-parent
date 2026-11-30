@@ -4,9 +4,11 @@ persagy.db_name.meos_control: meos_control
 spring:
   datasource:
     type: com.alibaba.druid.pool.DruidDataSource
-    url: jdbc:mysql://${mysql.ip}:${mysql.port}/${persagy.db_name.meos_control}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&allowMultiQueries=true&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true
-    username: ${mysql.username}
-    password: ${mysql.password}
+    # 升级后不再使用 dynamic-datasource：现网 Nacos 仍按旧格式写在 spring.datasource.dynamic.datasource.master.*，
+    # 这里优先取旧键，取不到再用 mysql.* 拼接的默认值，保证换镜像时不必改 Nacos。
+    url: ${spring.datasource.dynamic.datasource.master.url:jdbc:mysql://${mysql.ip}:${mysql.port}/${persagy.db_name.meos_control}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&autoReconnect=true&allowMultiQueries=true&zeroDateTimeBehavior=convertToNull&rewriteBatchedStatements=true}
+    username: ${spring.datasource.dynamic.datasource.master.username:${mysql.username}}
+    password: ${spring.datasource.dynamic.datasource.master.password:${mysql.password}}
     # Druid 监控入口由 druid-spring-boot-starter 读取，固定前缀是 spring.datasource.druid。
     # 这些配置不是连接池参数，放到 spring.datasource.dynamic.druid 下不会生效。
     druid:
@@ -43,14 +45,6 @@ spring:
       # aop-patterns: 'com.persagy.apccontrol.*'
     dynamic:
       primary: master
-      datasource:
-        master:
-          type: ${spring.datasource.type}
-          # 默认自动推断；显式声明避免运行环境驱动推断差异。
-          driver-class-name: com.mysql.cj.jdbc.Driver
-          url: ${spring.datasource.url}
-          username: ${spring.datasource.username}
-          password: ${spring.datasource.password}
       # Druid 连接池参数由 dynamic-datasource 3.5.2 读取，前缀是 spring.datasource.dynamic.druid。
       # 如需单独覆盖某个数据源，可放到 spring.datasource.dynamic.datasource.<name>.druid。
       druid:
