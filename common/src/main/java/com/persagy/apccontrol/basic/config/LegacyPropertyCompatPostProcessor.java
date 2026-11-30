@@ -23,6 +23,7 @@ import java.util.Map;
 public class LegacyPropertyCompatPostProcessor implements EnvironmentPostProcessor, Ordered {
 
     static final String SOURCE_NAME = "meosLegacyPropertyCompat";
+    static final String MQTT_SOURCE_NAME = "meosMqttAnonymousCompat";
 
     private static final String REDIS_OLD = "spring.redis.";
     private static final String REDIS_NEW = "spring.data.redis.";
@@ -46,6 +47,31 @@ public class LegacyPropertyCompatPostProcessor implements EnvironmentPostProcess
             environment.getPropertySources().remove(SOURCE_NAME);
             environment.getPropertySources().addLast(new MapPropertySource(SOURCE_NAME, mapped));
         }
+        fixAnonymousMqtt(environment);
+    }
+
+    /**
+     * 现网 Nacos 用 auth-type: USERNAME + 空用户名表示匿名接入（旧框架空用户名不发送）。
+     * ys-mqtt-common 2026.11.1 在 USERNAME 分支无条件发送用户名，空串会被 EMQX 内置库认证拒绝（not_authorized），
+     * 这里在用户名为空时改为 NONE，保持匿名接入语义（以最高优先级覆盖这一个键）。
+     */
+    private static void fixAnonymousMqtt(ConfigurableEnvironment environment) {
+        String authType = firstNonNull(environment.getProperty("paas.mqtt.auth-type"),
+                environment.getProperty("paas.mqtt.authType"));
+        String username = environment.getProperty("paas.mqtt.username");
+        if (!"USERNAME".equalsIgnoreCase(authType == null ? null : authType.trim())
+                || (username != null && !username.isBlank())) {
+            return;
+        }
+        Map<String, Object> override = new LinkedHashMap<>();
+        override.put("paas.mqtt.auth-type", "NONE");
+        override.put("paas.mqtt.authType", "NONE");
+        environment.getPropertySources().remove(MQTT_SOURCE_NAME);
+        environment.getPropertySources().addFirst(new MapPropertySource(MQTT_SOURCE_NAME, override));
+    }
+
+    private static String firstNonNull(String first, String second) {
+        return first != null ? first : second;
     }
 
     private static void mapRedis(ConfigurableEnvironment environment, Map<String, Object> mapped) {

@@ -60,4 +60,24 @@ class LegacyPropertyCompatPostProcessorTest {
         assertThat(environment.getProperty("spring.data.redis.host")).isEqualTo("new");
         assertThat(environment.getProperty("spring.datasource.druid.max-active")).isEqualTo("50");
     }
+
+    @Test
+    void blankUsernameMqttBecomesAnonymous() {
+        Map<String, Object> nacos = new HashMap<>();
+        nacos.put("paas.mqtt.auth-type", "USERNAME");
+        nacos.put("paas.mqtt.username", "");
+        StandardEnvironment environment = environmentOf(nacos);
+
+        assertThat(environment.getProperty("paas.mqtt.auth-type")).isEqualTo("NONE");
+    }
+
+    @Test
+    void mqttWithUsernameUnchanged() {
+        Map<String, Object> nacos = new HashMap<>();
+        nacos.put("paas.mqtt.auth-type", "USERNAME");
+        nacos.put("paas.mqtt.username", "meos");
+        StandardEnvironment environment = environmentOf(nacos);
+
+        assertThat(environment.getProperty("paas.mqtt.auth-type")).isEqualTo("USERNAME");
+    }
 }

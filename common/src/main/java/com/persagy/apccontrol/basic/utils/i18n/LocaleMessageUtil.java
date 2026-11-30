@@ -35,11 +35,13 @@ public class LocaleMessageUtil {
         String language;
         if(Objects.isNull(LocaleContext.getLocaleContext())){
             // 从paas的环境配置中取
-            // ys-cloud 的 LocaleContext 默认为空；Spring 上下文尚未就绪（类静态初始化、单元测试）时退回中文，且不缓存
-            if (SpringUtil.getApplicationContext() == null) {
+            // ys-cloud 的 LocaleContext 默认为空；Spring 上下文尚未就绪或没有 I18nProperties（类静态初始化、单元测试）时退回中文，且不缓存
+            I18nProperties i18nProperties = SpringUtil.getApplicationContext() == null ? null
+                    : SpringUtil.getApplicationContext().getBeanProvider(I18nProperties.class).getIfAvailable();
+            if (i18nProperties == null) {
                 language = Locale.SIMPLIFIED_CHINESE.getLanguage();
             } else {
-                String i18n = SpringUtil.getBean(I18nProperties.class).getI18n();
+                String i18n = i18nProperties.getI18n();
                 final Locale locale = Locale.forLanguageTag(i18n);
                 LocaleContext.setLocaleContext(locale);
                 language = locale.getLanguage();
