@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.sse.strategy.kitchen;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.model.vo.kitchen.KitChenRangeHoodEquipStatisticsVo;
 import com.persagy.apccontrol.basic.service.BizComponent;
 import com.persagy.apccontrol.basic.service.kitchen.KitchenRangeHoodService;

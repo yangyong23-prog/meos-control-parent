@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.service.ai;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.common.model.param.ai.AiDemandConfigQueryParam;
 import com.persagy.apccontrol.common.model.vo.ai.AiDemandConfigVO;

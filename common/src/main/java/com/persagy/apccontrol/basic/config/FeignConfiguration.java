@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.config.cache.provider.redis.RedisCacheTemplate;
 import com.persagy.apccontrol.basic.config.properties.feign.children.FeignRequestStatisticsProperties;
 import com.persagy.apccontrol.basic.outside.feign.decoder.FeignResponseDecoder;

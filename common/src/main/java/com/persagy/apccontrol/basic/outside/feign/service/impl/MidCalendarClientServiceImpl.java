@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.outside.feign.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.StopWatch;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.config.properties.saas.SaasProperties;

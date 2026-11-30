@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.utils.excel;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.framework.common.exception.BusinessException;
@@ -139,7 +139,7 @@ public class ExcelUtils {
      */
     public static JsonNode analyzeValueByJsonNode(
             @NonNull Row row, int cellIndex,
-            @NonNull Consumer<JsonProcessingException> exceptionCallback) {
+            @NonNull Consumer<JacksonException> exceptionCallback) {
         return analyzeValueByJsonNode(row, cellIndex, exceptionCallback, null, null);
     }
 
@@ -157,9 +157,9 @@ public class ExcelUtils {
      */
     public static <T> JsonNode analyzeValueByJsonNode(
             @NonNull Row row, int cellIndex,
-            @NonNull Consumer<JsonProcessingException> exceptionCallback,
+            @NonNull Consumer<JacksonException> exceptionCallback,
             @Nullable Class<T> validClass,
-            @Nullable Consumer<JsonProcessingException> validCallback) {
+            @Nullable Consumer<JacksonException> validCallback) {
         String tackValueLogicString = ExcelUtils.analyzeValueByString(row, cellIndex);
         if (StringUtils.isNotBlank(tackValueLogicString)) {
             ObjectMapper objectMapper = SpringUtil.getBean(ObjectMapper.class);
@@ -170,14 +170,14 @@ public class ExcelUtils {
                 if (Objects.nonNull(validClass)) {
                     try {
                         objectMapper.treeToValue(jsonNode, validClass);
-                    } catch (JsonProcessingException e) {
+                    } catch (JacksonException e) {
                         if (Objects.nonNull(validCallback)) {
                             validCallback.accept(e);
                         }
                     }
                 }
                 return jsonNode;
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 exceptionCallback.accept(e);
             }
         }

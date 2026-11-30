@@ -1,7 +1,7 @@
 /*
 package com.persagy.apccontrol.basic.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.framework.rabbitmq.handler.RabbitMessageSender;
 import com.rabbitmq.client.impl.CredentialsProvider;

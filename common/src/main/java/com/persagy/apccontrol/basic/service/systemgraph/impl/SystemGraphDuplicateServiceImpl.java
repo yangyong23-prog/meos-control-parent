@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.systemgraph.impl;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.SystemGraphDuplicateMapper;

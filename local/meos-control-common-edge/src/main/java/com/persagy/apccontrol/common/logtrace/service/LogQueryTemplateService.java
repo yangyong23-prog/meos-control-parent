@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.logtrace.service;
 
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.logtrace.assembler.TreeAssembler;
 import com.persagy.apccontrol.common.logtrace.entity.LogGroupTemplateEntity;
 import com.persagy.apccontrol.common.logtrace.mapper.LogQueryTemplateRelationMapper;

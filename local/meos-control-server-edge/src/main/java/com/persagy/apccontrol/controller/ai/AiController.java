@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.controller.ai;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.constant.ExternalServerConstant;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.common.model.param.ai.AiDemandConfigQueryParam;

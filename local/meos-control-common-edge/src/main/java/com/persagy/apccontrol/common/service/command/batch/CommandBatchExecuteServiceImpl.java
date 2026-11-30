@@ -2,7 +2,7 @@ package com.persagy.apccontrol.common.service.command.batch;
 
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.date.StopWatch;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.abstracts.AbstractCommonServer;
 import com.persagy.apccontrol.basic.config.ProjectCfg;

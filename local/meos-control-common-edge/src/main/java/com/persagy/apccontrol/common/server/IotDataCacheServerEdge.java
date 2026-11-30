@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.server;
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.abstracts.AbstractIotDataCacheServer;

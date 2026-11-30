@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.intervention;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.dto.intervention.InterventionTaskInstanceDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;

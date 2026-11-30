@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.service;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.QueryTwinDataDTO;
 import com.persagy.apccontrol.basic.model.dto.twin.DtpTwinAutoBatchSendDTO;
 import com.persagy.apccontrol.basic.model.dto.twin.DtpTwinAutoSendDTO;

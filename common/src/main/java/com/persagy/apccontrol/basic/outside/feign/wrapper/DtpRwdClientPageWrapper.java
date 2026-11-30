@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.outside.feign.wrapper;
 
-import com.alibaba.fastjson.JSONObject;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.persagy.apccontrol.basic.utils.JSONObject;
+import tools.jackson.databind.node.ArrayNode;
 import com.persagy.apccontrol.basic.convert.DtpRwdConvert;
 import com.persagy.apccontrol.basic.model.dto.rwd.BaseQueryParamDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdFractionalPrecisionRuleDTO;

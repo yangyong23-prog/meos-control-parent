@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.context.demand;
 
 import cn.hutool.extra.spring.SpringUtil;
 import com.alibaba.ttl.threadpool.TtlExecutors;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;

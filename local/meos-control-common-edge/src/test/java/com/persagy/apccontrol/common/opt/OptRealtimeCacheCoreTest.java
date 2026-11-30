@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.opt.OptRealtimeCacheCore.Lookup;
 import com.persagy.apccontrol.common.opt.OptRealtimeCacheCore.PointKey;
 import org.junit.jupiter.api.Assertions;

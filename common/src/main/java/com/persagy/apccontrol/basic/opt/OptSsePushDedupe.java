@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -76,7 +76,7 @@ public class OptSsePushDedupe {
     private static byte[] digest(Object data) {
         try {
             return MessageDigest.getInstance("SHA-256").digest(MAPPER.writeValueAsBytes(data));
-        } catch (NoSuchAlgorithmException | com.fasterxml.jackson.core.JsonProcessingException | RuntimeException e) {
+        } catch (NoSuchAlgorithmException | tools.jackson.core.JacksonException | RuntimeException e) {
             // 无法序列化时不做去重
             return null;
         }

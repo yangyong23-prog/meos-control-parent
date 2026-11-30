@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.model.enumtype.terminal.AbnormalStatusTypeEnum;
 import com.persagy.apccontrol.basic.model.param.dashboard.AbnormalStateParam;
 import com.persagy.apccontrol.basic.model.param.dashboard.DashboardQueryParam;

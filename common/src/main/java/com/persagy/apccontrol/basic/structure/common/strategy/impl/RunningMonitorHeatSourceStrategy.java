@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.common.strategy.impl;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.InfoCodeEnum;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdSpaceDTO;

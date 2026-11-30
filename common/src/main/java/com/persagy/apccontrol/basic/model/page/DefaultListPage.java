@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.page;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.page.query.PageQuery;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.service.debugtool.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.abstracts.AbstractIotDataCacheServer;
@@ -398,7 +398,7 @@ public class DebugToolServiceImpl implements DebugToolService, LogComponent {
     private @Nullable JsonNode parseShowStyleJsonNode(String showStyle) {
         try {
             return ObjectMapperUtils.getObjectMapper().readTree(showStyle);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             return null;
         }
     }

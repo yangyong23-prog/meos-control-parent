@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.convert;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.dto.StartEndDayDTO;
 import com.persagy.apccontrol.basic.model.param.bizcheck.BizCheckConfigParam;
 import com.persagy.apccontrol.basic.model.param.bizcheck.NotifyPeriodConfigParam;
@@ -68,7 +68,7 @@ public interface BizCheckConvert {
             return new ArrayList<>();
         }
         try {
-            return ObjectMapperUtils.readValue(dateRangeConfig, new com.fasterxml.jackson.core.type.TypeReference<List<StartEndDayDTO>>() {});
+            return ObjectMapperUtils.readValue(dateRangeConfig, new tools.jackson.core.type.TypeReference<List<StartEndDayDTO>>() {});
         } catch (Exception e) {
             return new ArrayList<>();
         }
@@ -80,7 +80,7 @@ public interface BizCheckConvert {
             return new ArrayList<>();
         }
         try {
-            return ObjectMapperUtils.readValue(notifyPeriodConfig, new com.fasterxml.jackson.core.type.TypeReference<List<NotifyPeriodConfigParam>>() {});
+            return ObjectMapperUtils.readValue(notifyPeriodConfig, new tools.jackson.core.type.TypeReference<List<NotifyPeriodConfigParam>>() {});
         } catch (Exception e) {
             return new ArrayList<>();
         }

@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.model.tackvalue;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.DtpRwdObjectQueryParam;
 import lombok.Data;
@@ -139,7 +139,7 @@ public class InfoCodeTakeValueLogicRwdObjectModel extends BaseInfoCodeTackValueL
                 return objectMapper.convertValue(jsonNode, Map.class);
             }
             return jsonNode;
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LogExecutor.project().error(LOGGER, LOG_TAG, "取值逻辑默认值格式错误", e,
                     Pair.of("defaultValueIfEmpty", defaultValueIfEmpty));
             throw new RuntimeException(e);

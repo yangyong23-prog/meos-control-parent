@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.service.impl;
 
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.abstracts.AbstractCommonServer;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.model.base.InfoCodeEnum;

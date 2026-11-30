@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.common;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.persagy.apccontrol.basic.model.param.common.CommonConfigSaveParam;
 import com.persagy.apccontrol.basic.model.po.common.CommonConfig;

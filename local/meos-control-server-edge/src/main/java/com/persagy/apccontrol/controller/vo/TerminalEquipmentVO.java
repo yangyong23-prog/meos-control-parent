@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.controller.vo;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import lombok.Data;
 
 import java.util.List;

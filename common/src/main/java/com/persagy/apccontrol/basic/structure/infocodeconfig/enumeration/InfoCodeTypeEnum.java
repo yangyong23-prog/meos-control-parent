@@ -225,7 +225,7 @@ public enum InfoCodeTypeEnum implements BaseEnum<String>, IEnum<String> {
     /**
      * JSON对象
      *
-     * @see com.fasterxml.jackson.databind.JsonNode
+     * @see tools.jackson.databind.JsonNode
      */
     JSON_OBJECT("JSON_OBJECT", "Json Object",
             JsonObjectInfoCodeAnalyzeStrategy.BEAN_NAME,

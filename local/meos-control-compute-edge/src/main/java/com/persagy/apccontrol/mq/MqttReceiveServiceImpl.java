@@ -1,9 +1,9 @@
 
 package com.persagy.apccontrol.mq;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.persagy.apccontrol.basic.utils.JSON;
+import com.persagy.apccontrol.basic.utils.JSONObject;
+import tools.jackson.core.JacksonException;
 import com.persagy.apccontrol.basic.config.ProjectCfg;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.model.dto.twin.BusinessExternalPushDTO;
@@ -277,7 +277,7 @@ public class MqttReceiveServiceImpl implements MqttReceiveService {
             vo = CommonConst.JSON_MAPPER.readValue(jsonValue.toJSONString(), FeedbackInfoMsgMqttVO.class);
             vo.setProjectId(projectCfg.getProjectId());
             vo.setGroupCode(projectCfg.getGroupCode());
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             ControlLogUtil.error("MQTT推送数据，数据格式错误:{}", jsonValue.toJSONString(), e);
             return;
         }

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.persagy.apccontrol.basic.opt.OptMetrics;
@@ -203,7 +203,7 @@ public class OptRealtimeCacheCore {
     public String encode(OptRealtimeValue value) {
         try {
             return mapper.writeValueAsString(value);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             log.warn("[opt] 实时值序列化失败 {}", value, e);
             return null;
         }

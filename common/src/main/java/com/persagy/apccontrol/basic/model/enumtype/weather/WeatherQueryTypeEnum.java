@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.enumtype.weather;
 
 import com.baomidou.mybatisplus.annotation.IEnum;
 import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.persagy.apccontrol.basic.model.dto.weather.WeatherDayHistoryDataDTO;
 import com.persagy.apccontrol.basic.utils.ObjectMapperUtils;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;

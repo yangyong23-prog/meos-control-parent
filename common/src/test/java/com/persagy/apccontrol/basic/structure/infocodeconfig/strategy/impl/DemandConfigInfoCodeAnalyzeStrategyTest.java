@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.strategy.impl;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDataModel;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdSpaceDTO;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandTemplate;

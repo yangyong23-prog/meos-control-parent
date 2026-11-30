@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.impl;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.alibaba.ttl.threadpool.TtlExecutors;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;

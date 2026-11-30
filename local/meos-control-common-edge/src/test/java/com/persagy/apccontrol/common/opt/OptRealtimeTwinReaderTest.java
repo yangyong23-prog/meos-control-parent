@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.dto.QueryTwinDataDTO;
 import com.persagy.apccontrol.basic.model.dto.QueryTwinDataOnMomentDTO;
 import com.persagy.apccontrol.basic.opt.OptSwitch;

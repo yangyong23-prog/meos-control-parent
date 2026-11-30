@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.structure.demand.context.lighting;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.config.cache.provider.redis.RedisCacheTemplate;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;

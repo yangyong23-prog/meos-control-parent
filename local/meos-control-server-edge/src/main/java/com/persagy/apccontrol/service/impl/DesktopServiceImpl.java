@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.service.impl;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.convert.DtpRwdConvert;
 import com.persagy.apccontrol.basic.handler.LocalRedisCacheHandler;

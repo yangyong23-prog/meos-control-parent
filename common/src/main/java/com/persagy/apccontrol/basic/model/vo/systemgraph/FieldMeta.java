@@ -1,8 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.annotation.JSONField;
+import com.persagy.apccontrol.basic.utils.JSON;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
 import lombok.Getter;
@@ -68,13 +67,12 @@ public class FieldMeta {
     private transient JSONObject infoObject = new JSONObject();
 
     @JsonIgnore
-    @JSONField(serialize = false, deserialize = false)
     public Map<String, String> getDatasourceMap() {
         return dataSourceMap.get();
     }
 
     @Schema(description = "数据源")
-    @JSONField(name = "dataSource")
+    @JsonProperty("dataSource")
     public @Nullable List<DataSourceVo> getDataSource() {
         return dataSource.get();
     }

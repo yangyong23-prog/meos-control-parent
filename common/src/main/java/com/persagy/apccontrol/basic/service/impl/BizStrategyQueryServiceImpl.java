@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.impl;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.config.RedisKey;

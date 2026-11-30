@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.mapper.OptStandardsModeMapper;
 import com.persagy.apccontrol.common.outside.feign.OptDtpMeosStandardClient;
 import com.persagy.framework.common.context.ContextUtil;

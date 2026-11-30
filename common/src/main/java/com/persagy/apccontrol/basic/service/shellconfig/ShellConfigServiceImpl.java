@@ -9,10 +9,10 @@ import cn.hutool.core.map.MapUtil;
 import cn.hutool.core.util.BooleanUtil;
 import cn.hutool.core.util.EnumUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
-import com.fasterxml.jackson.core.JsonProcessingException;
+import com.persagy.apccontrol.basic.utils.JSON;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
+import tools.jackson.core.JacksonException;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.abstracts.AbstractIotDataCacheServer;
@@ -1281,7 +1281,7 @@ public class ShellConfigServiceImpl implements ShellConfigService {
             if (item.getMax() == null && item.getMin() != null) {
                 item.setMax(Integer.valueOf(item.getDefaultValues()));
             }
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             log.error("VelocityConfig.getMessageByTemplate error:{}", ExceptionUtils.getStackTrace(ex));
         }
     }

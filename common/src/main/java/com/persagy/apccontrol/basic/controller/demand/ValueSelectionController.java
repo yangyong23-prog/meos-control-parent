@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.controller.demand;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.constant.ExternalServerConstant;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.model.dto.demand.airconditioning.ValueSelectConfigDto;

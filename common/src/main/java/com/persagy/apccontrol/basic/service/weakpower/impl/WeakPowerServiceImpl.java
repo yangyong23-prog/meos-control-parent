@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.weakpower.impl;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdEquipmentDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;

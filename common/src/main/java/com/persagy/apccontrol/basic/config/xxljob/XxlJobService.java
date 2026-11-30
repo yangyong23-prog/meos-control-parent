@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.config.xxljob;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.framework.common.enums.ResponseCode;
 import com.persagy.framework.common.exception.BusinessException;

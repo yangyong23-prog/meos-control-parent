@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.outside.feign;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.InterfaceUrlConst;
 import com.persagy.apccontrol.basic.model.dto.demand.airconditioning.ValueSelectionTrendTableDto;
 import com.persagy.apccontrol.basic.model.entity.RcBasicsConfig;

@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.utils;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
@@ -76,7 +76,7 @@ public class ObjectMapperUtils {
     public static <T> T readValueFailSafe(@Nullable String json, @NonNull TypeReference<T> typeReference) {
         try {
             return getObjectMapper().readValue(json, typeReference);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LogExecutor.project().warn(LOGGER, LOG_TAG, "反序列化失败", e, Arrays.asList(
                     Pair.of("json", json),
                     Pair.of("typeReference", typeReference)
@@ -106,13 +106,13 @@ public class ObjectMapperUtils {
      * @param typeReference 目标对象类型
      * @param <T>           目标对象类型
      * @return 目标对象
-     * @throws JsonProcessingException JSON处理异常
+     * @throws JacksonException JSON处理异常
      * @since 7.250802.0
      */
     public static <T> T readValue(
             @Nullable String json,
             @NonNull TypeReference<T> typeReference)
-            throws JsonProcessingException {
+            throws JacksonException {
         return getObjectMapper().readValue(json, typeReference);
     }
 
@@ -128,7 +128,7 @@ public class ObjectMapperUtils {
     public static <T> T readValueFailSafe(@Nullable String json, @NonNull Class<T> cls) {
         try {
             return getObjectMapper().readValue(json, cls);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LogExecutor.project().warn(LOGGER, LOG_TAG, "反序列化失败", e, Arrays.asList(
                     Pair.of("json", json),
                     Pair.of("cls", cls)
@@ -144,10 +144,10 @@ public class ObjectMapperUtils {
      * @param cls  目标对象类型
      * @param <T>  目标对象类型
      * @return 目标对象
-     * @throws JsonProcessingException JSON处理异常
+     * @throws JacksonException JSON处理异常
      * @since 7.250802.0
      */
-    public static <T> T readValue(@Nullable String json, @NonNull Class<T> cls) throws JsonProcessingException {
+    public static <T> T readValue(@Nullable String json, @NonNull Class<T> cls) throws JacksonException {
         return getObjectMapper().readValue(json, cls);
     }
 
@@ -161,7 +161,7 @@ public class ObjectMapperUtils {
     public static String writeValueAsStringFailSafe(@Nullable Object object) {
         try {
             return getObjectMapper().writeValueAsString(object);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LogExecutor.project().warn(LOGGER, LOG_TAG, "序列化失败", e, Pair.of("object", object));
             return null;
         }
@@ -172,10 +172,10 @@ public class ObjectMapperUtils {
      *
      * @param object 待序列化的对象
      * @return JSON字符串
-     * @throws JsonProcessingException JSON处理异常
+     * @throws JacksonException JSON处理异常
      * @since 7.250802.0
      */
-    public static String writeValueAsString(@Nullable Object object) throws JsonProcessingException {
+    public static String writeValueAsString(@Nullable Object object) throws JacksonException {
         return getObjectMapper().writeValueAsString(object);
     }
 

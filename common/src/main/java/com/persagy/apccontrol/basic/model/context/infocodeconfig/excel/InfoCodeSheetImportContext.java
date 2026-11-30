@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.context.infocodeconfig.excel;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.JsonToken;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonToken;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdObjectTypeEnum;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.enumeration.InfoCodeTypeEnum;
@@ -123,7 +123,7 @@ public class InfoCodeSheetImportContext implements LogComponent {
                             if (Objects.nonNull(filterValueObject)) {
                                 uniqueKey = StringUtils.defaultIfBlank(filterValueObject.getUniqueKey(), null);
                             }
-                        } catch (JsonProcessingException e) {
+                        } catch (JacksonException e) {
                             ExcelUtils.validFailedLog(row, cellIndex, LocaleMessageUtil.getMessage("key_42524c973d1f4c9b8efe8eb2be4d0175"), e, getErrorMessages());
                             this.failed = true;
                         }

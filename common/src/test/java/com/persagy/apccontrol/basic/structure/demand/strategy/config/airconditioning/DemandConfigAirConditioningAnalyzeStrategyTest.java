@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.structure.demand.strategy.config.airconditioning;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.config.properties.saas.children.demand.airconditioning.DemandAirconditioningDefaultSettingProperties;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandConfig;
 import com.persagy.apccontrol.basic.resource.demand.DemandConfigAirconditioningCustomService;

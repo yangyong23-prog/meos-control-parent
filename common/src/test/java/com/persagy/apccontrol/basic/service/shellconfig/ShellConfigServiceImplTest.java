@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.shellconfig;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.entity.ShellConfigGroup;
 import com.persagy.apccontrol.basic.model.entity.ShellConfigItem;
 import com.persagy.apccontrol.basic.model.enumtype.ShellConfigGroupEnum;

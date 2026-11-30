@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.demand.impl;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.executor.log.LogComponentProvider;
 import com.persagy.apccontrol.basic.model.base.BasicsConfigTypeEnum;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandConfigResult;

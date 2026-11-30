@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.task;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;

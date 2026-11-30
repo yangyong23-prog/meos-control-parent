@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.duty;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.enumtype.RunStatusEnum;
 import com.persagy.apccontrol.basic.model.vo.InfoCodeValueVO;

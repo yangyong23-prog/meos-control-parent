@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.cacherwd.projection;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdEquipmentDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.entity.cache.CacheObjectModelView;

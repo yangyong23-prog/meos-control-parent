@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.model.vo.FeedbackInfoMsgMqttVO;
 import com.persagy.apccontrol.basic.sse.SseEmitterEventEnum;

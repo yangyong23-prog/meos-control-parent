@@ -3,7 +3,7 @@ package com.persagy.apccontrol.common.server;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.Method;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.abstracts.AbstractCommonServer;
 import com.persagy.apccontrol.basic.abstracts.AbstractIotDataCacheServer;

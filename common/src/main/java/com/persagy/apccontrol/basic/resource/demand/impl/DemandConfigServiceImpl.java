@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource.demand.impl;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.config.dao.BaseServiceImpl;
 import com.persagy.apccontrol.basic.mapper.demand.DemandConfigMapper;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;

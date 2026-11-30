@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.controller.standards;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.common.opt.OptDtpMeosCallCounter;
 import com.persagy.apccontrol.common.opt.OptStandardsDisplay;
 import com.persagy.apccontrol.common.opt.OptStandardsMode;

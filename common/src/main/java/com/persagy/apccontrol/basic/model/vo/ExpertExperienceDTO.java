@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.entity.RcBasicsConfig;
 import com.persagy.apccontrol.basic.model.vo.cfg.ExpertRulesVO;
 import com.persagy.apccontrol.basic.model.vo.rules.CoolerStand;

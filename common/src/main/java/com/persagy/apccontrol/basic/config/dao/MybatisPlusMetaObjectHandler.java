@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.config.dao;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.BaseDO;
 import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import com.persagy.framework.common.context.ContextUtil;

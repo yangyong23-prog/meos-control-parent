@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.demand.repository;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdSpaceDTO;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandConfigResult;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandInstanceConfig;

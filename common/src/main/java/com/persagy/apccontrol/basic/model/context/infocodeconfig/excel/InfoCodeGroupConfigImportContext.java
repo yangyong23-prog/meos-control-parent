@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.context.infocodeconfig.excel;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.entity.infocodeconfig.InfoCodeGroup;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.converter.InfoCodeConverter;

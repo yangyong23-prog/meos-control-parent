@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.base;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.model.enumtype.EnumTimeType;

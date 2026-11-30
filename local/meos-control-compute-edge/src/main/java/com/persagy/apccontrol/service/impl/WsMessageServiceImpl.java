@@ -2,7 +2,7 @@ package com.persagy.apccontrol.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.config.ProjectCfg;
 import com.persagy.apccontrol.basic.constant.LocalCacheConstant;
 import com.persagy.apccontrol.basic.model.base.CommonConst;

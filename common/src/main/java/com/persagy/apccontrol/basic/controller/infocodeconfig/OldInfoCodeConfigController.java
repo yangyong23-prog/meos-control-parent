@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.controller.infocodeconfig;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;
 import com.persagy.apccontrol.basic.constant.ExternalServerConstant;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDefineModel;

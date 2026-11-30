@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.service.impl;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;

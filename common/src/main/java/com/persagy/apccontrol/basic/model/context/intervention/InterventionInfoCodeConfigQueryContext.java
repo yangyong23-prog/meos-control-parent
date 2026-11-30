@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.context.intervention;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.dto.intervention.InterventionConfigEntity;
@@ -132,7 +132,7 @@ public class InterventionInfoCodeConfigQueryContext implements LogComponent {
 //     * @param fieldKeys 给定类型所需要的配置key列表
 //     */
 //    @SneakyThrows
-//    public void integrationFieldInterventionConfig(List<String> fieldKeys) throws JsonProcessingException {
+//    public void integrationFieldInterventionConfig(List<String> fieldKeys) throws JacksonException {
 //
 //        if (!CollectionUtils.isEmpty(fieldKeys)) {
 //            //字段继承父级字段为空 对应的标识修改为 对应为1时标识改字段在父级找到

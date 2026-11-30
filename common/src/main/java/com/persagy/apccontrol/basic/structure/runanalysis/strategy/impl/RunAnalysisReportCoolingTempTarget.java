@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.runanalysis.strategy.impl;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.model.base.InfoCodeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdPersistenceTimeTypeEnum;

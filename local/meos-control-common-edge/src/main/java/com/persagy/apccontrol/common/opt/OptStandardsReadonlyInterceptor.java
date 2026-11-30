@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.opt.OptMetrics;
 import com.persagy.apccontrol.basic.opt.OptSwitch;
 import com.persagy.framework.common.entity.R;

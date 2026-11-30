@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.sse.strategy;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.date.DatePattern;
 import cn.hutool.core.map.MapUtil;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;

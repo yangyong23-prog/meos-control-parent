@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.dto;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import lombok.Data;
 
 @Data

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource.demand;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.config.dao.BaseService;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.base.BasicsConfigTypeEnum;

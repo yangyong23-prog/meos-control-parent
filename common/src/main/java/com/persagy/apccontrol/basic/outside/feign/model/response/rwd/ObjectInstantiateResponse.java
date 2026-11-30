@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.model.response.rwd;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.outside.feign.model.response.BaseResponse;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphDetail;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;

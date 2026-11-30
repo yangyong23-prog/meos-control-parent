@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.runanalysis.strategy;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportBuildParam;
 import com.persagy.apccontrol.basic.service.BizComponent;
 import com.persagy.apccontrol.basic.structure.runanalysis.enumeration.RunAnalysisReportChapterEnum;

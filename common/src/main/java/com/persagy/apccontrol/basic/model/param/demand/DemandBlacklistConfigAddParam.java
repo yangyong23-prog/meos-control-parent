@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.param.demand;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandBlacklistTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateTypeEnum;

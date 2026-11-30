@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.common.logtrace.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.logtrace.assembler.LogNodeExtendAssembler;
 import com.persagy.apccontrol.common.logtrace.dto.LogQuerySearchDto;
 import com.persagy.apccontrol.common.logtrace.entity.LogQueryTemplateParamEntity;
@@ -38,7 +38,7 @@ public class LogNodeExtendService {
     private LogNodeExtendAssembler logNodeExtendAssembler;
 
 
-    public List<LogNodeExtendVo> getQuerySearchByTemplateId(LogQuerySearchDto searchDto) throws JsonProcessingException {
+    public List<LogNodeExtendVo> getQuerySearchByTemplateId(LogQuerySearchDto searchDto) throws JacksonException {
         LogQueryTemplatePo templatePo = templateRepository.getById(searchDto.getTemplateId());
         if (templatePo == null) {
             return new ArrayList<>();

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph.factory;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.GraphIcon;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.GraphLegend;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.LegendSourceStatus;

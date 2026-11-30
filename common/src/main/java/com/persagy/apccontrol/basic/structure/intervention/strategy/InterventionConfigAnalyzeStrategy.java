@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.intervention.strategy;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.model.vo.intervention.ConfigDetailsVo;
 import com.persagy.apccontrol.basic.model.vo.intervention.InterventionQueryParam;

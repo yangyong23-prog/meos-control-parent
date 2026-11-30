@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.config.cache;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.github.benmanes.caffeine.cache.CacheLoader;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.CaffeineSpec;
@@ -85,7 +85,7 @@ public class CacheConfiguration extends CachingConfigurerSupport {
             String paramString;
             try {
                 paramString = objectMapper.writeValueAsString(params).replaceAll(":", ";");
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 throw new RuntimeException(e);
             }
             return target.getClass().getName()

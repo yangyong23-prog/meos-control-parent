@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.sse.strategy.ai;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.sse.SseEmitterEventEnum;
 import com.persagy.apccontrol.basic.sse.SseEmitterObject;
 import com.persagy.apccontrol.basic.sse.SseSubscribeParam;

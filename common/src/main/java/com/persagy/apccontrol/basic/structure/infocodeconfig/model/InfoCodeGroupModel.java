@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.model;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.model.base.domain.ValueObject;
 import lombok.Data;

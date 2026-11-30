@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.controller.shellconfig;
 
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.controller.shellconfig.param.*;
 import com.persagy.apccontrol.basic.model.entity.ShellConfigBasic;

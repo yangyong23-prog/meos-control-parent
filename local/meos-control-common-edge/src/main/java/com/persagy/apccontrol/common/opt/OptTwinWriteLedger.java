@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
 import com.persagy.apccontrol.basic.opt.OptMetrics;
 
 import java.nio.charset.StandardCharsets;

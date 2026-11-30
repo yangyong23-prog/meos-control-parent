@@ -1,11 +1,11 @@
 package com.persagy.apccontrol.basic.config;
 
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSON;
-import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.persagy.apccontrol.basic.utils.JSON;
+import tools.jackson.core.JsonParser;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import org.apache.velocity.Template;
 import org.apache.velocity.VelocityContext;
@@ -35,9 +35,9 @@ public class VelocityConfig {
      * @param msgDto
      * @param templateMsg
      * @return
-     * @throws JsonProcessingException
+     * @throws JacksonException
      */
-    public static <T> String getMessageByTemplate(T msgDto, String templateMsg) throws JsonProcessingException {
+    public static <T> String getMessageByTemplate(T msgDto, String templateMsg) throws JacksonException {
         //模板
         if(StrUtil.isBlank(templateMsg)) {
             return templateMsg;

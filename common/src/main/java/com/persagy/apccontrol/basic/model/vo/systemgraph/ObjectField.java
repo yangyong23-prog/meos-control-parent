@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.utils.systemgraph.FieldUtils;
 import com.persagy.apccontrol.basic.utils.systemgraph.SafeDateUtil;

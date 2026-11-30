@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.utils.systemgraph;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import org.apache.commons.lang3.tuple.Pair;
 
 public class FieldUtils {

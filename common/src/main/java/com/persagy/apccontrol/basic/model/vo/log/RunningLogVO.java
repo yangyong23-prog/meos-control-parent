@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.log;
 
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.enumtype.runningLog.NowRunningLogCategory;
 import com.persagy.apccontrol.basic.model.enumtype.runningLog.RunningLogSourceStateEnum;
 import com.persagy.apccontrol.basic.model.enumtype.runningLog.RunningLogTypeEnum;

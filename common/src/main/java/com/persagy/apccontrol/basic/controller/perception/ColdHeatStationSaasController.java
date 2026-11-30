@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.controller.perception;
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.model.dto.SingleObjectDTO;

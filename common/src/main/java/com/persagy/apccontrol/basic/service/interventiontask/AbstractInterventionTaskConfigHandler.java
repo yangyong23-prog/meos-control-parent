@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.interventiontask;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.dto.intervention.InterventionTaskConfigDTO;
 import com.persagy.apccontrol.basic.model.dto.intervention.InterventionTaskConfigDataDTO;

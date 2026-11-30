@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.service.impl;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
+import tools.jackson.core.JacksonException;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.model.base.StateTypeEnum;
 import com.persagy.apccontrol.basic.model.entity.RcBasicsConfig;
@@ -34,7 +34,7 @@ public class WsPushMsgHandleServiceImpl implements WsPushMsgHandleService {
         String content = null;
         try {
             content = VelocityConfig.getMessageByTemplate(msgDto, config.getResult());
-        } catch (JsonProcessingException ex) {
+        } catch (JacksonException ex) {
             log.error("VelocityConfig.getMessageByTemplate error:{}", ExceptionUtils.getStackTrace(ex));
         }
         return content;

@@ -3,7 +3,7 @@
  */
 package com.persagy.apccontrol.basic.outside.dto.lighting;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDataSourceDefineModel;
 import com.persagy.apccontrol.basic.model.dto.knowledge.DtpKnowledgeInfoCodeDataSourceDTO;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;

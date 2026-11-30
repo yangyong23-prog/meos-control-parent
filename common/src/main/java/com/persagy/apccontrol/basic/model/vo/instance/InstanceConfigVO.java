@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.instance;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdObjectTypeEnum;

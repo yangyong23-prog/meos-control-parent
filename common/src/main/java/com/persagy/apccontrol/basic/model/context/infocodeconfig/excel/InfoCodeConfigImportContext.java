@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.context.infocodeconfig.excel;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.enumeration.InfoCodeTypeEnum;
@@ -217,7 +217,7 @@ public class InfoCodeConfigImportContext implements LogComponent {
                             if (sourceNode.isObject() && !sourceNode.isEmpty()) {
                                 ArrayNode sourceSequenceArray = ObjectMapperUtils.getObjectMapper().createArrayNode();
                                 sourceNode.fieldNames().forEachRemaining(sourceSequenceArray::add);
-                                ((com.fasterxml.jackson.databind.node.ObjectNode) this.tackValueLogic)
+                                ((tools.jackson.databind.node.ObjectNode) this.tackValueLogic)
                                         .set("sourceSequence", sourceSequenceArray);
                             }
                         }

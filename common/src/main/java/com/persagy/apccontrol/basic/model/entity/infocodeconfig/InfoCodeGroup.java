@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.entity.infocodeconfig;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import lombok.Data;

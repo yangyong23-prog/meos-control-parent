@@ -3,8 +3,8 @@ package com.persagy.apccontrol.basic.model.entity.demand;
 import cn.hutool.extra.spring.SpringUtil;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.base.StateTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
@@ -88,7 +88,7 @@ public class DemandInstanceConfig extends BaseAssignIdDO implements Serializable
                 return DemandInstanceConfigValueObject.newInstance();
             }
             return objectMapper.readValue(configData, DemandInstanceConfigValueObject.class);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }
@@ -104,7 +104,7 @@ public class DemandInstanceConfig extends BaseAssignIdDO implements Serializable
         ObjectMapper objectMapper = SpringUtil.getBean(ObjectMapper.class);
         try {
             this.configData = objectMapper.writeValueAsString(config);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
         return this;

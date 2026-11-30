@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.opt.OptSwitch;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;

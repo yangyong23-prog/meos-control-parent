@@ -1,12 +1,8 @@
 package com.persagy.apccontrol.basic.model.enumtype.systemgraph;
 
-import com.alibaba.fastjson.annotation.JSONCreator;
-import com.alibaba.fastjson.serializer.JSONSerializable;
-import com.alibaba.fastjson.serializer.JSONSerializer;
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import java.lang.reflect.Type;
 import java.util.*;
 
 public enum DmpObjTypeEnum implements JSONSerializable {
@@ -132,7 +128,6 @@ public enum DmpObjTypeEnum implements JSONSerializable {
         return this.getClassEnum().getValue();
     }
 
-    @JSONCreator
     public static DmpObjTypeEnum getEnum(String value) {
         DmpObjTypeEnum[] var1 = values();
         int var2 = var1.length;
@@ -147,8 +142,28 @@ public enum DmpObjTypeEnum implements JSONSerializable {
         return UNDEFINED;
     }
 
-    public void write(JSONSerializer serializer, Object fieldName, Type fieldType, int features) {
-        serializer.write(this.value);
+    @Override
+    public Object toJSONValue() {
+        return this.value;
     }
 
+    /**
+     * 反序列化入口：先按 value 匹配，再按枚举名匹配，都匹配不到返回 {@link #UNDEFINED}
+     *
+     * <p>原 fastjson {@code @JSONCreator getEnum} 迁移到 Jackson；兼容 Spring MVC 以前按枚举名传参的方式。
+     */
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    public static DmpObjTypeEnum fromJson(String value) {
+        for (DmpObjTypeEnum item : values()) {
+            if (item.getValue().equals(value)) {
+                return item;
+            }
+        }
+        for (DmpObjTypeEnum item : values()) {
+            if (item.name().equals(value)) {
+                return item;
+            }
+        }
+        return UNDEFINED;
+    }
 }

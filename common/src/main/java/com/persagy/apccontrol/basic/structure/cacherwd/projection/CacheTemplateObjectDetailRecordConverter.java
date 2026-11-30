@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.structure.cacherwd.projection;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.ArrayNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.persagy.apccontrol.basic.exception.CacheObjectModelExceptionFactory;
 import com.persagy.apccontrol.basic.model.entity.cache.CacheTemplateObjectDetail;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.model.dto.InfoCodeRwdObjectDetailDTO;

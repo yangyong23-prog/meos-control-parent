@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.outside.vo.riskevent;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
@@ -257,7 +256,6 @@ public class ExceptionEventBaseInfoVO implements Serializable {
         private String objectType;
         @Schema(description = "所在空间ID")
         @JsonAlias("spaceIds")
-        @JSONField(alternateNames = "spaceIds")
         private Set<String> inSpaceIds;
 
         public static ExceptionInstance of(@NonNull ExceptionEventInstanceResponse response) {

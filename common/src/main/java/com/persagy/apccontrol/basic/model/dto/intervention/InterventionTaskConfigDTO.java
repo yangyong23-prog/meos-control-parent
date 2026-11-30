@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.dto.intervention;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.intervention.InterventionExecuteTypeEnum;

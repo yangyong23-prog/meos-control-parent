@@ -1,9 +1,7 @@
 package com.persagy.apccontrol.basic.utils.dateUtil;
 
 import cn.hutool.core.date.DatePattern;
-import com.alibaba.fastjson.parser.ParserConfig;
 import com.google.common.collect.Lists;
-import com.persagy.apccontrol.basic.config.fastjson.deserializer.zone.Jdk8DateWithZoneDeserializer;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.cloud.timezone.TimeZoneManager;
 import com.persagy.framework.common.context.ContextUtil;
@@ -68,13 +66,6 @@ public class DateUtils extends org.apache.commons.lang.time.DateUtils {
         }
     }
 
-    public static ParserConfig getParserConfigWithZone() {
-        ParserConfig parserConfig = new ParserConfig();
-        parserConfig.putDeserializer(LocalTime.class, new Jdk8DateWithZoneDeserializer());
-        parserConfig.putDeserializer(LocalDate.class, new Jdk8DateWithZoneDeserializer());
-        parserConfig.putDeserializer(LocalDateTime.class, new Jdk8DateWithZoneDeserializer());
-        return parserConfig;
-    }
 
     public static LocalDateTime now() {
         ZoneId zoneId = ZoneId.systemDefault();

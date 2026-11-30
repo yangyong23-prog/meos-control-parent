@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.utils;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.node.ArrayNode;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.node.ArrayNode;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.outside.dto.DmpResult;
 import com.persagy.framework.common.enums.ResponseCode;

@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.outside.feign.decoder;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.alibaba.fastjson.JSONObject;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.persagy.apccontrol.basic.utils.JSONObject;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.config.FeignConfiguration;
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;
@@ -113,7 +113,7 @@ public class FeignResponseDecoder implements Decoder, LogComponent {
         if (Objects.nonNull(objectMapper)) {
             try {
                 return objectMapper.writeValueAsBytes(response);
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 printLog(LocaleMessageUtil.getMessage("key_e8bd500756e743ddb467f542a391deac"), Level.ERROR, request, response);
                 return null;
             }

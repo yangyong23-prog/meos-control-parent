@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.systemgraph;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 
 import java.util.Map;
 

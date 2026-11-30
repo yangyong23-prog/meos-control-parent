@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

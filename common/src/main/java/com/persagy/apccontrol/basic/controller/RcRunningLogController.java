@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.controller;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.model.dto.runnningLog.RunningLogCategoryDto;
 import com.persagy.apccontrol.basic.model.dto.runnningLog.RunningLogDto;

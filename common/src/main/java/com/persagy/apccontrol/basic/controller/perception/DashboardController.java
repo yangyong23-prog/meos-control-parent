@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.controller.perception;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.enumtype.terminal.AbnormalStatusTypeEnum;

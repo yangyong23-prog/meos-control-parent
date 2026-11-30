@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.kafka.listener;
 
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.outside.dto.riskevent.InstanceTreeMonitoringSituationChangeMsgDTO;

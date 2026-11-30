@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.strategy.impl;
 
 import cn.hutool.core.collection.CollUtil;
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDataModel;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeStatDataModel;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;

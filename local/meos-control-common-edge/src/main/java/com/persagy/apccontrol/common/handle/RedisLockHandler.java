@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.handle;
 
 import cn.hutool.core.util.StrUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.model.dto.AirConditionDemandDTO;

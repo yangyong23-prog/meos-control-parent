@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource.demand.impl;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.mapper.demand.DemandBlacklistRuleMapper;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandBlacklistRule;
 import com.persagy.apccontrol.basic.model.param.demand.DemandBlacklistConfigAddParam;

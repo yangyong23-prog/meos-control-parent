@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.service;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.dto.datatransfer.PaasDataTransferKafkaOffsetInfoDTO;
 import com.persagy.apccontrol.basic.model.enumtype.system.DataTypeEnum;

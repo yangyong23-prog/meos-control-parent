@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.translation.baidu;
 
 import cn.hutool.http.HttpUtil;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.enumtype.LanguageEnum;
 import com.persagy.apccontrol.basic.structure.translation.BaseTranslationTemplate;
 import com.persagy.apccontrol.basic.structure.translation.TranslationProvider;

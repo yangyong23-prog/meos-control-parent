@@ -3,7 +3,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import cn.hutool.core.date.StopWatch;
 import cn.hutool.extra.spring.SpringUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.google.common.collect.Sets;

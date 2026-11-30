@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph.config;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import lombok.*;
 
 /**

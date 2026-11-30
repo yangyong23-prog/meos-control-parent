@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.opt;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.base.CommonConst;
 import com.persagy.apccontrol.basic.model.vo.FeedbackInfoMsgMqttVO;
 import com.persagy.apccontrol.basic.opt.OptMetrics;

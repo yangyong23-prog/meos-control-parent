@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.bizcheck.service;
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.convert.BizCheckConvert;
 import com.persagy.apccontrol.basic.model.dto.StartEndDayDTO;

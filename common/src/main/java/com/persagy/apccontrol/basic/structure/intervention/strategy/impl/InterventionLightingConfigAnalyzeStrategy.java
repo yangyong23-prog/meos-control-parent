@@ -2,9 +2,9 @@ package com.persagy.apccontrol.basic.structure.intervention.strategy.impl;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.DateUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.dto.demand.lighting.DemandConfigLightingDataDTO;
@@ -104,7 +104,7 @@ public class InterventionLightingConfigAnalyzeStrategy implements InterventionCo
     public <T extends InterventionConfigData> T analyzeConfigObject(@NonNull JsonNode configData) {
         try {
             return objectMapper.treeToValue(configData, configType());
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             logProjectInstance().error("解析配置失败", e, Pair.of("data", configData));
             throw new RuntimeException(e);
         }

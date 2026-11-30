@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.DmpObjTypeEnum;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

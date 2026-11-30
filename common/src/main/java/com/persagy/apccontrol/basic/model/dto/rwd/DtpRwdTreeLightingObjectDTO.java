@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto.rwd;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdClassCodeEnum;
 import com.persagy.apccontrol.basic.model.vo.BaseEnumVO;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;

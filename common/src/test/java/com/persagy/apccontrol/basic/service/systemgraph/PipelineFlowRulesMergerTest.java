@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.systemgraph;
 
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSON;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

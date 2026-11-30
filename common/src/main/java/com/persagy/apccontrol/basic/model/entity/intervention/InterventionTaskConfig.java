@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.entity.intervention;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.enumtype.InterventionTaskConfigDataTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.InterventionTaskConfigSourceTypeEnum;

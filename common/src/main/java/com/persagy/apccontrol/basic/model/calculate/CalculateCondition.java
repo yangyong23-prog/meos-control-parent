@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.calculate;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.demand.airconditioning.ValueSelectConfigDto;
 import com.persagy.apccontrol.basic.model.enumtype.calendar.MidCalendarAirSeasonTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;

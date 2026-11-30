@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.config;
 
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.InvalidFormatException;
 import com.persagy.apccontrol.basic.exception.CustomFeignException;
 import com.persagy.apccontrol.basic.utils.IpUtils;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
@@ -216,7 +216,7 @@ public class GlobalControllerAdvice {
      * @param e       {@link HttpMessageNotReadableException}
      * @param request {@link HttpServletRequest}
      * @return 结果响应
-     * @see com.fasterxml.jackson.databind.DeserializationContext#weirdStringException(String, Class, String)
+     * @see tools.jackson.databind.DeserializationContext#weirdStringException(String, Class, String)
      * <p>Enum deserialize failed exception is unsolved
      * @since v5.7.0
      */

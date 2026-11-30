@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.client;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.outside.feign.model.param.midpermission.GroupQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.model.param.midpermission.ProjectQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.model.param.midpermission.ProjectValidQueryParam;

@@ -7,7 +7,7 @@ package com.persagy.apccontrol.basic.outside.feign.client;
 
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdObjectTypeEnum;
 import com.persagy.apccontrol.basic.outside.feign.model.param.knowledge.DtpKnowledgeClassCodeByTagQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.model.param.knowledge.DtpKnowledgeClassCodeTagQueryParam;

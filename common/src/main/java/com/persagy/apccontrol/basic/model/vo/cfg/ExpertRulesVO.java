@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.vo.cfg;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import cn.hutool.core.bean.BeanUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.entity.RcBasicsConfig;
 import com.persagy.apccontrol.basic.model.vo.rules.CoolerStand;
 import com.persagy.apccontrol.basic.model.vo.rules.CoolerSwitch;

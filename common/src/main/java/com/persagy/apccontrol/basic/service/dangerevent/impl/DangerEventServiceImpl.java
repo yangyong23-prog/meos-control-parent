@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.dangerevent.impl;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.config.cache.provider.redis.RedisCacheTemplate;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;

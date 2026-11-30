@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.convert;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.rwd.*;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdClassCodeEnum;
 import com.persagy.apccontrol.basic.model.vo.instance.EquipmentVO;

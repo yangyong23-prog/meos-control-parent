@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.CoordinateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.logtrace.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.logtrace.assembler.LogNodeAssembler;
 import com.persagy.apccontrol.common.logtrace.assembler.LogNodeExtendAssembler;
 import com.persagy.apccontrol.common.logtrace.assembler.TreeAssembler;

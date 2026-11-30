@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.opt.OptSwitch;
 import com.persagy.apccontrol.common.model.vo.PaasDataCacheVo;

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.bizcheck;
 
 import com.baomidou.mybatisplus.annotation.TableField;
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.google.gson.JsonObject;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.structure.bizcheck.enumeration.BizCheckStatusEnum;

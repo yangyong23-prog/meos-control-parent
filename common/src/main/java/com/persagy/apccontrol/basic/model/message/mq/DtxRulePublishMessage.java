@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.message.mq;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.model.message.BaseMessage;

@@ -2,7 +2,7 @@ package com.persagy.apccontrol.common.handle;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.model.base.BasicsConfigTypeEnum;
 import com.persagy.apccontrol.basic.model.entity.RcBasicsConfig;

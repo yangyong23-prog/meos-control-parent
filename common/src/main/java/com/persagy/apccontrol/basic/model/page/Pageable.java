@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.page;
 
-import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Collection;
@@ -122,7 +121,6 @@ public interface Pageable<T extends Collection<?>> {
      * @since 1.0.0
      */
     @JsonIgnore
-    @JSONField(serialize = false, deserialize = false)
     default int getOffset() {
         return getPageNo() > 0 ? (getPageNo() - 1) * getPageSize() : 0;
     }

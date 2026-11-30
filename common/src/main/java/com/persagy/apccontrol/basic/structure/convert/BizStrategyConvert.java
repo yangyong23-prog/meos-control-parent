@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.structure.convert;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.convert.Constant;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.model.base.StateTypeEnum;
@@ -160,7 +160,7 @@ public abstract class BizStrategyConvert {
             @NonNull Class<T> planClass, @NonNull String planResult) {
         try {
             return objectMapper.readValue(planResult, planClass);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             LogExecutor.instance().error(log, LOG_TAG, "解析控制参数失败", e, Arrays.asList(
                     Pair.of("classType", planClass),
                     Pair.of("data", planResult)

@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.outside.feign.client.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.config.cache.provider.redis.RedisCacheTemplate;
 import com.persagy.apccontrol.basic.model.dto.rwd.QueryWeatherDTO;
 import com.persagy.apccontrol.basic.model.enumtype.weather.WeatherDataTypeEnum;

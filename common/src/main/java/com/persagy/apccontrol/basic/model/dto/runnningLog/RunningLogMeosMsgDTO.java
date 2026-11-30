@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.dto.runnningLog;
 
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.extension.handlers.FastjsonTypeHandler;
 import com.persagy.apccontrol.basic.model.enumtype.runningLog.NowRunningLogCategory;

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.handler;
 
 import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.outside.feign.model.param.SyncHistoryStorageParam;
 
 import java.util.ArrayList;

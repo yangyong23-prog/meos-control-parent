@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.service.security.impl;
 import cn.hutool.core.bean.BeanUtil;
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.StopWatch;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.abstracts.AbstractCommonServer;

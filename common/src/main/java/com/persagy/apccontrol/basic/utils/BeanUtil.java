@@ -1,10 +1,10 @@
 package com.persagy.apccontrol.basic.utils;
 
-import com.alibaba.fastjson.JSON;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import com.persagy.apccontrol.basic.utils.JSON;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 import org.springframework.beans.BeanUtils;
 
 import java.text.SimpleDateFormat;
@@ -27,7 +27,7 @@ public class BeanUtil {
     }
 
 
-    public static <E> List<E> jsonMapperCopyProperties(List<?> list, Class<E> target) throws JsonProcessingException {
+    public static <E> List<E> jsonMapperCopyProperties(List<?> list, Class<E> target) throws JacksonException {
         JavaType javaType = JSON_MAPPER.getTypeFactory().constructParametricType(List.class, target);
         return JSON_MAPPER.readValue(JSON.toJSONString(list), javaType);
     }

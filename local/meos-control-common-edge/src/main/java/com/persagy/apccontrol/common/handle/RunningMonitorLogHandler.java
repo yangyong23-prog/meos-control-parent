@@ -2,7 +2,7 @@ package com.persagy.apccontrol.common.handle;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.alibaba.nacos.common.utils.StringUtils;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.handler.LocalRedisCacheHandler;

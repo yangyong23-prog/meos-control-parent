@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.http.Method;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.ObjectClassCodeDTO;
 import com.persagy.apccontrol.basic.model.vo.CommonServerForwardVO;
 import com.persagy.apccontrol.basic.outside.dto.riskevent.CheckDeviceInfoDTO;

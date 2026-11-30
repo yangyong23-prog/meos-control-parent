@@ -5,7 +5,7 @@
 
 package com.persagy.apccontrol.common.outside.feign;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.QueryTwinDataDTO;
 import com.persagy.apccontrol.basic.model.dto.twin.*;
 import com.persagy.apccontrol.basic.model.vo.kitchen.KitChenRangeHoodEquipStatisticsVo;

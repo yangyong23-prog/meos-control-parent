@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph.adm;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.EquipmentNodeVo;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.LegendIconVO;
 import io.swagger.v3.oas.annotations.media.Schema;

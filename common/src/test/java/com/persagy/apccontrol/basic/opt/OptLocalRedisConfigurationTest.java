@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.opt;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.framework.redis.cache.RedisCacheUtil;
 import com.persagy.framework.redis.lock.RedisLockUtil;
 import com.persagy.framework.redis.lock.RedissonLockAutoConfiguration;

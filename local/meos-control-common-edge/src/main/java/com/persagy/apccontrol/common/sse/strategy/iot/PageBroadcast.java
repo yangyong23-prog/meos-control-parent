@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.sse.strategy.iot;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.BaseCheckParamProvider;
 import com.persagy.apccontrol.basic.model.enumtype.runningLog.NowRunningLogCategory;
 import com.persagy.apccontrol.basic.model.vo.FeedbackInfoMsgMqttVO;

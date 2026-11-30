@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.client;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.ObjectNode;
 import com.persagy.apccontrol.basic.model.dto.rwd.QueryWeatherDTO;
 import com.persagy.apccontrol.basic.outside.dto.WeatherContent;
 import com.persagy.apccontrol.basic.outside.dto.WeatherResult;

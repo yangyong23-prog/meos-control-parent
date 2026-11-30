@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.structure.demand.model;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.model.base.BaseCheckParamProvider;
 import com.persagy.apccontrol.basic.structure.common.parser.PropertyDescriptorParser;
@@ -112,7 +112,7 @@ public abstract class BaseDemandConfig implements PropertyDescriptorParser, Base
     protected <T> T readValueFromMap(@NonNull Map<String, Object> source, @NonNull Class<T> tClass) {
         try {
             return getObjectMapper().readValue(getObjectMapper().writeValueAsString(source), tClass);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException(e);
         }
     }

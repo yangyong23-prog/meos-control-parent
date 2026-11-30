@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.mapper.demand;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.persagy.apccontrol.basic.model.entity.demand.airconditioning.DemandConfigAirconditioningCustom;
 import com.persagy.apccontrol.basic.model.entity.demand.airconditioning.DemandConfigAirconditioningCustomTimeGroup;

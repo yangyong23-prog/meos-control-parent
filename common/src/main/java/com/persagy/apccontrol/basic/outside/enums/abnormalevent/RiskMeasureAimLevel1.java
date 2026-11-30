@@ -1,15 +1,11 @@
 package com.persagy.apccontrol.basic.outside.enums.abnormalevent;
 
-import com.alibaba.fastjson.serializer.JSONSerializable;
-import com.alibaba.fastjson.serializer.JSONSerializer;
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;
 import lombok.Getter;
 
-import java.io.IOException;
-import java.lang.reflect.Type;
 
 /**
  * 一级风控目标
@@ -34,8 +30,9 @@ public enum RiskMeasureAimLevel1 implements JSONSerializable, BaseEnum<String> {
     private final boolean isDelete;
     private final String extraValue;
 
-    public void write(JSONSerializer serializer, Object fieldName, Type fieldType, int features) throws IOException {
-        serializer.write(this.code);
+    @Override
+    public Object toJSONValue() {
+        return this.code;
     }
 
     public String getCode() {

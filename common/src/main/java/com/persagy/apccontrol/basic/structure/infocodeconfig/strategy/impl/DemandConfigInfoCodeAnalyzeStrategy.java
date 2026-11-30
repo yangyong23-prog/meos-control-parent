@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.strategy.impl;
 
 import cn.hutool.core.util.ObjectUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.base.domain.ValueObject;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDataModel;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDefineModel;

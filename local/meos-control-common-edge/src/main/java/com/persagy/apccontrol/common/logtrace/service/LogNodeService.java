@@ -3,7 +3,7 @@ package com.persagy.apccontrol.common.logtrace.service;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.common.logtrace.assembler.LogNodeAssembler;
 import com.persagy.apccontrol.common.logtrace.entity.LogNodeEntity;
 import com.persagy.apccontrol.common.logtrace.mapper.LogNodeMapper;

@@ -1,21 +1,21 @@
 package com.persagy.apccontrol.basic.model.enumtype;
 
-import com.alibaba.fastjson.parser.DefaultJSONParser;
-import com.alibaba.fastjson.parser.JSONToken;
-import com.alibaba.fastjson.parser.deserializer.ObjectDeserializer;
-import com.alibaba.fastjson.serializer.JSONSerializer;
-import com.alibaba.fastjson.serializer.ObjectSerializer;
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.baomidou.mybatisplus.annotation.IEnum;
 import com.fasterxml.jackson.annotation.JsonCreator;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.core.JsonParser;
+import tools.jackson.databind.DeserializationContext;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.deser.std.StdDeserializer;
+import tools.jackson.databind.ser.std.StdSerializer;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
-import java.io.IOException;
-import java.lang.reflect.Type;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -84,55 +84,39 @@ public enum ManualAutoSetEnum implements BaseEnum<Integer>, IEnum<Integer> {
     }
 
     /**
-     * fastjson序列化
-     *
-     * @author yuecaipu
-     * @date 2024/8/13 11:35
-     * @since v5.240801
+     * 序列化为 code（Jackson 3，替代原 fastjson ObjectSerializer）
      */
-
-    public static class ManualAutoSetSerializer implements ObjectSerializer {
+    public static class ManualAutoSetSerializer extends StdSerializer<ManualAutoSetEnum> {
 
         public ManualAutoSetSerializer() {
+            super(ManualAutoSetEnum.class);
         }
+
         @Override
-        public void write(JSONSerializer jsonSerializer, Object o, Object o1, Type fieldType, int i) throws IOException {
-            // 强制把值转换为ManualAutoSetEnum
-            ManualAutoSetEnum manualAutoSetEnum = (ManualAutoSetEnum) o;
-            // 序列化为自定义的code属性
-            jsonSerializer.out.writeInt(manualAutoSetEnum.getCode());
+        public void serialize(ManualAutoSetEnum value, JsonGenerator gen, SerializationContext ctxt)
+                throws JacksonException {
+            gen.writeNumber(value.getCode());
         }
     }
 
     /**
-     * fastjson反序列化
-     *
-     * @author yuecaipu
-     * @date 2024/8/13 11:35
-     * @since v5.240801
+     * 按 code 反序列化，匹配不到返回 null（Jackson 3，替代原 fastjson ObjectDeserializer）
      */
-    public static class ManualAutoSetDeserializer implements ObjectDeserializer {
+    public static class ManualAutoSetDeserializer extends StdDeserializer<ManualAutoSetEnum> {
+
         public ManualAutoSetDeserializer() {
-        }
-        @Override
-        public <T> T deserialze(DefaultJSONParser parser, Type type, Object o) {
-            // 解析值为字符串
-            Integer value = parser.parseObject(Integer.class);
-            // 遍历所有的枚举实例
-            for (ManualAutoSetEnum manualAutoSetEnum : ManualAutoSetEnum.values()) {
-                if (manualAutoSetEnum.getCode().equals(value)) {
-                    // 成功匹配，返回实例
-                    return (T) manualAutoSetEnum;
-                }
-            }
-            // 没有匹配到，可以抛出异常或者返回null
-            return null;
+            super(ManualAutoSetEnum.class);
         }
 
         @Override
-        public int getFastMatchToken() {
-            // 仅仅匹配字符串类型的值
-            return JSONToken.LITERAL_INT;
+        public ManualAutoSetEnum deserialize(JsonParser p, DeserializationContext ctxt) throws JacksonException {
+            Integer value = p.getValueAsInt();
+            for (ManualAutoSetEnum manualAutoSetEnum : ManualAutoSetEnum.values()) {
+                if (manualAutoSetEnum.getCode().equals(value)) {
+                    return manualAutoSetEnum;
+                }
+            }
+            return null;
         }
     }
 }

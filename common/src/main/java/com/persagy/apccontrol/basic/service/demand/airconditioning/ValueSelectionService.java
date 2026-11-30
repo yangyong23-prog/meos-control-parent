@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.demand.airconditioning;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.model.base.BasicsConfigTypeEnum;
 import com.persagy.apccontrol.basic.model.dto.demand.airconditioning.ValueSelectConfigDto;

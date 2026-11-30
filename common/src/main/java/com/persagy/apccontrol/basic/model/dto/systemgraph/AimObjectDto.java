@@ -1,9 +1,8 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
 import cn.hutool.core.annotation.PropIgnore;
-import com.alibaba.fastjson.JSON;
-import com.alibaba.fastjson.JSONObject;
-import com.alibaba.fastjson.annotation.JSONField;
+import com.persagy.apccontrol.basic.utils.JSON;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.DmpObjTypeEnum;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.InfoProperty;
@@ -25,16 +24,9 @@ public class AimObjectDto {
     private String info;
     @PropIgnore
     @JsonIgnore
-    @JSONField(
-            serialize = false
-    )
     private transient volatile JSONObject infoObject;
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Nonnull
     public JSONObject getInfoObject() {
         if (this.infoObject == null) {
@@ -53,50 +45,30 @@ public class AimObjectDto {
     }
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Schema(description = "id")
     public String getId() {
         return this.getInfoObject().getString(InfoProperty.ID.getCode());
     }
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Schema(description = "名称")
     public String getName() {
         return this.getInfoObject().getString(InfoProperty.NAME.getCode());
     }
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Schema(description = "本地编码")
     public String getLocalId() {
         return this.getInfoObject().getString(InfoProperty.LOCAL_ID.getCode());
     }
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Schema(description = "本地名称")
     public String getLocalName() {
         return this.getInfoObject().getString(InfoProperty.LOCAL_NAME.getCode());
     }
 
     @JsonIgnore
-    @JSONField(
-            serialize = false,
-            deserialize = false
-    )
     @Schema(description = "类编码")
     public String getClassCode() {
         return this.getInfoObject().getString(InfoProperty.CLASS_CODE.getCode());

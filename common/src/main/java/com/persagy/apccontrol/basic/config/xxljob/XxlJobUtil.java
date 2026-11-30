@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.config.xxljob;
 
-import com.alibaba.fastjson.JSONArray;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.framework.common.exception.BusinessException;
 import lombok.Data;
 import lombok.SneakyThrows;

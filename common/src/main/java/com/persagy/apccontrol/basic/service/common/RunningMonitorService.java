@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.common;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.BatchObjectInfoCodeConfigDTO;
 import com.persagy.apccontrol.basic.model.param.lighting.LightingInstanceStatusQueryParam;
 import com.persagy.apccontrol.basic.model.vo.InfoCodeValueVO;

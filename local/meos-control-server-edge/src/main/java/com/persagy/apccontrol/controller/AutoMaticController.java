@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.controller;
 
-import com.alibaba.fastjson.JSONArray;
+import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.common.service.command.InitManualAutoMaticService;
 import com.persagy.framework.common.entity.R;

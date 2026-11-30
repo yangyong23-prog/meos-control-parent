@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.structure.demand.model.valueobject;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.persagy.apccontrol.basic.model.base.domain.ValueObject;
 import com.persagy.apccontrol.basic.model.dto.demand.lighting.DemandLightingSceneTimeIntervalDTO;
@@ -98,7 +97,6 @@ public class DemandTimeValueObject implements ValueObject {
      * @since 5.240902.0
      */
     @JsonIgnore
-    @JSONField(serialize = false, deserialize = false)
     public boolean isSunRiseAndSetTimeType() {
         return getTimeType() == DemandTimeTypeEnum.SUNSET || getTimeType() == DemandTimeTypeEnum.SUNRISE;
     }

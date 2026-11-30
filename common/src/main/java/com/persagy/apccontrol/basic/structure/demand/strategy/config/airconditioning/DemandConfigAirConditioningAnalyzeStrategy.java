@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.structure.demand.strategy.config.airconditioning;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.config.properties.saas.children.demand.airconditioning.DemandAirconditioningDefaultSettingProperties;
 import com.persagy.apccontrol.basic.model.base.BasicsConfigTypeEnum;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandConfig;
@@ -84,7 +84,7 @@ public class DemandConfigAirConditioningAnalyzeStrategy extends AbstractDemandAi
                 return objectMapper.readValue(objectMapper.writeValueAsString(
                                 demandAirconditioningDefaultSettingProperties.getValueObject()),
                         DemandConfigAirconditioningValueObject.class);
-            } catch (JsonProcessingException e) {
+            } catch (JacksonException e) {
                 throw new RuntimeException(e);
             }
         } : emptyConfig();

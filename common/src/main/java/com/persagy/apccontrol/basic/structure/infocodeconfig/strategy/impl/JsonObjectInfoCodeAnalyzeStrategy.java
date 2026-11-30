@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.infocodeconfig.strategy.impl;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.base.domain.model.InfoCodeDataModel;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.enumeration.InfoCodeTypeEnum;
 import com.persagy.apccontrol.basic.structure.infocodeconfig.model.InfoCodeAggregate;

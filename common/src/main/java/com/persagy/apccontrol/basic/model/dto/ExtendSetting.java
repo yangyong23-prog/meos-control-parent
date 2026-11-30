@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.dto;
 
-import com.alibaba.fastjson.annotation.JSONField;
 import com.persagy.apccontrol.basic.model.enumtype.ManualAutoSetEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
@@ -22,7 +21,8 @@ import java.math.BigDecimal;
 public class ExtendSetting {
 
     @Schema(description = "手自动状态 0-人工 1-自动")
-    @JSONField(serializeUsing  = ManualAutoSetEnum.ManualAutoSetSerializer.class, deserializeUsing  = ManualAutoSetEnum.ManualAutoSetDeserializer.class)
+    @JsonSerialize(using = ManualAutoSetEnum.ManualAutoSetSerializer.class)
+    @JsonDeserialize(using = ManualAutoSetEnum.ManualAutoSetDeserializer.class)
     private ManualAutoSetEnum manualAutoSet;
 
     @Schema(description = "冷却塔散热趋近温差ΔT")

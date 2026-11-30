@@ -1,9 +1,9 @@
 package com.persagy.apccontrol.basic.structure.translation;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.exception.enumeration.BusinessErrorEnum;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.framework.common.exception.enums.ErrorCodeConstants;
@@ -62,7 +62,7 @@ public abstract class BaseTranslationTemplate implements LogComponent {
         ObjectMapper objectMapper = SpringUtil.getBean(ObjectMapper.class);
         try {
             return objectMapper.readValue(response, JsonNode.class);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             logProjectInstance().error("解析响应失败", e, Pair.of("response", response));
             throw new ApplicationException(ErrorCodeConstants.SERVICE_ERROR_C0122, "Can not parse response");
         }

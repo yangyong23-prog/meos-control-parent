@@ -1,8 +1,8 @@
 package com.persagy.apccontrol.basic.service.demand.blacklist;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.dto.demand.blacklist.BasicsDemandBlacklistRuleDTO;
 import com.persagy.apccontrol.basic.model.dto.demand.blacklist.DemandBlacklistIntoSpacesRuleDTO;
 import com.persagy.apccontrol.basic.model.dto.demand.blacklist.DemandBlacklistRemoveSpacesRuleDTO;

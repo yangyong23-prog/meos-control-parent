@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.opt;
 
 import com.alibaba.ttl.threadpool.TtlExecutors;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.framework.redis.cache.RedisCacheUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.sse.strategy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;

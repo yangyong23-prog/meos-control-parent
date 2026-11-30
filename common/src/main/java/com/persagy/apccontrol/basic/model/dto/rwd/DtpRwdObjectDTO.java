@@ -1,10 +1,9 @@
 package com.persagy.apccontrol.basic.model.dto.rwd;
 
-import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonAnyGetter;
 import com.fasterxml.jackson.annotation.JsonAnySetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.model.base.InfoCodeEnum;
@@ -91,7 +90,8 @@ public class DtpRwdObjectDTO implements PropertyDescriptorParser {
     private Set<String> relObjIds;
 
     @Schema(description = "未定义属性列表")
-    @JSONField(unwrapped = true)
+    @JsonAnyGetter
+    @JsonAnySetter
     @FieldNameConstants.Exclude
     private Map<String, Object> undefinedProperties;
 

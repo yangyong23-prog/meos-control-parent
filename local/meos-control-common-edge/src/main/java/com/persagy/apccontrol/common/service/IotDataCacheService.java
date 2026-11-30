@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.service;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
 import com.persagy.apccontrol.basic.model.enumtype.EnumIotDataType;
 import com.persagy.apccontrol.basic.model.vo.FeedbackInfoMsgMqttVO;

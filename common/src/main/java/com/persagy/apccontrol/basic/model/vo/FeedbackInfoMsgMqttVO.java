@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.persagy.apccontrol.basic.model.base.CommonConst;

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.opt;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;

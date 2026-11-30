@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.abstracts;
 import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.StrUtil;
 import cn.hutool.http.Method;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.persagy.apccontrol.basic.controller.shellconfig.param.BatchQueryShellConfigParam;

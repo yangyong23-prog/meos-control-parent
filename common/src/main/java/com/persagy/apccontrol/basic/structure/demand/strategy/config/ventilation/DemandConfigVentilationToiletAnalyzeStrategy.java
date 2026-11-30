@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.demand.strategy.config.ventilation;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.config.properties.saas.children.demand.ventilation.DemandVentilationProperties;
 import com.persagy.apccontrol.basic.structure.common.enumeration.InheritConfigTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;

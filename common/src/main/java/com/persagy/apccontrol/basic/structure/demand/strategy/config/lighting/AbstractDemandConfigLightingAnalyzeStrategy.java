@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.demand.strategy.config.lighting;
 
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.model.vo.demand.lighting.FeedbackConsistencyConflictVO;
 import com.persagy.apccontrol.basic.service.demand.validator.DemandLightingFeedbackConsistencyValidator;
 import com.persagy.apccontrol.basic.structure.common.enumeration.InheritConfigTypeEnum;

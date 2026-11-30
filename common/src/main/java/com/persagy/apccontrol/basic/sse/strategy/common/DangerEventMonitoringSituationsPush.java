@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.sse.strategy.common;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.outside.dto.dangerevent.DangerEventMsgDTO;
 import com.persagy.apccontrol.basic.outside.dto.riskevent.InstanceTreeMonitoringSituationChangeMsgDTO;

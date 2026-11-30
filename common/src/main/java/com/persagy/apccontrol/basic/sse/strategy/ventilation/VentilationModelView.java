@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.sse.strategy.ventilation;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.alibaba.nacos.api.cmdb.pojo.EntityEventType;
-import com.fasterxml.jackson.core.type.TypeReference;
+import tools.jackson.core.type.TypeReference;
 import com.persagy.apccontrol.basic.model.vo.kitchen.KitChenRangeHoodEquipStatisticsVo;
 import com.persagy.apccontrol.basic.service.ventilation.VentilationIotService;
 import com.persagy.apccontrol.basic.sse.SseEmitterEventEnum;

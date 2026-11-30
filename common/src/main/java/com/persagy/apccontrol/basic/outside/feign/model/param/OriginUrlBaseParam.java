@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.model.param;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 
 /**
  * 原始请求参数

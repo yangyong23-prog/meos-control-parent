@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.config;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import lombok.RequiredArgsConstructor;

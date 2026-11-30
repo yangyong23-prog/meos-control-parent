@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.demand.blacklist.handler;
 
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandBlacklistTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateTypeEnum;
 import org.springframework.lang.NonNull;

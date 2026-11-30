@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph.adm;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

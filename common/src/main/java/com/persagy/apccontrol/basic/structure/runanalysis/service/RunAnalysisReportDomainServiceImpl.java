@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.structure.runanalysis.service;
 
 import cn.hutool.core.collection.CollectionUtil;
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.controller.shellconfig.param.QueryShellConfigParam;

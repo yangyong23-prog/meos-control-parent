@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.config.dao.handler;
 
-import com.alibaba.fastjson.JSON;
+import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.LegendAnchor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;

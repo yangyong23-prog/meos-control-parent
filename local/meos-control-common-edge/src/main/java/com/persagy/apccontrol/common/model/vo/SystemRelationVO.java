@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.model.vo;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.rwd.BaseNamePropertyDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.BaseShaftPropertyDTO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.convert;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.ibatis.type.BaseTypeHandler;
 import org.apache.ibatis.type.JdbcType;
@@ -42,7 +42,7 @@ public class JackSonTypeHandlerPlus<T> extends BaseTypeHandler<Object> {
     public void setNonNullParameter(PreparedStatement ps, int i, Object parameter, JdbcType jdbcType) throws SQLException {
         try {
             ps.setString(i, objectMapper.writeValueAsString(parameter));
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new SQLException("Error occurred when serializing parameter to JSON", e);
         }
     }
@@ -86,7 +86,7 @@ public class JackSonTypeHandlerPlus<T> extends BaseTypeHandler<Object> {
             } else {
                 return objectMapper.readValue(dbData, Object.class);
             }
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new RuntimeException("Error occurred when deserializing JSON to object", e);
         }
     }

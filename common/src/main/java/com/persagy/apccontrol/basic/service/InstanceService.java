@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.rwd.*;
 import com.persagy.apccontrol.basic.model.param.common.EquipmentQueryParam;
 import com.persagy.apccontrol.basic.model.param.rwd.*;

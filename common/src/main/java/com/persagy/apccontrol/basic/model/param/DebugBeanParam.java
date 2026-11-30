@@ -1,10 +1,10 @@
 package com.persagy.apccontrol.basic.model.param;
 
 import cn.hutool.extra.spring.SpringUtil;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.type.TypeFactory;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.type.TypeFactory;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -115,7 +115,7 @@ public class DebugBeanParam {
                     methodParameters[i] = objectMapper.readValue(parameterString, javaType);
                 } catch (ClassNotFoundException e) {
                     throw new ValidationException(String.format(LocaleMessageUtil.getMessage("key_ca8d4c347ad948a6a4b74d7b098ee2a7"), entry.getType()));
-                } catch (JsonProcessingException e) {
+                } catch (JacksonException e) {
                     throw new ValidationException(String.format(LocaleMessageUtil.getMessage("key_3b0632b9891c45ffb4acef5bbd95ada3"), entry.getValue()));
                 }
             }

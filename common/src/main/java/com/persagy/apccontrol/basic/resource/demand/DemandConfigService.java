@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource.demand;
 
-import com.fasterxml.jackson.databind.JsonNode;
+import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.config.dao.BaseService;
 import com.persagy.apccontrol.basic.model.entity.demand.DemandConfig;
 import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConfigByInstanceRepositoryBatchQueryParam;

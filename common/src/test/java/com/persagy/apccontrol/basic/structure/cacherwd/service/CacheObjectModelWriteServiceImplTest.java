@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.cacherwd.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.CacheLockKey;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.entity.cache.CacheObject;

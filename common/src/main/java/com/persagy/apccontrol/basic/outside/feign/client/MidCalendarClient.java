@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.client;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.outside.feign.model.param.calendar.*;
 import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.common.DtpRwdCommonParam;
 import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerResponse;

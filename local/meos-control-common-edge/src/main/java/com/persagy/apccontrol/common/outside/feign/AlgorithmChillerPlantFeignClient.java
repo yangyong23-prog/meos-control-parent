@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.common.outside.feign;
 
-import com.alibaba.fastjson.JSONObject;
+import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerResponse;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.openfeign.FeignClient;
