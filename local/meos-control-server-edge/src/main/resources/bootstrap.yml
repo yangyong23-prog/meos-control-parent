@@ -63,7 +63,9 @@ spring:
         namespace: ${persagy.nacos.namespace}
         group: ${persagy.nacos.group}
         shared-configs:
-          - dataId: x-common.yml
+          # 边缘盒子统一共享配置为 x-common-edge.yml（x-common.yml 按规划下线）。
+          # 需临时回退时设置环境变量 PERSAGY_NACOS_SHARED_CONFIG=x-common.yml，无需重新打包。
+          - dataId: ${persagy.nacos.shared-config:x-common-edge.yml}
             group: ${persagy.nacos.group}
             refresh: true
         configLongPollTimeout: 6000
