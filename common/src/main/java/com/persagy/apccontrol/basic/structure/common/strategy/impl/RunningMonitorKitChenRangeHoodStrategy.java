@@ -39,7 +39,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -82,8 +82,8 @@ public class RunningMonitorKitChenRangeHoodStrategy extends BaseRunningMonitorSt
 
     @Override
     public List<DtpRwdSpaceDTO> listSpaces(
-            @NotNull RunningMonitorSecondTypeEnum runningMonitorSecondType,
-            @NotNull DemandInstanceValueObject instance,
+            @NonNull RunningMonitorSecondTypeEnum runningMonitorSecondType,
+            @NonNull DemandInstanceValueObject instance,
             @Nullable String... withColumns) {
         return Collections.emptyList();
     }

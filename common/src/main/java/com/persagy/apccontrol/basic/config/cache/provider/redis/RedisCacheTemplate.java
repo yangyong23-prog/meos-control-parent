@@ -3,7 +3,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import cn.hutool.crypto.digest.MD5;
 import com.alibaba.nacos.common.utils.CollectionUtils;
-import com.alibaba.nacos.common.utils.MapUtils;
+import org.apache.commons.collections4.MapUtils;
 import com.persagy.apccontrol.basic.config.NacosSwitchConfig;
 import com.persagy.apccontrol.basic.config.RedisCacheExpUtil;
 import com.persagy.apccontrol.basic.config.RedisKey;

@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.systemgraph.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphDetail;
 import com.persagy.apccontrol.basic.service.systemgraph.SystemGraphDetailService;
 import com.persagy.apccontrol.basic.mapper.SystemGraphDetailMapper;

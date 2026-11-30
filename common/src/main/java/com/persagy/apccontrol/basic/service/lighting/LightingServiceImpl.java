@@ -21,7 +21,7 @@
 //import lombok.RequiredArgsConstructor;
 //import org.apache.commons.collections4.CollectionUtils;
 //import org.apache.commons.lang3.StringUtils;
-//import org.jetbrains.annotations.NotNull;
+//import org.jspecify.annotations.NonNull;
 //import org.springframework.beans.factory.annotation.Autowired;
 //import org.springframework.lang.NonNull;
 //import org.springframework.lang.Nullable;
@@ -44,7 +44,7 @@
 //public class LightingServiceImpl extends AbstractLightingService {
 //
 //
-//    @NotNull
+//    @NonNull
 //    @Override
 //    public Map<String, String> getOnlineMap(String groupCode, String projectId, List<String> objectIdList) {
 //        return Collections.emptyMap();

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.airterminal;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.entity.AnalysisAirConditionerSpace;
 import com.persagy.apccontrol.basic.model.entity.po.AnalysisAirConditionerSpacePO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;

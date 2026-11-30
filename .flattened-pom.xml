@@ -216,6 +216,10 @@
                     <encoding>${project.build.sourceEncoding}</encoding>
                     <!-- 允许参数配置 -->
                     <parameters>true</parameters>
+                    <compilerArgs>
+                        <arg>-Xmaxerrs</arg>
+                        <arg>10000</arg>
+                    </compilerArgs>
                     <!-- ★ 覆盖父POM的skip配置，启用编译 ★ -->
                     <skip>false</skip>
                     <annotationProcessorPaths>

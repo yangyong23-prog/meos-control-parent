@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.service.systemgraph;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.UpdateTemplateNameDTO;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphTemplateLegendSelectDto;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphTemplateStatus;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 

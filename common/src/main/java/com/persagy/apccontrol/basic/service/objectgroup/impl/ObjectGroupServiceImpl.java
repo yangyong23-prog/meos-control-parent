@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.service.objectgroup.impl;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.ObjectGroupMapper;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdEquipmentDTO;
@@ -30,7 +30,7 @@ import com.persagy.validate.utility.exception.ApplicationException;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -270,7 +270,7 @@ public class ObjectGroupServiceImpl extends ServiceImpl<ObjectGroupMapper, Objec
         return save;
     }
 
-    @NotNull
+    @NonNull
     private List<ObjectGroupRelation> buildObjectGroupRelations(List<ObjectGroupRelationParam> objects, Long groupId) {
         List<ObjectGroupRelation> objectList = new ArrayList<>();
         for (ObjectGroupRelationParam object : objects) {

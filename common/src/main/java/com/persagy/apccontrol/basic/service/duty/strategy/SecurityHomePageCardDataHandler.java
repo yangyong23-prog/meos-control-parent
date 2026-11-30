@@ -25,7 +25,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.SetUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Triple;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -63,7 +63,7 @@ public class SecurityHomePageCardDataHandler extends AbstractHomePageCardDataHan
             InfoCodeEnum.DEPLOY_WITHDRAWALARM_STATUS.getCode()
     );
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.SECURITY;

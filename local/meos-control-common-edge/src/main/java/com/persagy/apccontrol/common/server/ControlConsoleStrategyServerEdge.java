@@ -16,7 +16,7 @@ import com.persagy.apccontrol.common.service.HotColdStationStrategyService;
 import com.persagy.apccontrol.common.service.StrategyService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -41,7 +41,7 @@ public class ControlConsoleStrategyServerEdge extends AbstractControlConsoleStra
     private final EquipRecordService equipRecordService;
 
     @Override
-    public RunningStrategyVO<ChillerUnitRunningPlanVO> listChillerRunningStrategy(@NotNull ChillerRunningStrategyQueryParam param) {
+    public RunningStrategyVO<ChillerUnitRunningPlanVO> listChillerRunningStrategy(@NonNull ChillerRunningStrategyQueryParam param) {
         return strategyService.listChillerRunningStrategy(param);
     }
 

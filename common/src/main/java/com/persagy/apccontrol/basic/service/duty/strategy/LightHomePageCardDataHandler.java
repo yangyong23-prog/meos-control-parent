@@ -36,7 +36,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -83,7 +83,7 @@ public class LightHomePageCardDataHandler extends AbstractHomePageCardDataHandle
     @Resource
     private @NonNull CacheObjectRepository cacheObjectRepository;
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.LIGHTING;

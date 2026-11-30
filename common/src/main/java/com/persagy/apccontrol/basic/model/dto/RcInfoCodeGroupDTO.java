@@ -7,7 +7,7 @@ import com.google.gson.GsonBuilder;
 import com.persagy.apccontrol.basic.constant.LocalCacheConstant;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
 import lombok.*;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.*;
 import java.util.stream.Collectors;
@@ -48,7 +48,7 @@ public class RcInfoCodeGroupDTO implements Comparable<RcInfoCodeGroupDTO> {
     private List<RcInfoCodeCfg> infoCodes;
 
     @Override
-    public int compareTo(@NotNull RcInfoCodeGroupDTO o) {
+    public int compareTo(@NonNull RcInfoCodeGroupDTO o) {
         if (this.ordered == null || o.getOrdered() == null) {
             return -1;
         }

@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.entity.InfoCodeSetExtend;
 import com.persagy.apccontrol.basic.model.enumtype.ManualAutoSetEnum;
 

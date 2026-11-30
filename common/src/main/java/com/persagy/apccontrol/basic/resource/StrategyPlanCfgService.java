@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.entity.strategy.StrategyPlanCfg;
 import com.persagy.apccontrol.basic.resource.param.strategy.StrategyPlanCfgQueryDaoParam;
 import org.springframework.lang.NonNull;

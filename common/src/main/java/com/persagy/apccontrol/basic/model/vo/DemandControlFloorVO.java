@@ -5,7 +5,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -49,7 +49,7 @@ public class DemandControlFloorVO implements Comparable<DemandControlFloorVO> {
     private Boolean abnormalStatus;
 
     @Override
-    public int compareTo(@NotNull DemandControlFloorVO o) {
+    public int compareTo(@NonNull DemandControlFloorVO o) {
         if (this.floorSequenceId != null && o.getFloorSequenceId() != null) {
             return this.floorSequenceId.compareTo(o.getFloorSequenceId());
         }

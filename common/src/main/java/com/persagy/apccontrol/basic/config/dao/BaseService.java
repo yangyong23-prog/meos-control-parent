@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.config.dao.check.CheckProvider;
 import com.persagy.apccontrol.basic.exception.enumeration.MybatisServiceErrorEnum;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;

@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.metadata.IPage;
 import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.config.NacosSwitchConfig;
 import com.persagy.apccontrol.basic.config.RedisKey;
 import com.persagy.apccontrol.basic.mapper.RunningLogMapper;
@@ -20,7 +20,7 @@ import com.persagy.apccontrol.basic.resource.param.runningLog.QueryLogCategoryPa
 import com.persagy.apccontrol.basic.service.cache.RedissonDistributedLockerService;
 import com.persagy.framework.common.context.ContextUtil;
 import org.apache.commons.collections4.CollectionUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -102,7 +102,7 @@ public class RunningLogServiceResourceImpl extends ServiceImpl<RunningLogMapper,
     }
     
     @Override
-    public IPage<RunningLog> queryRunningLogListByPage(@NotNull NowRunningLogQueryParam queryParam) {
+    public IPage<RunningLog> queryRunningLogListByPage(@NonNull NowRunningLogQueryParam queryParam) {
         IPage<RunningLog> page = new Page<>(queryParam.getPageNumber(), queryParam.getPageSize(), true);
         
         LambdaQueryWrapper<RunningLog> wrapper = new LambdaQueryWrapper<>();

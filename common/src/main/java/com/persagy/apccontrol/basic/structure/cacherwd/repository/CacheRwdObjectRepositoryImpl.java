@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.structure.cacherwd.repository;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.model.base.BaseDO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.resource.cache.param.CacheRwdObjectQueryDaoParam;

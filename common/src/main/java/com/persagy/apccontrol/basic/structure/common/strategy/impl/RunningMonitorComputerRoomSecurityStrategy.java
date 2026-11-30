@@ -71,7 +71,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -811,7 +811,7 @@ public class RunningMonitorComputerRoomSecurityStrategy
         logProjectInstance().debug("设备-静态对象", Pair.of("data", stopWatch.prettyPrintByGroup()));
         return equipments;
     }
-    @NotNull
+    @NonNull
     private Set<String> getFilterExcludeClassCodes() {
         Set<String> filterExcludeClassCodes = Collections.synchronizedSet(new HashSet<>());
         List<CompletableFuture<Void>> futures = new ArrayList<>();

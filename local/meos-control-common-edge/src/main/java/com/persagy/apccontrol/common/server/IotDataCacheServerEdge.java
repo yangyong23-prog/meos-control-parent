@@ -30,7 +30,7 @@ import com.persagy.framework.common.context.ContextUtil;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
@@ -264,8 +264,8 @@ public class IotDataCacheServerEdge extends AbstractIotDataCacheServer<FeedbackI
      */
     @Override
     public Map<String, Map<String, Map<String, String>>> queryObjectIdInfoCodeHistory(@NonNull DtpRwdPersistenceTimeTypeEnum ipType,
-                                                                                      @NotNull Collection<String> objectIds,
-                                                                                      @NotNull Collection<String> infoCodeList) {
+                                                                                      @NonNull Collection<String> objectIds,
+                                                                                      @NonNull Collection<String> infoCodeList) {
         List<QueryTwinDataOnMomentDTO> objectList = new ArrayList<>();
         Set<String> infoCodes = new HashSet<>(infoCodeList);
         for (String objectId : objectIds) {

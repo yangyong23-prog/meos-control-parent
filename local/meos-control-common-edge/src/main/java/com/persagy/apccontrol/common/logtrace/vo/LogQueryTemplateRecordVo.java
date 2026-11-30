@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.common.logtrace.vo;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 
 import com.persagy.apccontrol.common.logtrace.entity.LogGroupTemplateEntity;
 import lombok.Data;

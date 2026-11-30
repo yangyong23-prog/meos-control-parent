@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.service.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.systemgraph.UpdateGraphDTO;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphData;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.EnumSystemGraphStatus;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.SystemGraphInstanceVo;
 

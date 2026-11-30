@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.base.InstanceTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.EnumCalculateValueType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -146,7 +146,7 @@ public class DemandControlSpaceVO implements Comparable<DemandControlSpaceVO> {
     private BigDecimal co2Thresold;*/
 
     @Override
-    public int compareTo(@NotNull DemandControlSpaceVO o) {
+    public int compareTo(@NonNull DemandControlSpaceVO o) {
         if (this.localId != null && o.getLocalId() != null) {
             return this.localId.compareTo(o.getLocalId());
         }

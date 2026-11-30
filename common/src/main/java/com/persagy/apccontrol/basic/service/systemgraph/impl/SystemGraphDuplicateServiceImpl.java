@@ -3,7 +3,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.SystemGraphDuplicateMapper;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraph;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphData;
@@ -21,7 +21,7 @@ import com.persagy.validate.utility.exception.ApplicationException;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -254,7 +254,7 @@ public class SystemGraphDuplicateServiceImpl extends ServiceImpl<SystemGraphDupl
      * @since 7.250501.0
      */
     @Override
-    public Map<Long, SystemGraphInstanceVo> mapSystemGraphDataByDuplicateIds(@NotNull Collection<Long> duplicateIds) {
+    public Map<Long, SystemGraphInstanceVo> mapSystemGraphDataByDuplicateIds(@NonNull Collection<Long> duplicateIds) {
         if (CollectionUtils.isEmpty(duplicateIds)) {
             return Collections.emptyMap();
         }

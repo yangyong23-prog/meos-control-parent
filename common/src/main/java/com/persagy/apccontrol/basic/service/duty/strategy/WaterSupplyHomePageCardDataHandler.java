@@ -25,7 +25,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.compress.utils.Lists;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,7 +52,7 @@ public class WaterSupplyHomePageCardDataHandler extends AbstractHomePageCardData
     private static final String LOG_TAG = "运行值班首页-给排水";
 
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.WATER_SUPPLY;

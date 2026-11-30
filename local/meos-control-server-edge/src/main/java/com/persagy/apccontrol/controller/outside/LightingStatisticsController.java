@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.controller.outside;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.persagy.apccontrol.basic.model.enumtype.outside.energy.StatisticsTypeEnum;
 import com.persagy.apccontrol.basic.model.vo.outside.energy.StatisticsVO;
 import com.persagy.apccontrol.service.LightingStatisticsService;

@@ -72,7 +72,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Service;
@@ -443,7 +443,7 @@ public class RunningMonitorServiceImpl implements RunningMonitorService {
     }
 
 
-    @NotNull
+    @NonNull
     @Override
     public Map<String, Set<String>> getBindRule(String groupCode, String projectId, List<JSONObject> objectList) {
         List<ClassCode> classCodes = new ArrayList<>();
@@ -458,7 +458,7 @@ public class RunningMonitorServiceImpl implements RunningMonitorService {
         return object_infoCode;
     }
 
-    @NotNull
+    @NonNull
     private ExecSend getManualAutoStatusSendResult(String groupCode, RunningModeDTO dto, List<JSONObject> objectList, Map<String, Set<String>> object_infoCode, String sysClassCode, String systemId) {
         boolean auto = "1".equals(dto.getModel());
         StringBuilder stringBuilder = new StringBuilder();
@@ -551,7 +551,7 @@ public class RunningMonitorServiceImpl implements RunningMonitorService {
         return sendResult;
     }
 
-    @NotNull
+    @NonNull
     private List<JSONObject> getObjectInfo(String groupCode, RunningModeDTO dto, Set<String> objectIds) {
         List<String> equipmentIds = CollectionUtil.isEmpty(objectIds) ? null : objectIds.stream().filter(item -> !item.startsWith("Sy")).distinct().collect(Collectors.toList());
         List<JSONObject> objectList = CollectionUtil.isEmpty(equipmentIds) ? null : this.bizDtpRwdService.queryObjectList(groupCode, dto.getProjectId(), equipmentIds);

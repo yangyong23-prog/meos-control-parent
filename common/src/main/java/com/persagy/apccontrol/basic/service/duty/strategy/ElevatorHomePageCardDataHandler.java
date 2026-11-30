@@ -27,7 +27,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.framework.common.context.ContextUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -54,7 +54,7 @@ public class ElevatorHomePageCardDataHandler extends AbstractHomePageCardDataHan
     private static final String FUNC_TYPE = "funcType";
     private static final String ACTIVE_STATUS_VALUE = "1";
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.ELEVATOR;

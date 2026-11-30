@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.controller.security;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.persagy.apccontrol.basic.model.param.security.SecurityDashboardQueryParam;
 import com.persagy.apccontrol.basic.model.param.security.SecurityModelViewParam;
 import com.persagy.apccontrol.basic.model.vo.rwd.DtpRwdSpaceRelObjVO;

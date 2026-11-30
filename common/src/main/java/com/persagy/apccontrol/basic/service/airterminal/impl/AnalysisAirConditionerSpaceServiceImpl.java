@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.airterminal.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.config.NacosSwitchConfig;
 import com.persagy.apccontrol.basic.mapper.AnalysisAirConditionerSpaceMapper;
 import com.persagy.apccontrol.basic.model.entity.AnalysisAirConditionerSpace;

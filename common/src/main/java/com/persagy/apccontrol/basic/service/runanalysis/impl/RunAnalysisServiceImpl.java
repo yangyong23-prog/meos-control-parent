@@ -94,7 +94,7 @@ import org.apache.commons.lang3.ArrayUtils;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -1015,7 +1015,7 @@ public class RunAnalysisServiceImpl implements RunAnalysisService {
      * @return {@code Map<String, List<DtpRwdObjectDTO>> }
      * @since 7.250701.0
      */
-    @NotNull
+    @NonNull
     private Map<String, List<DtpRwdObjectDTO>> getEquipInGroupClassCodeMap(List<RunAnalysisConfigVO> configVOS, Map<String, List<DtpRwdObjectDTO>> rwdObjectClassCodeMap) {
         Set<String> groupClassCodeSet = configVOS.stream().filter(e -> e.getGroupType() == GroupTypeEnum.EQUIP_IN_GROUP).flatMap(e -> e.getByClassCode().stream()).collect(Collectors.toSet());
         Set<String> equipInGroupClassCodeSet = configVOS.stream().filter(e -> e.getGroupType() == GroupTypeEnum.EQUIP_IN_GROUP).flatMap(e -> e.getEquipInGroup().stream()).collect(Collectors.toSet());
@@ -1050,7 +1050,7 @@ public class RunAnalysisServiceImpl implements RunAnalysisService {
      * @return {@code Map<String, Map<String, Object>> }
      * @since 7.250801.0
      */
-    @NotNull
+    @NonNull
     private JSONObject buildClassCodeConditionMap(List<RunAnalysisConfigVO> configVOS, Set<String> groupClassCodeSet) {
         JSONObject condition = new JSONObject();
         groupClassCodeSet.forEach(classCode -> {
@@ -1115,7 +1115,7 @@ public class RunAnalysisServiceImpl implements RunAnalysisService {
      * @param classCodeObjectIdInfoCodesMap
      * @return {@link List }<{@link AnalysisDataTreeVO.ObjectInfo }>
      */
-    private List<AnalysisDataTreeVO.ObjectInfo> buildObjectInfoList(@NotNull List<String> classCodeList, @NotNull Map<String, List<DtpRwdObjectDTO>> rwdObjectClassCodeMap,
+    private List<AnalysisDataTreeVO.ObjectInfo> buildObjectInfoList(@NonNull List<String> classCodeList, @NonNull Map<String, List<DtpRwdObjectDTO>> rwdObjectClassCodeMap,
                                                                     @org.jetbrains.annotations.Nullable JSONObject classCodeConditionMap, Map<String, Map<String, Set<String>>> classCodeObjectIdInfoCodesMap,
                                                                     String infoCode) {
         List<AnalysisDataTreeVO.ObjectInfo> resultList = new ArrayList<>();

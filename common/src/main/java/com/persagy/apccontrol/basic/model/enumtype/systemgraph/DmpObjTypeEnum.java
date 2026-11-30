@@ -1,5 +1,8 @@
 package com.persagy.apccontrol.basic.model.enumtype.systemgraph;
 
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.persagy.apccontrol.basic.utils.JSONSerializable;
+
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 

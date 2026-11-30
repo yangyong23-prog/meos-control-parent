@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.service.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.systemgraph.RequestSystemGraphDTO;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphGenerateParameter;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 
 /**
 * @author persagy

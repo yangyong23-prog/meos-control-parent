@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.instance.config.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.convert.InstanceConfigConvert;
 import com.persagy.apccontrol.basic.mapper.InstanceConfigMapper;
 import com.persagy.apccontrol.basic.model.entity.instance.config.InstanceConfig;

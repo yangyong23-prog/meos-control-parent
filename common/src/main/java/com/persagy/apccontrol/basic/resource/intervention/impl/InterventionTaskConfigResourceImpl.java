@@ -19,7 +19,7 @@ import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.validate.utility.annotation.jsr.NonNull;
 import org.apache.commons.collections4.IterableUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
@@ -153,11 +153,11 @@ public class InterventionTaskConfigResourceImpl extends BaseServiceImpl<Interven
     }
 
     @Override
-    public List<InterventionTaskConfig> queryListByTypeAndInstanceIds(@NotNull RunningMonitorTypeEnum runningMonitorType,
+    public List<InterventionTaskConfig> queryListByTypeAndInstanceIds(@NonNull RunningMonitorTypeEnum runningMonitorType,
                                                                       @Nullable RunningMonitorSecondTypeEnum runningMonitorSecondType,
-                                                                      @NotNull InterventionTaskConfigDataTypeEnum type,
+                                                                      @NonNull InterventionTaskConfigDataTypeEnum type,
                                                                       @Nullable InterventionInstanceTypeEnum instanceType,
-                                                                      @NotNull Collection<String> instanceIds) {
+                                                                      @NonNull Collection<String> instanceIds) {
         return this.lambdaQuery()
                 .eq(InterventionTaskConfig::getProjectId, ContextUtil.getProjectId())
                 .eq(InterventionTaskConfig::getRunningMonitorType, runningMonitorType)

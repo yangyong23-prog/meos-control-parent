@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.controller.logtrace;
 
+import io.swagger.v3.oas.annotations.Operation;
+
 
 import com.persagy.apccontrol.common.logtrace.dto.LogInfoAddDto;
 import com.persagy.apccontrol.common.logtrace.dto.LogQuerySearchDto;

@@ -1,5 +1,8 @@
 package com.persagy.apccontrol.basic.outside.feign.client;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+
 import com.persagy.apccontrol.basic.outside.dto.riskevent.TaskInfoDTO;
 import com.persagy.framework.common.entity.R;
 import org.springframework.cloud.openfeign.FeignClient;

@@ -3,7 +3,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.SystemGraphAsyncJobMapper;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.GraphJobParam;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphAsyncGenerateDTO;

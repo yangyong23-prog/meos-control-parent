@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 /**
  * @author zyc

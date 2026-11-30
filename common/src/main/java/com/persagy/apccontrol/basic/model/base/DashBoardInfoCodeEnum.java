@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.annotation.IEnum;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -167,7 +167,7 @@ public enum DashBoardInfoCodeEnum implements BaseEnum<String>, IEnum<String> {
      * @return {@code Integer }
      * @since 7.250801.0
      */
-    @NotNull
+    @NonNull
     public static Integer getOrder(String code) {
         for (DashBoardInfoCodeEnum value : DashBoardInfoCodeEnum.values()) {
             if (code.equals(value.getCode())) {

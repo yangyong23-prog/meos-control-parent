@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.outside.enums.abnormalevent;
 
+import com.persagy.apccontrol.basic.utils.JSONSerializable;
+
 import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;

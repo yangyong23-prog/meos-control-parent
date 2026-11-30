@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.cacherwd.repository;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.resource.cache.param.CacheRwdObjectQueryDaoParam;
 import com.persagy.apccontrol.basic.structure.cacherwd.model.entity.CacheRwdObject;

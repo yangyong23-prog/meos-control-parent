@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.resource.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.StrategyPlanCfgMapper;
 import com.persagy.apccontrol.basic.model.entity.strategy.StrategyPlanCfg;
 import com.persagy.apccontrol.basic.resource.StrategyPlanCfgService;

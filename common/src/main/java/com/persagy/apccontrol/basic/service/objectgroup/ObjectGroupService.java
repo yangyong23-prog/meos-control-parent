@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.objectgroup;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.entity.objectgroup.ObjectGroup;
 import com.persagy.apccontrol.basic.model.param.objectgroup.ObjectGroupParam;

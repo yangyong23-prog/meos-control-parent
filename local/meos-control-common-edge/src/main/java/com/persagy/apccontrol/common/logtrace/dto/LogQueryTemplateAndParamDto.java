@@ -1,5 +1,8 @@
 package com.persagy.apccontrol.common.logtrace.dto;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import io.swagger.v3.oas.annotations.Parameter;
+
 import lombok.Data;
 
 import jakarta.validation.constraints.NotEmpty;

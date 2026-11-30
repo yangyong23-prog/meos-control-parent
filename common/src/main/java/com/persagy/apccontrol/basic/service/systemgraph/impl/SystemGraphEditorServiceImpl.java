@@ -47,8 +47,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -625,7 +625,7 @@ public class SystemGraphEditorServiceImpl implements SystemGraphEditorService {
 
     @Override
     @Transactional(rollbackFor = Exception.class)
-    public Boolean copyDetailData(@NotNull CopyDetailDataParam param) {
+    public Boolean copyDetailData(@NonNull CopyDetailDataParam param) {
         Long sourceDuplicateId = param.getSourceDuplicateId();
         Long targetDuplicateId = param.getTargetDuplicateId();
         if (sourceDuplicateId.equals(targetDuplicateId)) {

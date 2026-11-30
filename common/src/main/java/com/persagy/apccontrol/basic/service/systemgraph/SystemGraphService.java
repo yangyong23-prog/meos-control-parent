@@ -11,12 +11,12 @@ import com.persagy.apccontrol.basic.model.dto.systemgraph.RequestSystemGraphDTO;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphGenerateInstanceDto;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraph;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdClassCodeEnum;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.*;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.config.GraphConfigVo;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.config.GraphInformationVo;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.lang.Nullable;
 
 import java.util.*;
@@ -71,7 +71,7 @@ public interface SystemGraphService extends IService<SystemGraph>, LogComponent 
             "SETDIV"
     );
 
-    SystemGraphInstanceVo initSystemGraphData(@NotNull RequestSystemGraphDTO graphGenerateLoadDto, Boolean isNotEdit, String jobId);
+    SystemGraphInstanceVo initSystemGraphData(@NonNull RequestSystemGraphDTO graphGenerateLoadDto, Boolean isNotEdit, String jobId);
 
     void matchParallelLines(GraphGenerateInstanceDto graphGenerateInstanceDto);
 

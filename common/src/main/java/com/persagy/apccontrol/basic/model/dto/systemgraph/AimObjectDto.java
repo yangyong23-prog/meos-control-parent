@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import cn.hutool.core.annotation.PropIgnore;
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.utils.JSONObject;

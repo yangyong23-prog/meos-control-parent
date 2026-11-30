@@ -2,8 +2,8 @@ package com.persagy.apccontrol.basic.utils;
 
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.ArrayUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 import java.util.function.Function;
@@ -46,7 +46,7 @@ public class SortUtils {
      * 排序字段信息类
      */
     public static class SortField<T, U> {
-        @NotNull
+        @NonNull
         final Function<? super T, ? extends U> keyExtractor;
         final List<U> customOrder;
         final SortOrder sortOrder;
@@ -55,7 +55,7 @@ public class SortUtils {
             this(keyExtractor, customOrder, SortOrder.ASC);
         }
 
-        public SortField(@NotNull Function<? super T, ? extends U> keyExtractor,
+        public SortField(@NonNull Function<? super T, ? extends U> keyExtractor,
                          @Nullable List<U> customOrder,
                          @Nullable SortOrder sortOrder) {
             this.keyExtractor = keyExtractor;
@@ -293,7 +293,7 @@ public class SortUtils {
      * @param policy 未出现在顺序列表中的元素处理策略
      * @return 排序后的新列表
      */
-    @NotNull
+    @NonNull
     public static <T, U> List<T> sortedByCustomOrder(
             List<T> list,
             Function<? super T, ? extends U> keyExtractor,
@@ -311,7 +311,7 @@ public class SortUtils {
      * @param sortOrder 排序顺序（升序或降序）
      * @return 排序后的新列表
      */
-    @NotNull
+    @NonNull
     public static <T, U> List<T> sortedByCustomOrder(
             List<T> list,
             Function<? super T, ? extends U> keyExtractor,
@@ -356,7 +356,7 @@ public class SortUtils {
      * @param order 排序顺序
      * @return 排序后的新列表
      */
-    @NotNull
+    @NonNull
     public static <T, U extends Comparable<? super U>> List<T> sorted(
             Collection<T> list,
             Function<? super T, ? extends U> keyExtractor,

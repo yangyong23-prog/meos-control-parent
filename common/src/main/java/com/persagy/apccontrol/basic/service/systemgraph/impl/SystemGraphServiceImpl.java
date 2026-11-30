@@ -6,7 +6,7 @@ import cn.hutool.core.collection.CollectionUtil;
 import cn.hutool.core.util.ObjectUtil;
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.utils.JSONObject;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Sets;
 import com.persagy.apccontrol.basic.opt.OptCallMemo;
@@ -54,7 +54,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -104,7 +104,7 @@ public class SystemGraphServiceImpl extends ServiceImpl<SystemGraphMapper, Syste
 
 
     @Override
-    public SystemGraphInstanceVo initSystemGraphData(@NotNull RequestSystemGraphDTO graphGenerateLoadDto, Boolean isNotEdit, String jobId) {
+    public SystemGraphInstanceVo initSystemGraphData(@NonNull RequestSystemGraphDTO graphGenerateLoadDto, Boolean isNotEdit, String jobId) {
         Map<String, GraphLegendVo> legendUrlMap = graphLegendService.getGraphLegendMap();
         Map<String, List<GraphIconVo>> iconMap = graphIconService.getGraphIconMap();
         String graphTypeCode = graphGenerateLoadDto.getGraphTypeCode();
@@ -386,7 +386,7 @@ public class SystemGraphServiceImpl extends ServiceImpl<SystemGraphMapper, Syste
     }
 
 
-    @NotNull
+    @NonNull
     public GraphGenerateInstanceDto getGraphGenerateInstanceDto(RequestSystemGraphDTO graphGenerateLoadDto, String referenceObjectId, String jobId, Boolean isNotEdit) {
         logProjectInstance().info("关系图请求参数", Arrays.asList(Pair.of("基准对象", referenceObjectId), Pair.of("参数：", JSON.toJSONString(graphGenerateLoadDto))));
         // 是否是异步获取，如果是

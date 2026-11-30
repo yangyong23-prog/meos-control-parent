@@ -23,7 +23,7 @@ import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.IterableUtils;
 import org.apache.commons.lang3.ObjectUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
@@ -75,7 +75,7 @@ public class WeatherClientServiceImpl implements WeatherClientService {
     }
 
     @Override
-    public List<WeatherHourHistoryDataDTO> listHourHistoryData(@NotNull String projectId, @NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime) {
+    public List<WeatherHourHistoryDataDTO> listHourHistoryData(@NonNull String projectId, @NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime) {
         WeatherHourHistoryDataQueryParam queryParam = new WeatherHourHistoryDataQueryParam();
         queryParam.setCityCode(queryCitiCode(projectId));
         queryParam.setMinResponse(true);

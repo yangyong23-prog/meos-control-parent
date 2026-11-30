@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.outside.dto.dangerevent;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.model.enumtype.dangerevent.StatusEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;

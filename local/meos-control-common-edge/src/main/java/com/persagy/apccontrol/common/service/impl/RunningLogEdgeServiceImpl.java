@@ -30,7 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.MapUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.exception.ExceptionUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -249,7 +249,7 @@ public class RunningLogEdgeServiceImpl implements RunningLogEdgeService {
         }
     }
 
-    public RcRunningLog getLog(@NotNull RunningLogInsertParam param, boolean updateUser) {
+    public RcRunningLog getLog(@NonNull RunningLogInsertParam param, boolean updateUser) {
         if (updateUser && StrUtil.isNotBlank(param.getCreateUser()) && !CommonConst.SYSTEM_NAME.equals(param.getCreateUser())) {
             Map<String, String> userNameByUserIds = this.midPermissionClientService.getUserNameByUserIds(ContextUtil.getGroupCode(), Sets.newHashSet(param.getCreateUser()));
             if (userNameByUserIds.containsKey(param.getCreateUser())) {

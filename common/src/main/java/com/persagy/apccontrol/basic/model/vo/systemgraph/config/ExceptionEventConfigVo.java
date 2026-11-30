@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph.config;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import lombok.*;
 
 /**

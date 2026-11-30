@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.outside.feign.client;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 
 import com.persagy.apccontrol.basic.outside.feign.model.param.exceptionevent.DangerEventQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerResponse;

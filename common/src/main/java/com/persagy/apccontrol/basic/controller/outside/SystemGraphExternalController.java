@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.controller.outside;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.persagy.apccontrol.basic.constant.ExternalServerConstant;
 import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.model.vo.outside.SystemGraphVO;

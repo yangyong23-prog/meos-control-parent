@@ -13,7 +13,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.framework.common.context.ContextUtil;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.compress.utils.Lists;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
@@ -98,7 +98,7 @@ public class EnergyBudgetServerServiceImpl implements EnergyBudgetServerService 
     　　 * @date 2026/1/26 18:22
     　　 * @description: 构造公共的请求参数
      */
-    @NotNull
+    @NonNull
     private JSONObject getJsonObject(LocalDateTime startDate, LocalDateTime endDate,EnergyTypeEnum energyType) {
         JSONObject param = new JSONObject();
         param.put(START_DATE, DateUtils.date2Str(startDate,YYYY_MM_DD_HH_MM_SS));

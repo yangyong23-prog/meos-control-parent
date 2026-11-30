@@ -13,7 +13,7 @@ import com.persagy.apccontrol.basic.service.ventilation.VentilationIotService;
 import com.persagy.apccontrol.basic.task.BusinessThreadPoolExecutor;
 import com.persagy.validate.utility.util.MapUtils;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
@@ -31,7 +31,7 @@ public class VentilationHomePageCardDataHandler extends AbstractHomePageCardData
     @Resource
     private VentilationIotService ventilationIotService;
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.VENTILATION;

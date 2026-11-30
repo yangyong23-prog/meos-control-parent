@@ -22,7 +22,7 @@ import com.persagy.apccontrol.basic.task.BusinessThreadPoolExecutor;
 import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -52,7 +52,7 @@ public class RunAnalysisReportEnergyBudget implements RunAnalysisReportStrategy<
 
 
     @Override
-    public Boolean isSupport(@NotNull RunAnalysisReportTypeEnum type) {
+    public Boolean isSupport(@NonNull RunAnalysisReportTypeEnum type) {
         return RunAnalysisReportTypeEnum.DAILY.equals(type) || RunAnalysisReportTypeEnum.MONTHLY.equals(type);
     }
 

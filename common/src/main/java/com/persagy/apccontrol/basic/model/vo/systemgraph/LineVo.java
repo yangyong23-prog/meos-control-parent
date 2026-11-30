@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.LineDto;
 import lombok.Data;
 import lombok.EqualsAndHashCode;

@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.controller.ventilation;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
+
 import com.persagy.apccontrol.basic.model.param.ventilation.VentilationModelViewParam;
 import com.persagy.apccontrol.basic.model.vo.kitchen.KitChenRangeHoodEquipStatisticsVo;
 import com.persagy.apccontrol.basic.model.vo.ventilation.VentilationModelViewVO;

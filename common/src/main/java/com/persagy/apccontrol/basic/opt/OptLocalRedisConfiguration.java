@@ -5,7 +5,7 @@ import com.persagy.framework.redis.lock.RedisLockUtilImpl;
 import lombok.extern.slf4j.Slf4j;
 import org.redisson.api.RedissonClient;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.autoconfigure.data.redis.RedisProperties;
+import org.springframework.boot.data.redis.autoconfigure.DataRedisProperties;
 import org.springframework.boot.context.properties.bind.Binder;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -76,7 +76,7 @@ public class OptLocalRedisConfiguration {
 
     /** 按 spring.redis.* 建一个只给共享键用的 Lettuce 连接工厂（单机、共享原生连接、不建连接池） */
     private static LettuceConnectionFactory realFactory(Environment env) {
-        RedisProperties p = Binder.get(env).bind("spring.redis", RedisProperties.class).orElseGet(RedisProperties::new);
+        DataRedisProperties p = Binder.get(env).bind("spring.redis", DataRedisProperties.class).orElseGet(DataRedisProperties::new);
         RedisStandaloneConfiguration standalone = new RedisStandaloneConfiguration(p.getHost(), p.getPort());
         standalone.setDatabase(p.getDatabase());
         if (StringUtils.hasText(p.getUsername())) {

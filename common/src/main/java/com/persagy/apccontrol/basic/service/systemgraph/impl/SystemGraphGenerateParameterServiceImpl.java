@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.RequestSystemGraphDTO;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphDuplicate;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphGenerateParameter;

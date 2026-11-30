@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.excel;
 
-import com.alibaba.excel.annotation.ExcelProperty;
+import org.apache.fesod.sheet.annotation.ExcelProperty;
 import lombok.Data;
 
 /**

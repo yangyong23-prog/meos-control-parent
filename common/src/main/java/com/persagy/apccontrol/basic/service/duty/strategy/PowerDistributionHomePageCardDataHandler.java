@@ -19,7 +19,7 @@ import com.persagy.apccontrol.basic.outside.feign.service.DtpRwdClientService;
 import com.persagy.framework.common.context.ContextUtil;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -42,7 +42,7 @@ public class PowerDistributionHomePageCardDataHandler extends AbstractHomePageCa
     private final AbstractIotDataCacheServer abstractIotDataCacheServer;
     private static final Logger LOGGER = LoggerFactory.getLogger(ParkingHomePageCardDataHandler.class);
     private static final String LOG_TAG = "运行值班首页-变配电";
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.POWER_DISTRIBUTION;

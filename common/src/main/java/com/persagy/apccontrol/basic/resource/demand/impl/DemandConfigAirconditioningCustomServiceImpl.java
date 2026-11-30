@@ -54,7 +54,7 @@ import com.persagy.framework.common.context.ContextUtil;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.BooleanUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -364,7 +364,7 @@ public class DemandConfigAirconditioningCustomServiceImpl
      * @return {@code Map<String, DemandConfigAirconditioningWorkInstanceConfigValueObject> }
      * @since 7.250802.0
      */
-    @NotNull
+    @NonNull
     private Map<String, DemandConfigAirconditioningWorkInstanceConfigValueObject> getDemandConfigAirconditioningWorkInstanceConfigValueObjectMap(List<DemandConfigAirconditioningWorkInstanceValueObject> seasonConfigDatas) {
         if (CollectionUtil.isEmpty(seasonConfigDatas)) {
             return new HashMap<>();
@@ -948,7 +948,7 @@ public class DemandConfigAirconditioningCustomServiceImpl
      * @param workInstanceValueObjects
      * @return
      */
-    @NotNull
+    @NonNull
     private Map<String, DemandConfigAirconditioningWorkInstanceConfigValueObject> getAirconditioningWorkInstanceConfigValueObjectMap(List<DemandConfigAirconditioningWorkInstanceValueObject> workInstanceValueObjects) {
         Map<String, DemandConfigAirconditioningWorkInstanceConfigValueObject> workInstanceConfigValueObjectMap = new HashMap<>();
         if (CollectionUtil.isEmpty(workInstanceValueObjects)) {

@@ -19,7 +19,7 @@ import com.persagy.apccontrol.basic.service.kitchen.KitchenRangeHoodService;
 import com.persagy.framework.common.context.ContextUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
 import jakarta.annotation.Resource;
@@ -39,7 +39,7 @@ public class KitChenHomePageCardDataHandler extends AbstractHomePageCardDataHand
     private DtpRwdClientService dtpRwdClientService;
 
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.KITCHEN_RANGE_HOOD;

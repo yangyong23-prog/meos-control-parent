@@ -3,7 +3,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.conditions.update.LambdaUpdateWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.SystemGraphTemplateStatusMapper;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.UpdateTemplateNameDTO;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphTemplateLegendSelectDto;
@@ -16,7 +16,7 @@ import com.persagy.validate.utility.exception.ApplicationException;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -48,7 +48,7 @@ public class SystemGraphTemplateStatusServiceImpl extends ServiceImpl<SystemGrap
     }
 
     @Override
-    public List<SystemGraphTemplateStatus> listTemplateStatusByTemplateId(@NotNull String templateId, String projectId) {
+    public List<SystemGraphTemplateStatus> listTemplateStatusByTemplateId(@NonNull String templateId, String projectId) {
         LambdaQueryWrapper<SystemGraphTemplateStatus> qw = new LambdaQueryWrapper<>();
         qw.eq(SystemGraphTemplateStatus::getTemplateId, templateId);
         qw.eq(StringUtils.isNotBlank(projectId), SystemGraphTemplateStatus::getProjectId, projectId);

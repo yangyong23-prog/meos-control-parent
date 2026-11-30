@@ -37,7 +37,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.collections4.IterableUtils;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.BeanUtils;
@@ -270,7 +270,7 @@ public class DemandInstanceGroupServiceImpl implements DemandInstanceGroupServic
         return result;
     }
 
-    @NotNull
+    @NonNull
     private List<DemandInstanceGroupDetailVO> getDemandInstanceGroupDetailVOS(List<DemandInstanceGroupDetail> demandInstanceGroupDetails, Map<String, DtpRwdEquipmentDTO> dtpRwdObjectMap) {
         List<DemandInstanceGroupDetailVO> relObjects = Lists.newArrayList();
         demandInstanceGroupDetails.forEach(detail -> {

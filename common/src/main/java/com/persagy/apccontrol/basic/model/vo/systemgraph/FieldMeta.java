@@ -1,5 +1,8 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.fasterxml.jackson.annotation.JsonIgnore;

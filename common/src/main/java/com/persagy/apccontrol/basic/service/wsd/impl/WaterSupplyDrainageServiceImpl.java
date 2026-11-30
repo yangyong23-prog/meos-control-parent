@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.service.wsd.impl;
 
 import com.alibaba.nacos.common.utils.CollectionUtils;
-import com.alibaba.nacos.common.utils.MapUtils;
+import org.apache.commons.collections4.MapUtils;
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdSpaceDTO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.model.param.wsd.QueryFloorSpaceEquipmentParam;

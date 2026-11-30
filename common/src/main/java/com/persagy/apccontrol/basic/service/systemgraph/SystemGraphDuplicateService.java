@@ -1,12 +1,12 @@
 package com.persagy.apccontrol.basic.service.systemgraph;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphDuplicate;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.EnumGraphType;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.EnumSystemGraphStatus;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.SystemGraphDuplicateVO;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.SystemGraphInstanceVo;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.util.Collection;
 import java.util.List;
@@ -40,5 +40,5 @@ public interface SystemGraphDuplicateService extends IService<SystemGraphDuplica
      */
     Boolean editDuplicateNameById(Long duplicateId, String duplicateName);
 
-    Map<Long, SystemGraphInstanceVo> mapSystemGraphDataByDuplicateIds(@NotNull Collection<Long> duplicateIds);
+    Map<Long, SystemGraphInstanceVo> mapSystemGraphDataByDuplicateIds(@NonNull Collection<Long> duplicateIds);
 }

@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import cn.hutool.core.bean.BeanUtil;
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.GraphLegendMapper;
 import com.persagy.apccontrol.basic.model.dto.DmpQueryStringsDto;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.GraphIconDeleteDto;

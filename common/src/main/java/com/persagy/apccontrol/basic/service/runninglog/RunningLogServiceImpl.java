@@ -30,7 +30,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.poi.ss.usermodel.Workbook;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
@@ -91,7 +91,7 @@ public class RunningLogServiceImpl implements RunningLogService {
     }
 
     @Override
-    public List<RunningLogDto> listRunningLogByDate(@NotNull RunningLogQueryParam param) {
+    public List<RunningLogDto> listRunningLogByDate(@NonNull RunningLogQueryParam param) {
         List<RcRunningLog> rcRunningLogs = this.rcRunningLogService.queryRunningLogList(param);
         if (CollectionUtils.isEmpty(rcRunningLogs)) {
             return Lists.newArrayList();

@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.outside.enums.abnormalevent.ImportanceDegreeEnum;
 import com.persagy.apccontrol.basic.outside.enums.abnormalevent.RiskMeasureAimLevel1;
 import com.persagy.apccontrol.basic.outside.enums.abnormalevent.RiskMeasureAimLevel2;

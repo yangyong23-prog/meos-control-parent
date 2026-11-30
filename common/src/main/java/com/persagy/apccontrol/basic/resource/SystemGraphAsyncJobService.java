@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.resource;
 
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.SystemGraphAsyncJob;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.EnumJobStatus;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;

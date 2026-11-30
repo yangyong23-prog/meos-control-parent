@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.service.systemgraph.impl;
 import com.persagy.apccontrol.basic.utils.JSON;
 import com.persagy.apccontrol.basic.utils.JSONArray;
 import com.persagy.apccontrol.basic.utils.JSONObject;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.mapper.systemgraph.SystemGraphDataMapper;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.UpdateGraphDTO;

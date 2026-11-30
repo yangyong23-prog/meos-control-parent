@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.model.dto.weather.WeatherDTO;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdPersistenceTimeTypeEnum;
 import com.persagy.apccontrol.basic.model.param.weather.QueryWeatherParam;
 import com.persagy.apccontrol.basic.model.vo.airconditioning.WeatherDataVO;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -20,7 +20,7 @@ public interface WeatherService extends LogComponent {
      * @return {@code WeatherDataVO }
      * @since 7.250501.0
      */
-    WeatherDataVO queryOutdoorWeather(@NotNull QueryWeatherParam param);
+    WeatherDataVO queryOutdoorWeather(@NonNull QueryWeatherParam param);
 
     /**
      * 根据壳配置查询历史天气
@@ -32,7 +32,7 @@ public interface WeatherService extends LogComponent {
      * @return {@code List<WeatherDTO> }
      * @since 7.250501.0
      */
-    List<WeatherDTO> queryConfigHistoryWeather(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, WeatherDataVO weatherDataVO);
+    List<WeatherDTO> queryConfigHistoryWeather(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, WeatherDataVO weatherDataVO);
 
     /**
      * 查询气象服务数据
@@ -42,7 +42,7 @@ public interface WeatherService extends LogComponent {
      * @return {@code List<WeatherDTO> }
      * @since 7.250501.0
      */
-    List<WeatherDTO> queryWeatherServiceData(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime);
+    List<WeatherDTO> queryWeatherServiceData(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime);
 
     /**
      * 获取气象站数据
@@ -53,7 +53,7 @@ public interface WeatherService extends LogComponent {
      * @return {@code List<WeatherDTO> }
      * @since 7.250501.0
      */
-    List<WeatherDTO> getWeatherStationData(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, String equipId);
+    List<WeatherDTO> getWeatherStationData(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, String equipId);
 
     /**
      * 查询未来天气

@@ -22,7 +22,7 @@ import com.persagy.apccontrol.basic.structure.intervention.strategy.impl.Interve
 import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -85,7 +85,7 @@ public class DemandConfigLightingComputeServiceImpl implements DemandConfigLight
         return circuitId2ResultMap.values();
     }
     
-    @NotNull
+    @NonNull
     private Collection<DtpRwdCircuitDTO> listCircuitsByInterventionConfig(String projectId, DemandTemplateTypeEnum templateType, InterventionConfig interventionConfig) {
         Collection<DtpRwdCircuitDTO> dtpRwdCircuitList;
         DemandConfigLightingDataDTO interventionConfigData = interventionLightingConfigAnalyzeStrategy

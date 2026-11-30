@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.intervention;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
 import lombok.Data;
 

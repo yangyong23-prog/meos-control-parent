@@ -48,7 +48,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
@@ -86,7 +86,7 @@ public class ColdSourceHomePageCardDataHandler extends AbstractHomePageCardDataH
     private final AbstractControlConsoleStrategyServer abstractControlConsoleStrategyServer;
     protected final NacosSwitchConfig nacosSwitchConfig;
 
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.COLD_SOURCE;

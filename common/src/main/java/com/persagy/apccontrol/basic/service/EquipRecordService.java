@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.entity.EquipRecord;
 import com.persagy.apccontrol.basic.model.enumtype.RunStatusEnum;
 import com.persagy.apccontrol.basic.model.enumtype.SourceFromEnum;

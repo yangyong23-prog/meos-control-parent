@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.service.systemgraph;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.GraphIconDeleteDto;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.GraphIconUpdateDto;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.GraphIcon;
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.GraphIconVo;
 import org.springframework.transaction.annotation.Transactional;
 

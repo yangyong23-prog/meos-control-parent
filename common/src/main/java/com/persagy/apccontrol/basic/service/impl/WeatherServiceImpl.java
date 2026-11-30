@@ -34,7 +34,7 @@ import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.tuple.Pair;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -61,7 +61,7 @@ public class WeatherServiceImpl implements WeatherService {
      * @since 7.250501.0
      */
     @Override
-    public WeatherDataVO queryOutdoorWeather(@NotNull QueryWeatherParam param) {
+    public WeatherDataVO queryOutdoorWeather(@NonNull QueryWeatherParam param) {
         WeatherDataVO weatherDataVO = new WeatherDataVO();
         LocalDateTime startTime = param.getStartTime();
         LocalDateTime endTime = param.getEndTime();
@@ -105,7 +105,7 @@ public class WeatherServiceImpl implements WeatherService {
      * @since 7.250501.0
      */
     @Override
-    public List<WeatherDTO> queryConfigHistoryWeather(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, WeatherDataVO weatherDataVO) {
+    public List<WeatherDTO> queryConfigHistoryWeather(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, WeatherDataVO weatherDataVO) {
         try {
             //查询来源类型
             String shellConfig = this.abstractCommonServer.getShellConfig(ContextUtil.getGroupCode(), ContextUtil.getProjectId(),
@@ -135,7 +135,7 @@ public class WeatherServiceImpl implements WeatherService {
      * @since 7.250501.0
      */
     @Override
-    public List<WeatherDTO> queryWeatherServiceData(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime) {
+    public List<WeatherDTO> queryWeatherServiceData(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime) {
         //查询天气服务
         List<WeatherHourHistoryDataDTO> hourHistoryDataList = weatherClientService.listHourHistoryData(ContextUtil.getProjectId(), startTime, endTime);
         if (CollectionUtils.isEmpty(hourHistoryDataList)) {
@@ -155,7 +155,7 @@ public class WeatherServiceImpl implements WeatherService {
      * @since 7.250501.0
      */
     @Override
-    public List<WeatherDTO> getWeatherStationData(@NotNull LocalDateTime startTime, @NotNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, String equipId) {
+    public List<WeatherDTO> getWeatherStationData(@NonNull LocalDateTime startTime, @NonNull LocalDateTime endTime, DtpRwdPersistenceTimeTypeEnum ipType, String equipId) {
         List<WeatherDTO> weatherHourHistoryDataDTOS = Lists.newArrayList();
         String objectId = null;
         if(StringUtils.isEmpty(equipId)){

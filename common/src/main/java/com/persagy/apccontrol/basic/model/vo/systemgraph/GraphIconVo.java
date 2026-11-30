@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.LegendSourceStatus;
 import lombok.Data;
 

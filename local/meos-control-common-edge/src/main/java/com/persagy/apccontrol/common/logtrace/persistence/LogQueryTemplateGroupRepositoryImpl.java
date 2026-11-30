@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.common.logtrace.persistence;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.common.logtrace.mapper.LogQueryTemplateGroupMapper;
 import com.persagy.apccontrol.common.logtrace.po.LogQueryTemplateGroupPo;
 import org.springframework.stereotype.Repository;

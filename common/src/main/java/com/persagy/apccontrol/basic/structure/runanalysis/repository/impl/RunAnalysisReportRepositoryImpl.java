@@ -2,8 +2,8 @@ package com.persagy.apccontrol.basic.structure.runanalysis.repository.impl;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.baomidou.mybatisplus.extension.service.IService;
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.IService;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.RunningLogMapper;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportBuildParam;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportChapterParam;

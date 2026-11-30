@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.bizcheck.repository;
 
-import com.baomidou.mybatisplus.extension.service.IService;
+import com.baomidou.mybatisplus.spring.service.IService;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import com.persagy.apccontrol.basic.structure.bizcheck.model.entity.BizCheckConfig;
 import org.springframework.lang.NonNull;

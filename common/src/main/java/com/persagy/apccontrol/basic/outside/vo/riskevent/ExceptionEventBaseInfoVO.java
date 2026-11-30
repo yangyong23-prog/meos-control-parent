@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.outside.vo.riskevent;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import cn.hutool.extra.spring.SpringUtil;
 import com.fasterxml.jackson.annotation.JsonAlias;
 import com.google.common.collect.Lists;

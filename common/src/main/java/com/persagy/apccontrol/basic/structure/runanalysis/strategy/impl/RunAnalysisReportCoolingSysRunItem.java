@@ -13,7 +13,7 @@ import com.persagy.apccontrol.basic.structure.runanalysis.strategy.RunAnalysisRe
 import com.persagy.framework.common.exception.BusinessException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.util.StringUtils;
@@ -28,7 +28,7 @@ import java.util.Map;
 public class RunAnalysisReportCoolingSysRunItem implements RunAnalysisReportStrategy<RunAnalysisReportACDto, RunAnalysisReportACConfig>, LogComponent  {
 
     @Override
-    public Boolean isSupport(@NotNull RunAnalysisReportTypeEnum type) {
+    public Boolean isSupport(@NonNull RunAnalysisReportTypeEnum type) {
         return RunAnalysisReportTypeEnum.DAILY.equals(type) || RunAnalysisReportTypeEnum.MONTHLY.equals(type);
     }
 

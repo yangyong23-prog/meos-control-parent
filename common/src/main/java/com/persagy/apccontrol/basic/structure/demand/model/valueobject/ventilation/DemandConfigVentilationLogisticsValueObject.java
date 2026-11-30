@@ -6,7 +6,7 @@ import com.persagy.validate.utility.executor.ObjectExecutor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.experimental.Accessors;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 
 import java.math.BigDecimal;
 
@@ -38,7 +38,7 @@ public class DemandConfigVentilationLogisticsValueObject
     private BigDecimal tdbTarget;
 
     @Override
-    public void fillDefaultConfig(@NotNull DemandInstanceTypeEnum instanceType) {
+    public void fillDefaultConfig(@NonNull DemandInstanceTypeEnum instanceType) {
         if (instanceType == DemandInstanceTypeEnum.PROJECT) {
             ObjectExecutor.nullExecute(this.getParticipateFeedbackAdjust(), () -> this.setParticipateFeedbackAdjust(true));
             ObjectExecutor.nullExecute(this.getO2Target(), () -> this.setO2Target(BigDecimal.valueOf(0.195)));

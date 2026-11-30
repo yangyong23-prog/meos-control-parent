@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.vo.demand.lighting;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import cn.hutool.core.collection.CollectionUtil;
 import com.persagy.apccontrol.basic.model.dto.demand.lighting.DemandLightingCircuitGroupSettingDTO;
 import com.persagy.apccontrol.basic.model.enumtype.dtprwd.circuit.DtpRwdCircuitFuncTypeEnum;

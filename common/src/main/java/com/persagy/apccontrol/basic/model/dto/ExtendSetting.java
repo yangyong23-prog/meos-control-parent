@@ -1,5 +1,8 @@
 package com.persagy.apccontrol.basic.model.dto;
 
+import tools.jackson.databind.annotation.JsonSerialize;
+import tools.jackson.databind.annotation.JsonDeserialize;
+
 import com.persagy.apccontrol.basic.model.enumtype.ManualAutoSetEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;

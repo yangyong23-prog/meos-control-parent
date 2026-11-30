@@ -1,6 +1,8 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import com.alibaba.excel.annotation.ExcelProperty;
+import io.swagger.v3.oas.annotations.media.Schema;
+
+import org.apache.fesod.sheet.annotation.ExcelProperty;
 import lombok.Data;
 
 /**

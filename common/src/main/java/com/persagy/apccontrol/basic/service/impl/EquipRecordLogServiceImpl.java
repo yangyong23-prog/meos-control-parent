@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.service.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.mapper.EquipRecordLogMapper;
 import com.persagy.apccontrol.basic.model.entity.EquipRecordLog;
 import com.persagy.apccontrol.basic.service.EquipRecordLogService;

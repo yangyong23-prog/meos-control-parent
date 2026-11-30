@@ -11,8 +11,8 @@ import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -167,7 +167,7 @@ public class FeedbackInfoMsgMqttVO extends IotDataCommon implements Comparable<F
     }
 
     @Override
-    public int compareTo(@NotNull FeedbackInfoMsgMqttVO o) {
+    public int compareTo(@NonNull FeedbackInfoMsgMqttVO o) {
 
         Date a = null;
         Date b = null;

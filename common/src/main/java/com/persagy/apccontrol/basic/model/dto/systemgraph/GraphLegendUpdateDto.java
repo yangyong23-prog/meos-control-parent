@@ -1,5 +1,7 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+
 import com.persagy.apccontrol.basic.model.vo.systemgraph.GraphIconVo;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.LegendAnchorVo;
 import lombok.Data;

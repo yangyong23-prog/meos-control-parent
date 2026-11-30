@@ -20,7 +20,7 @@ import com.persagy.apccontrol.basic.service.knowledge.BizDtpKnowledgeService;
 import com.persagy.apccontrol.basic.structure.common.strategy.impl.RunningMonitorAirTerminalStrategy;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -39,7 +39,7 @@ public class AirTerminalHomePageCardDataHandler extends AbstractHomePageCardData
     private RunningMonitorAirTerminalStrategy runningMonitorAirTerminalStrategy;
     @Autowired
     private BizDtpKnowledgeService bizDtpKnowledgeService;
-    @NotNull
+    @NonNull
     @Override
     public RunningMonitorTypeEnum getRunningMonitorType() {
         return RunningMonitorTypeEnum.AIR_TERMINAL;

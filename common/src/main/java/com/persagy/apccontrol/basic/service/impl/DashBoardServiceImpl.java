@@ -50,7 +50,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.collections.map.HashedMap;
-import org.jetbrains.annotations.NotNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
@@ -607,7 +607,7 @@ public class DashBoardServiceImpl implements DashBoardService {
      * @param: [resultDateList, listEnergyData, flag]
      * @return: java.util.List<com.persagy.apccontrol.controller.vo.CurveVO>
      **/
-    @NotNull
+    @NonNull
     private List<CurveVO> getCurveList(List<Date> resultDateList, List<EnergyDataResponse> listEnergyData,
                                        Map<String, String> objects, Map<String, String> objectSyIds,
                                        List<String> listInfoCodes, String systemId, Set<String> classCodes,

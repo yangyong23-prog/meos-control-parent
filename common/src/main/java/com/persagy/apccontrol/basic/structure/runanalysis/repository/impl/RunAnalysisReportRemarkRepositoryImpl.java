@@ -1,6 +1,6 @@
 package com.persagy.apccontrol.basic.structure.runanalysis.repository.impl;
 
-import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportListParam;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportQueryParam;
 import com.persagy.apccontrol.basic.model.param.runanalysis.RunAnalysisReportRemarkParam;
