@@ -4,7 +4,7 @@ import com.persagy.apccontrol.common.model.param.desktop.DesktopEquipmentDetails
 import com.persagy.apccontrol.common.model.vo.desktop.DesktopEquipmentDetailsVO;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

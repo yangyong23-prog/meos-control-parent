@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.structure.runanalysis.model.dto.RunAnalysisR
 import com.persagy.apccontrol.basic.structure.runanalysis.model.entity.RunAnalysisReport;
 import com.persagy.apccontrol.basic.structure.runanalysis.model.entity.RunAnalysisReportRemark;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 
 public interface RunAnalysisReportDomainService extends BizComponent<RunAnalysisReportDomainService> {

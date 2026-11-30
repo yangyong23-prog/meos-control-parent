@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateT
 import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandInstanceConfigValueObject;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.Set;
 

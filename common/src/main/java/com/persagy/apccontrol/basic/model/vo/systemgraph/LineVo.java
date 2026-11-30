@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.LineDto;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -15,9 +14,9 @@ import lombok.EqualsAndHashCode;
 @Data
 public class LineVo extends LineDto {
 
-    @ApiModelProperty("管线样式编码")
+    @Schema(description = "管线样式编码")
     private String pipelineStyleCode = "line00";
 
-    @ApiModelProperty("管线名称")
+    @Schema(description = "管线名称")
     private String lineName;
 }

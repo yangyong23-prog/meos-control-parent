@@ -6,7 +6,6 @@ import com.persagy.apccontrol.basic.model.param.external.demand.ExternalDemandCo
 import com.persagy.apccontrol.basic.model.vo.external.demand.ExternalDemandConfigResultVO;
 import com.persagy.apccontrol.basic.service.demand.external.ExternalDemandConfigService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +14,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 @RestController
-@Api(tags = "需求管理配置外部接口")
+@Tag(name = "需求管理配置外部接口")
 @RequestMapping("/external/demand/config")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class ExternalDemandConfigController {

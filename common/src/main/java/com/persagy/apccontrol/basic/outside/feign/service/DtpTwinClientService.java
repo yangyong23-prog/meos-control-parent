@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.outside.feign.model.dto.DtpTwinIotData;
 import com.persagy.apccontrol.basic.outside.feign.model.dto.DtpTwinManualSend;
 import org.springframework.lang.NonNull;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.outside.feign.model.param.rwd;
 
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.Set;
 
 /**

@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.model.param.instance.InstanceConfigSaveParam
 import com.persagy.apccontrol.basic.model.vo.instance.InstanceConfigVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 public interface InstanceConfigService extends IService<InstanceConfig>, LogComponent {

@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.resource.param.runningLog.NowRunningLogQuery
 import com.persagy.apccontrol.basic.resource.param.runningLog.QueryLogCategoryParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 import java.util.Map;
 

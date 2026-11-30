@@ -8,8 +8,8 @@ import lombok.Data;
 import org.apache.commons.collections4.CollectionUtils;
 import org.hibernate.validator.constraints.Range;
 
-import javax.validation.ValidationException;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.ValidationException;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalTime;
 import java.util.Collection;
 import java.util.Objects;

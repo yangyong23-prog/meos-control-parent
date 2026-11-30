@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandIns
 import com.persagy.apccontrol.basic.structure.common.enumeration.InheritConfigTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.LinkedHashMap;
 import java.util.function.Supplier;
 

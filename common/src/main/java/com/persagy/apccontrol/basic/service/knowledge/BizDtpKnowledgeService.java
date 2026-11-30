@@ -9,7 +9,7 @@ import com.persagy.apccontrol.basic.model.param.knowledge.ObjectsExistRuleQueryP
 import com.persagy.apccontrol.basic.outside.dto.ObjectsExistRule;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

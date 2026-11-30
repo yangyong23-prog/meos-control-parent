@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.executor.log.LogComponent;
 import com.persagy.apccontrol.basic.model.entity.objectgroup.ObjectGroupRelation;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;

@@ -27,10 +27,10 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.ConstraintViolation;
-import javax.validation.ConstraintViolationException;
-import javax.validation.ValidationException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ConstraintViolationException;
+import jakarta.validation.ValidationException;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
@@ -178,7 +178,7 @@ public class GlobalControllerAdvice {
 
     /**
      * 验证异常全局捕获
-     * <p>捕获来自 {@link javax.validation.constraints}
+     * <p>捕获来自 {@link jakarta.validation.constraints}
      *
      * @param e       {@link ValidationException}
      * @param request {@link HttpServletRequest}
@@ -255,7 +255,7 @@ public class GlobalControllerAdvice {
     /**
      * 请求体验证全局捕获
      * <p>RequestType = <b>{@link org.springframework.web.bind.annotation.RequestBody}</b>
-     * <p>捕获来自 {@link javax.validation.constraints}
+     * <p>捕获来自 {@link jakarta.validation.constraints}
      *
      * @param e       {@link MethodArgumentNotValidException}
      * @param request {@link HttpServletRequest}

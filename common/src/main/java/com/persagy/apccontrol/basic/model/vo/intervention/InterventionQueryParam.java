@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.enumtype.demand.SceneTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 描述

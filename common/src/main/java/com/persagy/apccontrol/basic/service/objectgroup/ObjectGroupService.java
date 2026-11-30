@@ -9,8 +9,8 @@ import com.persagy.apccontrol.basic.model.param.objectgroup.QueryObjectGroupPara
 import com.persagy.apccontrol.basic.model.vo.objectgroup.ObjectGroupVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public interface ObjectGroupService extends IService<ObjectGroup>, LogComponent {

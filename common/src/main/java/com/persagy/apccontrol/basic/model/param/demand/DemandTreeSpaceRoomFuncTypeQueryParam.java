@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateT
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 需求管理空间功能类型树

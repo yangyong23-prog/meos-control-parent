@@ -9,7 +9,7 @@ import com.persagy.apccontrol.basic.model.vo.lighting.LightingSidebarIllumInfoVO
 import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplate;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 照明监测

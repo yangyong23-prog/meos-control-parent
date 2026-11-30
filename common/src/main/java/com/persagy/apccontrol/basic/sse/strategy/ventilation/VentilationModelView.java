@@ -12,8 +12,8 @@ import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplat
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
-import javax.validation.ValidationException;
+import jakarta.annotation.Resource;
+import jakarta.validation.ValidationException;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;

@@ -13,7 +13,7 @@ import lombok.Data;
 import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.lang.Nullable;
 
-import javax.validation.ValidationException;
+import jakarta.validation.ValidationException;
 import java.time.LocalDate;
 import java.util.Objects;
 

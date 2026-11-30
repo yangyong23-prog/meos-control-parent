@@ -11,7 +11,7 @@ import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplat
 
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 照明需求变化

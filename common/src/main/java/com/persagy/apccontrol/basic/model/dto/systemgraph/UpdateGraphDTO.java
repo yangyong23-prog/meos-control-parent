@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.enumtype.systemgraph.EnumUpdateGraphTy
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 public class UpdateGraphDTO {

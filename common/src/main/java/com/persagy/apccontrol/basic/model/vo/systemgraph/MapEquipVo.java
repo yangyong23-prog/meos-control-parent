@@ -2,15 +2,13 @@ package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
 import com.persagy.apccontrol.basic.model.entity.systemgraph.base.simple.SimpleEquipmentVo;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
 import javax.annotation.Nonnull;
 
-@ApiModel(value = "MapEquipVo", description = "")
+@Schema(description = "")
 @EqualsAndHashCode(callSuper = true)
 @Data
 public class MapEquipVo extends SimpleEquipmentVo {
@@ -40,9 +38,9 @@ public class MapEquipVo extends SimpleEquipmentVo {
     private ValveIconDataVo valveIconData;
     @Schema(description = "立管管件的图标数据(isSpecialPipeSection=true)", required = true)
     private PipeIconDataVo pipeIconData;
-    @ApiModelProperty("格子信息")
+    @Schema(description = "格子信息")
     private EquipmentBoxInfo boxInfo;
-    @ApiModelProperty("设备所在格子信息")
+    @Schema(description = "设备所在格子信息")
     private Integer orderIndex;
 
     public void copyProperties(@Nonnull DtpRwdObjectDTO rwdObject) {

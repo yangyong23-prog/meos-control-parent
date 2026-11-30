@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.resource.demand.param.lighting;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.Collection;
 
 /**

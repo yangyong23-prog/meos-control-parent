@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphTypeTreeDto;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -17,7 +16,7 @@ import java.util.List;
 @Data
 public class GraphTypeTreeVo extends GraphTypeTreeDto {
 
-    @ApiModelProperty("更新标识")
+    @Schema(description = "更新标识")
     private boolean updateMark = false;
 
 

@@ -4,7 +4,6 @@ package com.persagy.apccontrol.basic.outside.feign.client;
 import com.persagy.apccontrol.basic.outside.feign.model.param.exceptionevent.DangerEventQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerResponse;
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.DangerEventInstance;
-import io.swagger.annotations.Api;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.annotation.Primary;
@@ -17,10 +16,7 @@ import java.util.List;
 @RefreshScope
 @Validated
 @Primary
-@Api(
-        value = "DangerEventClient",
-        hidden = true
-)
+@Tag(name = "DangerEventClient")
 @FeignClient(
         name = "${persagy.serviceName.yihengCompute:yiheng-compute-server}",
         //path = "${persagy.service.path.exp:}",

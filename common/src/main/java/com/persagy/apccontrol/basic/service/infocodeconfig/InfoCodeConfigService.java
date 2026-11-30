@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.model.vo.infocode.*;
 import com.persagy.framework.common.entity.R;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Set;

@@ -16,7 +16,6 @@ import com.persagy.apccontrol.common.logtrace.vo.LogNodeExtendVo;
 import com.persagy.apccontrol.common.logtrace.vo.LogNodeInfoVo;
 import com.persagy.apccontrol.common.logtrace.vo.LogQueryTemplateRecordVo;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.ApiOperation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -60,7 +59,7 @@ public class LogTraceController {
      * @param addDto
      * @return
      */
-    @ApiOperation(value = "日志存储接口", tags = apiVersion)
+    @Operation(summary = "日志存储接口")
     @PostMapping("/save")
     public R<List<LogInfoExceptionVo>> saveLogInfo(@RequestBody LogInfoAddDto addDto) {
         //  String dd ="\"businessKey\": \"空调温度\",\"businessValue\": \"5度\",\"businessTime\": \"10:05\"";
@@ -68,40 +67,40 @@ public class LogTraceController {
         return R.success(result);
     }
 
-    @ApiOperation(value = "查询所有的顶节点", tags = apiVersion)
+    @Operation(summary = "查询所有的顶节点")
     @GetMapping("/top/all")
     public R<List<LogNodeInfoVo>> getAllTopNode() {
         return R.success(logApplicationService.queryAllTopNode());
     }
 
-    @ApiOperation(value = "根据节点查询子树", tags = apiVersion)
+    @Operation(summary = "根据节点查询子树")
     @GetMapping("/children/tree")
     public R<LogNodePo> getChildrenTreeByNodeId(@RequestParam(name = "nodeId") Long nodeId) {
         return R.success(logApplicationService.getTreeByTopNodeId(nodeId));
     }
 
-    @ApiOperation(value = "查询日志模板的所有分组", tags = apiVersion)
+    @Operation(summary = "查询日志模板的所有分组")
     @GetMapping("/query/template/group")
     public R<Collection<LogGroupTemplateEntity>> getQueryModelGroupByApplication(@RequestParam(name = "application",required = false) String application) {
         Collection<LogGroupTemplateEntity> result = groupQueryTemplateGroupService.getAllQueryGroupByTemp(application);
         return R.success(result);
     }
 
-    @ApiOperation(value = "查询日志模板", tags = apiVersion)
+    @Operation(summary = "查询日志模板")
     @GetMapping("/query/template")
     public R<Collection<LogGroupTemplateEntity>> getQueryModelByGroupId(@RequestParam(name = "groupId") Long groupId, @RequestParam(name = "application") String application) {
         Collection<LogGroupTemplateEntity> result = logQueryTemplateService.getQueryTemplateByGroupIdAndApp(groupId, application);
         return R.success(result);
     }
 
-    @ApiOperation(value = "根据模板查询日志数据", tags = apiVersion)
+    @Operation(summary = "根据模板查询日志数据")
     @PostMapping("/query/template/data")
     public R<LogQueryTemplateRecordVo> getQueryTemplateDataById(@RequestBody LogQueryTemplateAndParamDto dto) {
         LogQueryTemplateRecordVo result =  logQueryDataService.getQueryTemplateDataById(dto);
         return R.success(result);
     }
 
-    @ApiOperation(value = "根据模板查询搜索条件数据", tags = apiVersion)
+    @Operation(summary = "根据模板查询搜索条件数据")
     @PostMapping("/query/template/search/data")
     public R<List<LogNodeExtendVo>> getQuerySearchByTemplateId(@RequestBody LogQuerySearchDto searchDto )throws Exception {
        return R.success(logNodeExtendService.getQuerySearchByTemplateId(searchDto));

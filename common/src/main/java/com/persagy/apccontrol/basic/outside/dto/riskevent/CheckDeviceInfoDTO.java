@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.outside.dto.riskevent;
 
 import com.persagy.apccontrol.basic.model.dto.ObjectClassCodeDTO;
 import com.persagy.apccontrol.basic.model.enumtype.terminal.ObjectTypeEnum;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -35,19 +34,19 @@ public class CheckDeviceInfoDTO {
     /**
      * 图名
      */
-    @ApiModelProperty("图名")
+    @Schema(description = "图名")
     private String graphTypeCode;
 
     /**
      * hover状态
      */
-    @ApiModelProperty("hover状态")
+    @Schema(description = "hover状态")
     private String hover;
 
     /**
      * 对象类型
      */
-    @ApiModelProperty("对象类型")
+    @Schema(description = "对象类型")
     private ObjectTypeEnum objectType;
 
 }

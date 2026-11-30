@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.entity.infocodeconfig.InfoCodeGroup;
 import com.persagy.apccontrol.basic.resource.infocodeconfig.param.InfoCodeGroupQueryDaoParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 

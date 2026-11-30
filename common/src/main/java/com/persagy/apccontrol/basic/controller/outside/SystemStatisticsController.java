@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.controller.outside;
 import com.persagy.apccontrol.basic.model.vo.outside.energy.*;
 import com.persagy.apccontrol.basic.outside.feign.service.SystemStatisticsService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,7 +16,7 @@ import static com.persagy.apccontrol.basic.constant.ExternalServerConstant.ENERG
 import static com.persagy.apccontrol.basic.constant.ExternalServerConstant.ENERGY_DDP_SERVER_EDGE;
 import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_240802_0;
 
-@Api(value = "系统统计外部接口", tags = V5_240802_0)
+@Tag(name = V5_240802_0)
 @RestController
 @RequestMapping("/external/systemStatistics")
 @Slf4j

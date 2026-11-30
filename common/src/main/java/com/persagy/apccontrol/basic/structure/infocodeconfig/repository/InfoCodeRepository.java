@@ -9,7 +9,7 @@ import com.persagy.apccontrol.basic.resource.infocodeconfig.param.InfoCodeTempla
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

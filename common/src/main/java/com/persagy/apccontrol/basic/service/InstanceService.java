@@ -13,7 +13,7 @@ import com.persagy.apccontrol.basic.structure.infocodeconfig.model.dto.InfoCodeR
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;

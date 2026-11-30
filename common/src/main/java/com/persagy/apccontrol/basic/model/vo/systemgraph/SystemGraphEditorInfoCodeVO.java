@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
@@ -17,7 +16,7 @@ import lombok.EqualsAndHashCode;
 @EqualsAndHashCode(callSuper = true)
 public class SystemGraphEditorInfoCodeVO extends RcInfoCodeCfg {
 
-    @ApiModelProperty("iot数据")
+    @Schema(description = "iot数据")
     private String ipValue;
 
 }

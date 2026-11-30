@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplat
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 3D模型数据

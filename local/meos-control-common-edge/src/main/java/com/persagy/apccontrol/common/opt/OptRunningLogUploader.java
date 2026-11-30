@@ -8,7 +8,7 @@ import com.persagy.apccontrol.common.outside.feign.PaasDatatransferClient;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PreDestroy;
+import jakarta.annotation.PreDestroy;
 import java.nio.file.Paths;
 import java.util.List;
 

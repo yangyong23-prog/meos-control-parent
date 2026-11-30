@@ -17,7 +17,7 @@ import com.persagy.apccontrol.basic.resource.RcEqInfoCodeCfgService;
 import com.persagy.framework.database.service.SuperServiceImpl;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**

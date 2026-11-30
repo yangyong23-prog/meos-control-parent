@@ -8,7 +8,7 @@ import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.database.service.SuperServiceImpl;
 import org.springframework.stereotype.Service;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

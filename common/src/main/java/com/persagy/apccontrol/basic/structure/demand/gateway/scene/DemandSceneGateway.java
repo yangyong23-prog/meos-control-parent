@@ -8,8 +8,8 @@ import com.persagy.apccontrol.basic.structure.demand.gateway.scene.param.DemandS
 import com.persagy.apccontrol.basic.structure.demand.model.scene.domain.DemandSceneEntity;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;

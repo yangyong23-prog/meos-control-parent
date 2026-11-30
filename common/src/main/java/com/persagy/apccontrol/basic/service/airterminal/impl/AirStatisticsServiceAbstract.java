@@ -18,7 +18,7 @@ import com.persagy.apccontrol.basic.structure.common.strategy.impl.RunningMonito
 import com.persagy.apccontrol.basic.task.BusinessThreadPoolExecutor;
 import org.apache.commons.collections4.MapUtils;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;

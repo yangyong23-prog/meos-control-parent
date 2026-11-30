@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.model.vo.runanalysis.energy;
 
 import com.persagy.apccontrol.basic.structure.runanalysis.model.dto.RunAnalysisReportDataDto;
 import com.persagy.validate.utility.annotation.NumberToScaleString;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

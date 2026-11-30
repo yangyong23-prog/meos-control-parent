@@ -2,7 +2,7 @@ package com.persagy.apccontrol.common.opt;
 
 import com.persagy.framework.common.context.ContextUtil;
 
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 
 /**
  * 运行标准过渡：拦截器共用的请求解析（应用内路径、项目 ID、调用方类型）。

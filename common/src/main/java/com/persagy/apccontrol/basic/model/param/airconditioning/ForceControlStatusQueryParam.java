@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.airconditioning;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 强制控制状态编辑参数

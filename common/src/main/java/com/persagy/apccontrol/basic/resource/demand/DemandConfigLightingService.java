@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.entity.demand.lighting.DemandConfigLig
 import com.persagy.apccontrol.basic.resource.demand.param.lighting.*;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 

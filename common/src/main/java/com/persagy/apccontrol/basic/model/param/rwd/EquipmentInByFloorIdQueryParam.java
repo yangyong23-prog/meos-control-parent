@@ -5,8 +5,8 @@ import lombok.Data;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.lang.Nullable;
 
-import javax.validation.ValidationException;
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.ValidationException;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 /**

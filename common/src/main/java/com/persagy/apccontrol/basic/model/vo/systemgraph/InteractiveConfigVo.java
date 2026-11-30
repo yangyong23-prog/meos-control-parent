@@ -1,7 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 
 /**
@@ -17,57 +15,57 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("交互配置")
+@Schema(description = "交互配置")
 public class InteractiveConfigVo {
 
     /**
      * 点击事件
      */
-    @ApiModelProperty("点击事件")
+    @Schema(description = "点击事件")
     private String clickEvent;
     /**
      * 交互对象类
      */
-    @ApiModelProperty("交互对象类名称")
+    @Schema(description = "交互对象类名称")
     private String interactiveObjectClass;
     /**
      * 交互对象编码
      */
-    @ApiModelProperty("交互对象编码")
+    @Schema(description = "交互对象编码")
     private String interactiveObjectCode;
     /**
      * 跳转目标
      */
-    @ApiModelProperty("跳转目标")
+    @Schema(description = "跳转目标")
     private String jumpTarget;
     /**
      * 限制条件
      */
-    @ApiModelProperty("限制条件")
+    @Schema(description = "限制条件")
     private String limitingCondition;
     /**
      * 图名
      */
-    @ApiModelProperty("图名")
+    @Schema(description = "图名")
     private String mapTitle;
     /**
      * 跳转产品模块
      */
-    @ApiModelProperty("跳转产品模块，根据对象类编码跳转")
+    @Schema(description = "跳转产品模块，根据对象类编码跳转")
     private String skipProductModule;
 
-    @ApiModelProperty("系统对象id")
+    @Schema(description = "系统对象id")
     private String systemObjectId;
 
-    @ApiModelProperty("是否可跳转")
+    @Schema(description = "是否可跳转")
     private boolean canJump = true;
 
-    @ApiModelProperty("关系图类型")
+    @Schema(description = "关系图类型")
     private String graphTypeCode;
 
-    @ApiModelProperty("关系")
+    @Schema(description = "关系")
     private String relation;
-    @ApiModelProperty("关系图名称")
+    @Schema(description = "关系图名称")
     private String graphName;
 
 }

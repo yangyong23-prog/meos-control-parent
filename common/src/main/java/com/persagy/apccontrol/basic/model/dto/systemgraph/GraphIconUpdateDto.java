@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -11,22 +10,22 @@ import lombok.Data;
 @Data
 public class GraphIconUpdateDto {
 
-    @ApiModelProperty("主键id")
+    @Schema(description = "主键id")
     private String id;
 
-    @ApiModelProperty("文件url")
+    @Schema(description = "文件url")
     private String fileUrl;
 
-    @ApiModelProperty("文件url")
+    @Schema(description = "文件url")
     private String picUrl;
 
-    @ApiModelProperty("设备类编码")
+    @Schema(description = "设备类编码")
     private String classCode;
 
-    @ApiModelProperty("图标名称")
+    @Schema(description = "图标名称")
     private String legendName;
 
-    @ApiModelProperty("图例id")
+    @Schema(description = "图例id")
     private String legendId;
 
 }

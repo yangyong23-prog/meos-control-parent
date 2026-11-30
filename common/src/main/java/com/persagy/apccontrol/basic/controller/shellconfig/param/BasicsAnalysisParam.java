@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
 

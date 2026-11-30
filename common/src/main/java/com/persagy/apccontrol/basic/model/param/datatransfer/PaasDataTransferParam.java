@@ -9,7 +9,7 @@ import lombok.Data;
 import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.lang.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

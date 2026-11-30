@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.runanalysis;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 @Data

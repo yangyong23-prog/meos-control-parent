@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplat
 import com.persagy.apccontrol.common.service.lighting.LightingService;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**

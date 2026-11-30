@@ -13,7 +13,7 @@ import com.persagy.framework.common.exception.BusinessException;
 import org.apache.commons.collections4.MapUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Map;
 
 @Service

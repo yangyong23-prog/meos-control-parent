@@ -16,7 +16,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceT
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Collection;

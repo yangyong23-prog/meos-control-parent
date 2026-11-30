@@ -11,7 +11,7 @@ import com.persagy.apccontrol.basic.structure.common.strategy.impl.RunningMonito
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 import java.util.Set;
 

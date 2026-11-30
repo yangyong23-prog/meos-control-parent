@@ -20,8 +20,8 @@ import org.apache.commons.collections4.MapUtils;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import javax.validation.Valid;
-import javax.validation.ValidationException;
+import jakarta.validation.Valid;
+import jakarta.validation.ValidationException;
 import java.util.*;
 import java.util.stream.Collectors;
 

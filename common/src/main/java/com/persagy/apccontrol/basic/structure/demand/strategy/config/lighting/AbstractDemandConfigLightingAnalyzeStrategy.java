@@ -62,7 +62,7 @@ public abstract class AbstractDemandConfigLightingAnalyzeStrategy
                     this.feedbackConsistencyValidator.feedbackConsistencyCheck(
                             param.getTemplateId(), sceneId, globalConfig);
             if (!conflicts.isEmpty()) {
-                throw new javax.validation.ValidationException(
+                throw new jakarta.validation.ValidationException(
                         LocaleMessageUtil.getMessage("key_bb2cbb9d91d94052b13789c4ab653a81"));
             }
         }

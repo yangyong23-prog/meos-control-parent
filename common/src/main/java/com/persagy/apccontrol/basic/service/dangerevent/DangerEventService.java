@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.service.dangerevent;
 import com.persagy.apccontrol.basic.model.param.dangerevent.QueryByObjectParam;
 import com.persagy.apccontrol.basic.model.vo.dangerevent.DangerEventVO;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

@@ -11,7 +11,7 @@ import com.persagy.apccontrol.basic.structure.infocodeconfig.model.InfoCodeTempl
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;

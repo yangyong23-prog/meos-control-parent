@@ -7,8 +7,8 @@ import com.persagy.apccontrol.basic.model.enumtype.dtprwd.circuit.DtpRwdCircuitF
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**

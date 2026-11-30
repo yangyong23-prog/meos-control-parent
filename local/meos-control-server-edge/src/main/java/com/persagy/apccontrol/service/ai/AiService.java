@@ -6,7 +6,7 @@ import com.persagy.apccontrol.common.model.param.ai.AiDemandConfigQueryParam;
 import com.persagy.apccontrol.common.model.vo.ai.AiDemandConfigVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 /**
  * 运行智能体服务

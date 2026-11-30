@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.dto.rwd.DtpRwdObjectDTO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -13,12 +12,12 @@ import java.util.List;
  */
 @Data
 public class SystemGraphModelVo {
-    @ApiModelProperty("设备实例列表")
+    @Schema(description = "设备实例列表")
     List<DtpRwdObjectDTO> equipments;
 
-    @ApiModelProperty("空间实例列表")
+    @Schema(description = "空间实例列表")
     List<DtpRwdObjectDTO> spaces;
 
-    @ApiModelProperty("系统实例列表")
+    @Schema(description = "系统实例列表")
     List<DtpRwdObjectDTO> systems;
 }

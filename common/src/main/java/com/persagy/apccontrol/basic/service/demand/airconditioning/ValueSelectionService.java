@@ -16,8 +16,8 @@ import com.persagy.apccontrol.basic.service.demand.airconditioning.param.ValueSe
 import com.persagy.apccontrol.basic.service.demand.airconditioning.param.ValueSelectQueryParamByPage;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 public interface ValueSelectionService {

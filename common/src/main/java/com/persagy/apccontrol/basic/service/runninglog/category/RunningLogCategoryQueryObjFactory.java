@@ -4,7 +4,7 @@ package com.persagy.apccontrol.basic.service.runninglog.category;
 import com.persagy.apccontrol.basic.model.dto.runnningLog.SystemEquipmentInfo;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.ArrayList;
 import java.util.List;
 

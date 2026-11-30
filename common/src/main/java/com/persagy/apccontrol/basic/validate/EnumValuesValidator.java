@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.validate;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 /**
  * 自定义枚举参数校验
  *

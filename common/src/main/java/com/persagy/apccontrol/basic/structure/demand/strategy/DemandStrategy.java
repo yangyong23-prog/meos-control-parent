@@ -11,7 +11,7 @@ import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandIns
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Set;
 

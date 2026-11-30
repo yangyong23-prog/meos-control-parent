@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.debugtool;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 调试工具-根据设备类查询对象参数

@@ -20,7 +20,7 @@ import com.persagy.apccontrol.common.model.dto.RunningModeLightingDTO;
 import com.persagy.framework.common.entity.R;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;

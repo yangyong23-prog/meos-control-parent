@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.model.vo.systemgraph;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.EquipmentNodeDto;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.SystemGraphType;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -43,7 +42,7 @@ public class EquipmentNodeVo extends EquipmentNodeDto {
     @Schema(description = "信息点配置列表")
     private List<RcInfoCodeCfg> fixedInfoCodes;
 
-    @ApiModelProperty("交互配置")
+    @Schema(description = "交互配置")
     private InteractiveConfigVo interactiveConfigVo;
 
     /**

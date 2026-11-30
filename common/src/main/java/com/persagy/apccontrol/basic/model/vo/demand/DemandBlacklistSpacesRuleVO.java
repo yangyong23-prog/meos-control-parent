@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.vo.demand;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 空间规则

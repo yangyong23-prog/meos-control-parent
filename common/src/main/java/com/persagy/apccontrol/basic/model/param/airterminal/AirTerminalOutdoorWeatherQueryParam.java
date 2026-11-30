@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.airterminal;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 空调末端-室外天气查询参数

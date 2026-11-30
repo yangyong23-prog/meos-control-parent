@@ -39,7 +39,7 @@ import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Component;
 import org.springframework.validation.annotation.Validated;
 
-import javax.validation.ValidationException;
+import jakarta.validation.ValidationException;
 import java.text.Collator;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

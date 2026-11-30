@@ -7,7 +7,6 @@ import com.persagy.apccontrol.basic.model.vo.TagInfoVO;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.IotInfoCodeFieldVo;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.MapEquipVo;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.ExceptionEventBaseInfoVO;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.Setter;
@@ -49,10 +48,10 @@ public class ExceptionEventEquipDTO {
     @Schema(description = "巡检信息")
     private TaskInfoDTO taskInfo;
 
-    @ApiModelProperty("异常事件信息")
+    @Schema(description = "异常事件信息")
     private List<ExceptionEventBaseInfoVO> exceptionEventInfoList;
 
-    @ApiModelProperty("标签信息")
+    @Schema(description = "标签信息")
     private TagInfoVO tagInfo;
 
     public static ExceptionEventEquipDTO of(DtpRwdObjectDTO rwdEquipment, List<ExceptionEventBaseInfoVO> exceptionEventObjVos,

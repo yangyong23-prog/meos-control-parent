@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.dto.systemgraph;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -11,13 +10,13 @@ import lombok.Data;
 @Data
 public class GraphIconDeleteDto {
 
-    @ApiModelProperty(value = "图列id，可能包含多个图标")
+    @Schema(description = "图列id，可能包含多个图标")
     private String legendId;
 
-    @ApiModelProperty("设备类编码")
+    @Schema(description = "设备类编码")
     private String classCode;
 
-    @ApiModelProperty("图标名称")
+    @Schema(description = "图标名称")
     private String legendName;
 
 

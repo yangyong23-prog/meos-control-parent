@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 import java.util.List;
@@ -16,13 +15,13 @@ import java.util.List;
 @Data
 public class ListInfoCodeVo {
 
-    @ApiModelProperty("对象ID")
+    @Schema(description = "对象ID")
     private String id;
 
-    @ApiModelProperty("对象名称")
+    @Schema(description = "对象名称")
     private String localName;
 
-    @ApiModelProperty("信息点数据")
+    @Schema(description = "信息点数据")
     private List<SystemGraphEditorInfoCodeVO> infoCodeList;
 
 }

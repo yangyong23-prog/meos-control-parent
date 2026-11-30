@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplat
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 【安防】布放空间统计

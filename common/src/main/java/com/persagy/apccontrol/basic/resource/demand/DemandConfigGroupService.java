@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConf
 import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConfigGroupRepositoryQueryParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 

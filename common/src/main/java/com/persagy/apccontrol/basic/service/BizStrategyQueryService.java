@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.model.param.strategy.StrategyFixedQueryParam
 import com.persagy.apccontrol.basic.model.param.strategy.StrategyFreezeGroupObjectQueryParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

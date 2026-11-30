@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.resource.demand.param.lighting.scene.DemandC
 import com.persagy.apccontrol.basic.resource.demand.param.lighting.scene.DemandConfigLightingSceneUpdateDaoParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

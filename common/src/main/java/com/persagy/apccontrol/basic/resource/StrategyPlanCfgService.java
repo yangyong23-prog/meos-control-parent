@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.entity.strategy.StrategyPlanCfg;
 import com.persagy.apccontrol.basic.resource.param.strategy.StrategyPlanCfgQueryDaoParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

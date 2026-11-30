@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.constant.VersionConstant;
 import com.persagy.apccontrol.basic.model.vo.outside.SystemGraphVO;
 import com.persagy.apccontrol.basic.outside.feign.service.SystemGraphExternalService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +17,7 @@ import java.util.Collection;
 import java.util.List;
 
 @RestController
-@Api(tags = "系统图外部接口")
+@Tag(name = "系统图外部接口")
 @RequestMapping("/external/systemGraph")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class SystemGraphExternalController {

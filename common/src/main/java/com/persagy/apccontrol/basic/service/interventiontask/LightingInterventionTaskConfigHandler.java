@@ -66,8 +66,8 @@ import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import javax.annotation.Resource;
-import javax.validation.ValidationException;
+import jakarta.annotation.Resource;
+import jakarta.validation.ValidationException;
 import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;

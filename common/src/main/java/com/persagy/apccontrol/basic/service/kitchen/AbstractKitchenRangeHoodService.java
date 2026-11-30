@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.outside.feign.service.DtpRwdClientService;
 import com.persagy.framework.common.context.ContextUtil;
 import org.apache.commons.collections4.CollectionUtils;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

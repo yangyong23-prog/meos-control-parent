@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.model.vo.runanalysis.energy;
 
 import cn.hutool.core.util.ObjectUtil;
 import com.persagy.validate.utility.annotation.NumberToScaleString;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 

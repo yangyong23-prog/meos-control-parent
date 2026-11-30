@@ -1,7 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 
 import java.util.HashMap;
@@ -19,31 +17,31 @@ import java.util.HashMap;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("关系图图标更换配置")
+@Schema(description = "关系图图标更换配置")
 public class DiagramIconChangeConfigVo {
     /**
      * 图标编号
      */
-    @ApiModelProperty("对象类编码")
+    @Schema(description = "对象类编码")
     private String legendCode;
     /**
      * 图标名称
      */
-    @ApiModelProperty("对象类编码")
+    @Schema(description = "对象类编码")
     private String legendName;
     /**
      * 信息点
      */
-    @ApiModelProperty("对象类编码")
+    @Schema(description = "对象类编码")
     private HashMap<String, String> infos;
     /**
      * 对象类
      */
-    @ApiModelProperty("对象类编码")
+    @Schema(description = "对象类编码")
     private String classCode;
     /**
      * 对象类编码
      */
-    @ApiModelProperty("对象类编码")
+    @Schema(description = "对象类编码")
     private String className;
 }

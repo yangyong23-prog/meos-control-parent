@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.model.vo.demand.lighting.*;
 import com.persagy.apccontrol.basic.model.vo.demand.template.DemandTemplateVO;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 

@@ -26,7 +26,7 @@ import com.persagy.apccontrol.basic.structure.demand.model.valueobject.aircondit
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.math.BigDecimal;
 import java.time.LocalTime;
 import java.util.*;

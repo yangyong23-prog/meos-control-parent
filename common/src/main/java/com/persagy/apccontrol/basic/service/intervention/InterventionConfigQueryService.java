@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.model.entity.intervention.TimeSlotEntity;
 import com.persagy.apccontrol.basic.model.vo.intervention.*;
 import com.persagy.apccontrol.basic.structure.intervention.model.InterventionConfigData;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**

@@ -5,8 +5,8 @@ import com.persagy.apccontrol.basic.model.base.domain.ValueObject;
 import lombok.Data;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 import java.util.Set;
 

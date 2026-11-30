@@ -2,8 +2,6 @@ package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.DmpObjTypeEnum;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -13,7 +11,7 @@ import lombok.Getter;
  * @author mj
  * @date 2023/4/12 11:18
  */
-@ApiModel(value = "PipeIconVo", description = "")
+@Schema(description = "")
 @Data
 public class PipeIconDataVo {
     @Schema(description = "管道类（对应颜色）", required = true)
@@ -22,7 +20,7 @@ public class PipeIconDataVo {
     private Point3D centerPoint;
     @Schema(description = "类型（对应图形）", required = true)
     private PipeIconType type;
-    @ApiModelProperty("立管名称")
+    @Schema(description = "立管名称")
     private String localName;
     private String id;
     private DmpObjTypeEnum objType = DmpObjTypeEnum.EQUIPMENT;

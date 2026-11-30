@@ -5,9 +5,9 @@ import com.persagy.framework.common.exception.BusinessException;
 import org.apache.commons.collections4.CollectionUtils;
 import org.springframework.lang.NonNull;
 
-import javax.validation.ConstraintViolation;
-import javax.validation.ValidationException;
-import javax.validation.Validator;
+import jakarta.validation.ConstraintViolation;
+import jakarta.validation.ValidationException;
+import jakarta.validation.Validator;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;

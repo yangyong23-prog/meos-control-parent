@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.service.runninglog.NowRunningLogService;
 import com.persagy.apccontrol.common.service.RunningLogEdgeService;
 import org.springframework.stereotype.Service;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 /**

@@ -64,7 +64,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.validation.annotation.Validated;
 
-import javax.validation.ValidationException;
+import jakarta.validation.ValidationException;
 import java.beans.PropertyDescriptor;
 import java.time.LocalDate;
 import java.util.*;

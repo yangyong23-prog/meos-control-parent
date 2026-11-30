@@ -6,8 +6,8 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTypeEnum;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 需求模版保存参数

@@ -6,7 +6,6 @@ import com.persagy.apccontrol.basic.outside.enums.abnormalevent.RiskMeasureAimLe
 import com.persagy.apccontrol.basic.outside.feign.model.response.BaseResponse;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.SimpleRiskEventDTO;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.SolveProcessEnum;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -105,21 +104,21 @@ public class ExceptionEventResponse extends BaseResponse {
     private List<String> riskMeasureAimLevel2Collect;
 
     //--------------------------250701新增字段start----------------------
-    @ApiModelProperty("始发问题")
+    @Schema(description = "始发问题")
     private ExceptionEventProblemResponse originalProblem;
 
-    @ApiModelProperty("最早要求解决时间")
+    @Schema(description = "最早要求解决时间")
     private Long minRequireSolveTime;
 
-    @ApiModelProperty("最晚要求解决时间")
+    @Schema(description = "最晚要求解决时间")
     private Long maxRequireSolveTime;
-    @ApiModelProperty("异常事件是否已逾期")
+    @Schema(description = "异常事件是否已逾期")
     private boolean overdue;
 
-    @ApiModelProperty("关联风险事件")
+    @Schema(description = "关联风险事件")
     private List<SimpleRiskEventDTO> relatedRiskEvents;
 
-    @ApiModelProperty("处理进程")
+    @Schema(description = "处理进程")
     private SolveProcessEnum solveProcess;
 
     /**

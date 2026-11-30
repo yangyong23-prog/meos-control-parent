@@ -28,7 +28,7 @@ import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
 import com.persagy.framework.common.context.ContextUtil;
 import org.springframework.lang.NonNull;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.function.Function;

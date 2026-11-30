@@ -15,7 +15,7 @@ import com.persagy.apccontrol.basic.structure.demand.model.valueobject.aircondit
 import com.persagy.framework.common.entity.R;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.Collection;
 import java.util.List;

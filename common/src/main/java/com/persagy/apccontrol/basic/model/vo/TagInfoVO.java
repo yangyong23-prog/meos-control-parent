@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.model.enumtype.airterminal.AirTerminalCarbon
 import com.persagy.apccontrol.basic.model.enumtype.airterminal.AirTerminalDemandStatusEnum;
 import com.persagy.apccontrol.basic.model.enumtype.airterminal.AirTerminalTemperatureIntervalEnum;
 import com.persagy.apccontrol.basic.model.enumtype.terminal.AbnormalStatusTypeEnum;
-import io.swagger.annotations.ApiModel;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -27,7 +26,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("标签状态")
+@Schema(description = "标签状态")
 public class TagInfoVO {
 
 

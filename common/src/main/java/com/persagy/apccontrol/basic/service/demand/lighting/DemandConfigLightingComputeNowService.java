@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.param.demand.lighting.DemandConfigLigh
 import com.persagy.apccontrol.basic.structure.demand.model.domain.DemandConfigAggregate;
 import com.persagy.apccontrol.basic.structure.demand.model.valueobject.lighting.DemandConfigLightingValueObject;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

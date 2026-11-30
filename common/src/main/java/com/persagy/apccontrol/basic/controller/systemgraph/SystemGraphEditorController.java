@@ -10,7 +10,6 @@ import com.persagy.apccontrol.basic.service.systemgraph.SystemGraphEditorService
 import com.persagy.apccontrol.basic.service.systemgraph.SystemGraphService;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,7 +24,7 @@ import java.util.Objects;
 @RequestMapping(value = "/systemGraphEditor")
 @Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-@Api(value = "系统图编辑", tags = VersionConstant.V5_240602_0)
+@Tag(name = VersionConstant.V5_240602_0)
 public class SystemGraphEditorController {
 
     private final SystemGraphEditorService systemGraphEditorService;

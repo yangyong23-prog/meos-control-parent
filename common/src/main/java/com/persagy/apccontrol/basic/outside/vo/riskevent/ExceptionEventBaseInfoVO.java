@@ -15,8 +15,6 @@ import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.DtpRwdObjectRe
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.ExceptionEventInstanceResponse;
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.ExceptionEventProblemResponse;
 import com.persagy.apccontrol.basic.outside.feign.service.DtpRwdClientService;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -44,58 +42,58 @@ import java.util.stream.Collectors;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("异常事件基本信息")
+@Schema(description = "异常事件基本信息")
 public class ExceptionEventBaseInfoVO implements Serializable {
     private static final long serialVersionUID = -6202154465739454783L;
 
-    @ApiModelProperty("对象ID")
+    @Schema(description = "对象ID")
     private String id;
-    @ApiModelProperty("设备本地名称")
+    @Schema(description = "设备本地名称")
     private String localName;
-    @ApiModelProperty("对象类型")
+    @Schema(description = "对象类型")
     private String objectType;
-    @ApiModelProperty("所在空间ID")
+    @Schema(description = "所在空间ID")
     private Set<String> inSpaceIds;
-    @ApiModelProperty("异常事件状态")
+    @Schema(description = "异常事件状态")
     private ExceptionEventStatus exceptionEventStatus;
-    @ApiModelProperty("异常事件id")
+    @Schema(description = "异常事件id")
     private String exceptionEventId;
-    @ApiModelProperty("异常结束时间")
+    @Schema(description = "异常结束时间")
     private String exceptionEndTime;
-    @ApiModelProperty("异常开始时间")
+    @Schema(description = "异常开始时间")
     private String exceptionStartTime;
-    @ApiModelProperty("持续时长(分钟)")
+    @Schema(description = "持续时长(分钟)")
     private Long duration;
-    @ApiModelProperty("全部问题数量")
+    @Schema(description = "全部问题数量")
     private Integer allProblemCount;
-    @ApiModelProperty("严重程度")
+    @Schema(description = "严重程度")
     private ImportanceDegreeEnum importanceDegree;
-    @ApiModelProperty("已解决问题数量")
+    @Schema(description = "已解决问题数量")
     private Integer resolvedProblemCount;
-    @ApiModelProperty("实例信息")
+    @Schema(description = "实例信息")
     private List<ExceptionInstance> instances;
-    @ApiModelProperty("问题信息")
+    @Schema(description = "问题信息")
     private List<ExceptionProblem> problems;
-    @ApiModelProperty("一级管控目标集合")
+    @Schema(description = "一级管控目标集合")
     private LinkedHashSet<String> riskMeasureAimLevel1Collect;
-    @ApiModelProperty("二级管控目标集合")
+    @Schema(description = "二级管控目标集合")
     private LinkedHashSet<String> riskMeasureAimLevel2Collect;
     //--------------------------250701新增字段start----------------------
-    @ApiModelProperty("始发问题")
+    @Schema(description = "始发问题")
     private ExceptionEventProblemResponse originalProblem;
 
-    @ApiModelProperty("最早要求解决时间")
+    @Schema(description = "最早要求解决时间")
     private LocalDateTime minRequireSolveTime;
 
-    @ApiModelProperty("最晚要求解决时间")
+    @Schema(description = "最晚要求解决时间")
     private LocalDateTime maxRequireSolveTime;
-    @ApiModelProperty("异常事件是否已逾期")
+    @Schema(description = "异常事件是否已逾期")
     private Boolean overdue;
 
-    @ApiModelProperty("关联风险事件")
+    @Schema(description = "关联风险事件")
     private List<SimpleRiskEventDTO> relatedRiskEvents;
 
-    @ApiModelProperty("处理进程")
+    @Schema(description = "处理进程")
     private SolveProcessEnum solveProcess;
 
     /**
@@ -107,11 +105,11 @@ public class ExceptionEventBaseInfoVO implements Serializable {
 
     // ------------------------- 自定义字段 -------------------------
 
-    @ApiModelProperty("实例信息名称")
+    @Schema(description = "实例信息名称")
     private String instancesName;
-    @ApiModelProperty("问题信息数量")
+    @Schema(description = "问题信息数量")
     private Integer problemsNumber;
-    @ApiModelProperty("问题信息名称")
+    @Schema(description = "问题信息名称")
     private String problemsName;
 
     // ------------------------- 自定义字段 -------------------------
@@ -229,13 +227,13 @@ public class ExceptionEventBaseInfoVO implements Serializable {
         return result;
     }
 
-    @ApiModel("异常事件详情异常问题信息")
+    @Schema(description = "异常事件详情异常问题信息")
     @Data
     public static class ExceptionProblem implements Serializable {
         private static final long serialVersionUID = 2714623145621633749L;
-        @ApiModelProperty("异常问题id")
+        @Schema(description = "异常问题id")
         private Long nodeId;
-        @ApiModelProperty("异常问题名称")
+        @Schema(description = "异常问题名称")
         private String nodeName;
 
         public static ExceptionProblem of(@NonNull ExceptionEventProblemResponse response) {
@@ -245,19 +243,19 @@ public class ExceptionEventBaseInfoVO implements Serializable {
         }
     }
 
-    @ApiModel("异常事件详情对象信息")
+    @Schema(description = "异常事件详情对象信息")
     @Data
     public static class ExceptionInstance implements Serializable {
         private static final long serialVersionUID = 6442128155638250102L;
-        @ApiModelProperty("物理世界实例id")
+        @Schema(description = "物理世界实例id")
         private String instanceId;
-        @ApiModelProperty("物理世界实例名称")
+        @Schema(description = "物理世界实例名称")
         private String instanceName;
-        @ApiModelProperty("对象类")
+        @Schema(description = "对象类")
         private String classCode;
-        @ApiModelProperty("对象类型")
+        @Schema(description = "对象类型")
         private String objectType;
-        @ApiModelProperty("所在空间ID")
+        @Schema(description = "所在空间ID")
         @JsonAlias("spaceIds")
         @JSONField(alternateNames = "spaceIds")
         private Set<String> inSpaceIds;

@@ -9,8 +9,8 @@ import com.persagy.apccontrol.basic.structure.cacherwd.model.vo.CacheRwdBuildSta
 import com.persagy.apccontrol.basic.structure.cacherwd.model.vo.CacheRwdStatisticsVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 
 /**

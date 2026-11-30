@@ -9,7 +9,7 @@ import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConf
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;

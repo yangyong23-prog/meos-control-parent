@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.entity.AnalysisAirConditionerSpace;
 import com.persagy.apccontrol.basic.model.entity.po.AnalysisAirConditionerSpacePO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Map;

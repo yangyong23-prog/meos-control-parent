@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.outside.feign.model.param.dtpmeos;
 import com.persagy.framework.common.context.ContextUtil;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 查询-冰蓄冷需求计算结果参数

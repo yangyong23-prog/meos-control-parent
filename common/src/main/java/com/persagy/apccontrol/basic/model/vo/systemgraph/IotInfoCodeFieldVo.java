@@ -4,7 +4,6 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.apccontrol.basic.model.vo.InfoCodeValueVO;
 import com.persagy.apccontrol.basic.model.vo.systemgraph.config.GraphInformationVo;
 import com.persagy.apccontrol.basic.outside.feign.model.response.knowledge.DtpKnowledgeObjectInfoCodeResponse;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import org.apache.commons.collections4.CollectionUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -25,30 +24,30 @@ import java.util.Objects;
 @Data
 public class IotInfoCodeFieldVo {
 
-    @ApiModelProperty("信息点")
+    @Schema(description = "信息点")
     private String name;
-    @ApiModelProperty("信息点编码")
+    @Schema(description = "信息点编码")
     private String code;
-    @ApiModelProperty("单位")
+    @Schema(description = "单位")
     private String unit;
-    @ApiModelProperty("iot数据")
+    @Schema(description = "iot数据")
     private String dataValue;
-    @ApiModelProperty("iot数据时间")
+    @Schema(description = "iot数据时间")
     private LocalDateTime dataTime;
-    @ApiModelProperty("数值占位")
+    @Schema(description = "数值占位")
     private String numberPerch;
-    @ApiModelProperty("显示模式")
+    @Schema(description = "显示模式")
     private Long displayMode;
-    @ApiModelProperty("数据源")
+    @Schema(description = "数据源")
     private List<DtpKnowledgeObjectInfoCodeResponse.DataSource> dataSource;
-    @ApiModelProperty("信息点类型")
+    @Schema(description = "信息点类型")
     private String infoType;
-    @ApiModelProperty("原始数据类型")
+    @Schema(description = "原始数据类型")
     private String originDataType;
     /**
      * 拼接规则
      */
-    @ApiModelProperty("拼接规则")
+    @Schema(description = "拼接规则")
     private String spliceRule;
 
     public static IotInfoCodeFieldVo of(InfoCodeValueVO dto, DtpKnowledgeObjectInfoCodeResponse rwdInfo) {

@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.outside.vo.riskevent.ExceptionEventBaseInfoV
 import com.persagy.apccontrol.basic.structure.demand.strategy.lighting.DemandLightingStrategy;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;

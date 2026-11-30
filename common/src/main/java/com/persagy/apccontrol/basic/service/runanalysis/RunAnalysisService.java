@@ -9,7 +9,7 @@ import com.persagy.apccontrol.basic.model.vo.runanalysis.*;
 import com.persagy.apccontrol.basic.outside.enums.EnergyModelTagEnum;
 import com.persagy.apccontrol.basic.outside.feign.model.param.SyncHistoryStorageParam;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.util.Arrays;
 import java.util.Collection;

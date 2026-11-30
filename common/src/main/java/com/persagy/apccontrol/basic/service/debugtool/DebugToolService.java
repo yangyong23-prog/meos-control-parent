@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.model.vo.debugtool.DebugToolTemplateTypeAndC
 import com.persagy.apccontrol.basic.model.vo.debugtool.DebugToolInfoCodeConfigStatusVO;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 
 /**

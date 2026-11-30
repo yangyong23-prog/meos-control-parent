@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.demand.airconditioning;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 需求管理-价值选择类型查询参数

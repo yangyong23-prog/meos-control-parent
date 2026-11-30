@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConf
 import com.persagy.apccontrol.basic.structure.demand.repository.param.DemandConfigResultRepositoryQueryParam;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

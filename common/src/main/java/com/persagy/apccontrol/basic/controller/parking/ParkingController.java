@@ -6,7 +6,6 @@ import com.persagy.apccontrol.basic.model.vo.parking.ParkingFloorParkingSpaceSta
 import com.persagy.apccontrol.basic.model.vo.parking.ParkingSpaceGridStatisticsVO;
 import com.persagy.apccontrol.basic.service.parking.ParkingService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +23,7 @@ import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_240901_0;
 @RestController
 @RequestMapping(value = "/parking")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-@Api(value = "停车场", tags = V5_240901_0)
+@Tag(name = V5_240901_0)
 public class ParkingController {
 
     private final ParkingService parkingService;

@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.base.BaseCheckParamProvider;
 import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
-import javax.validation.ValidationException;
+import jakarta.validation.ValidationException;
 
 /**
  * 天气服务公共查询参数

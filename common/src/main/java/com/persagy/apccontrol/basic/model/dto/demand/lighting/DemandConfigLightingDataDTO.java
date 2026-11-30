@@ -13,8 +13,8 @@ import lombok.ToString;
 import lombok.experimental.Accessors;
 import org.apache.commons.collections4.CollectionUtils;
 
-import javax.validation.Valid;
-import javax.validation.ValidationException;
+import jakarta.validation.Valid;
+import jakarta.validation.ValidationException;
 import java.util.List;
 import java.util.stream.Collectors;
 

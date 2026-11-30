@@ -14,7 +14,7 @@ import com.persagy.apccontrol.basic.service.BizComponent;
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;
 

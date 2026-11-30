@@ -7,8 +7,8 @@ import com.persagy.apccontrol.basic.model.enumtype.calendar.MidCalendarScheduleT
 import lombok.Data;
 import org.apache.commons.lang3.StringUtils;
 
-import javax.validation.ValidationException;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.ValidationException;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**

@@ -10,7 +10,7 @@ import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.DtpRwdObjectQu
 import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.DtpRwdObjectRelationQueryParam;
 import com.persagy.apccontrol.basic.outside.feign.service.DtpRwdClientService;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 抽象策略

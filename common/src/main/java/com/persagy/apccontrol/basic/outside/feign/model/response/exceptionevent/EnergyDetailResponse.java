@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent
 
 import com.persagy.apccontrol.basic.outside.feign.model.response.BaseResponse;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.SimpleRiskEventDTO;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;

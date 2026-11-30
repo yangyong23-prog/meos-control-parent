@@ -11,7 +11,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceT
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.List;
 
 import static com.persagy.apccontrol.basic.sse.SseEmitterEventEnum.PARKING_EQUIP_STATISTICS;

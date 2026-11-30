@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.entity.demand.DemandInstanceGroupDetai
 import com.persagy.apccontrol.basic.resource.demand.param.instance.group.DemandInstanceGroupDetailQueryDaoParam;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Set;
 

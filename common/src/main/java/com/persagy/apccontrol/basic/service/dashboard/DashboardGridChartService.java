@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.model.vo.dashboard.DashboardBatchControlVO;
 import com.persagy.apccontrol.basic.model.vo.rwd.DtpRwdEquipmentVO;
 import com.persagy.apccontrol.basic.model.vo.rwd.DtpRwdSpaceVO;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

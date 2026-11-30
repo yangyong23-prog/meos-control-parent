@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.outside.feign.model.response.dtppersist.aggr
 import com.persagy.apccontrol.basic.outside.feign.model.response.dtppersist.aggregate.DtpPersisWatchChillerStatisticsResponse;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Map;
 
 /**

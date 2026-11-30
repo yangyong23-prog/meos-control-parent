@@ -12,7 +12,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_2404_2;
 import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_240802_0;

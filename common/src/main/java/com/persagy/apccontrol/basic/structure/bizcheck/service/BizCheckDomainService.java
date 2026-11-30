@@ -8,9 +8,9 @@ import com.persagy.apccontrol.basic.structure.bizcheck.model.dto.BizCheckItemDTO
 import com.persagy.apccontrol.basic.structure.bizcheck.model.entity.BizCheckConfig;
 import com.persagy.apccontrol.basic.structure.bizcheck.model.entity.BizCheckResult;
 
-import javax.validation.Valid;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 import java.util.List;
 

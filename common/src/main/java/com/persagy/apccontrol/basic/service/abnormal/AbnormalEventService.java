@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.param.abnormal.AbnormalEventQueryParam
 import com.persagy.apccontrol.basic.outside.vo.riskevent.ExceptionEventBaseInfoVO;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

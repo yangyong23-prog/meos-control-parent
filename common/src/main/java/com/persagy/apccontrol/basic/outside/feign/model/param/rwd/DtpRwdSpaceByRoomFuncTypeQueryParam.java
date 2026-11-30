@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.common.DtpRwdP
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 空间按功能类型查询参数

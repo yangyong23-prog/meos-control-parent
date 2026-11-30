@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.service.airterminal.AirTerminalService;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;

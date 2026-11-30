@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.common;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 
 /**
  * 查询服务空间的传感器信息（设备服务空间关系）

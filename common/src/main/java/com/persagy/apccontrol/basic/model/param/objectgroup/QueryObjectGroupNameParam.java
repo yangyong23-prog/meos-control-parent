@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.enumtype.objectgroup.ObjectGroupTypeEn
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 @Data
 @Accessors(chain = true)

@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.structure.demand.model.BaseDemandConfig;
 import com.persagy.framework.common.entity.R;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 

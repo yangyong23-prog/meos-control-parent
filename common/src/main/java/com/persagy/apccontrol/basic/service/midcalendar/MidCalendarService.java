@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.param.midcalendar.MidCalendarWorkTimeB
 import com.persagy.apccontrol.basic.model.vo.midcalendar.MidCalendarWorkTimeVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

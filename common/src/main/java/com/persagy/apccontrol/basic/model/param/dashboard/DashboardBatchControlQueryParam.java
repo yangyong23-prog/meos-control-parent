@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.structure.infocodeconfig.enumeration.InfoCod
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 网格图批量控制查询参数

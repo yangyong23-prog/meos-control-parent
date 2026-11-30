@@ -5,7 +5,7 @@ import com.persagy.apccontrol.basic.model.vo.runanalysis.RunAnalysisReportChapte
 import com.persagy.apccontrol.basic.model.vo.runanalysis.RunAnalysisReportRemarkVO;
 import com.persagy.apccontrol.basic.model.vo.runanalysis.RunAnalysisReportVO;
 
-import javax.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 
 public interface RunAnalysisReportService {

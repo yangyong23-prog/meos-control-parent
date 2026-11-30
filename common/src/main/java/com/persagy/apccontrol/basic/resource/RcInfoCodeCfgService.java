@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.resource;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
 import com.persagy.framework.database.service.SuperService;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;

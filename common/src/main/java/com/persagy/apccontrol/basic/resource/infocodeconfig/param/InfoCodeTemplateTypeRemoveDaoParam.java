@@ -9,7 +9,7 @@ import lombok.Data;
 import lombok.experimental.Accessors;
 import org.springframework.lang.Nullable;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.Collection;
 
 /**

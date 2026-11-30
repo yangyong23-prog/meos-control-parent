@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceT
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;

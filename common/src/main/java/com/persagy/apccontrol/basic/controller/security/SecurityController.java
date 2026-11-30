@@ -9,7 +9,6 @@ import com.persagy.apccontrol.basic.outside.vo.riskevent.ExceptionEventBaseInfoV
 import com.persagy.apccontrol.basic.service.common.CommonConfigService;
 import com.persagy.apccontrol.basic.service.security.SecurityService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -19,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_240801_0;
@@ -36,7 +35,7 @@ import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_241201_0;
 @RestController
 @RequestMapping(value = "/security")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-@Api(value = "空间安防", tags = V5_240801_0)
+@Tag(name = V5_240801_0)
 public class SecurityController {
 
     private final SecurityService securityService;

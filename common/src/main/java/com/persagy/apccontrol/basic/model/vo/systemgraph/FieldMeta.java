@@ -4,8 +4,6 @@ import com.alibaba.fastjson.JSON;
 import com.alibaba.fastjson.JSONObject;
 import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 import lombok.Getter;
 import lombok.experimental.Accessors;
@@ -27,22 +25,22 @@ import java.util.stream.Collector;
  */
 @Data
 @Accessors(chain = true)
-@ApiModel("字段元数据")
+@Schema(description = "字段元数据")
 public class FieldMeta {
-    @ApiModelProperty("信息点")
+    @Schema(description = "信息点")
     private String name;
-    @ApiModelProperty("信息点编码")
+    @Schema(description = "信息点编码")
     private String code;
-    @ApiModelProperty("类编码")
+    @Schema(description = "类编码")
     private String classCode;
-    @ApiModelProperty("数据类型")
+    @Schema(description = "数据类型")
     private FieldMetaDataType dataType;
-    @ApiModelProperty("单位")
+    @Schema(description = "单位")
     private String unit;
 
-    @ApiModelProperty("是否是多个")
+    @Schema(description = "是否是多个")
     private boolean multiple;
-    @ApiModelProperty("是否是范围")
+    @Schema(description = "是否是范围")
     private boolean region;
 
     private transient LazyField<List<DataSourceVo>> dataSource = LazyField.by(() -> {
@@ -75,7 +73,7 @@ public class FieldMeta {
         return dataSourceMap.get();
     }
 
-    @ApiModelProperty("数据源")
+    @Schema(description = "数据源")
     @JSONField(name = "dataSource")
     public @Nullable List<DataSourceVo> getDataSource() {
         return dataSource.get();

@@ -4,7 +4,6 @@ import com.persagy.apccontrol.basic.model.vo.passengerflow.ClientServerHomeStati
 import com.persagy.apccontrol.basic.model.vo.passengerflow.PassengerFlowHomeStatistics;
 import com.persagy.apccontrol.basic.service.passengerflow.PassengerFlowService;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,7 +27,7 @@ import static com.persagy.apccontrol.basic.constant.VersionConstant.V5_240902_0;
 @RestController
 @RequestMapping(value = "/passengerFlow")
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-@Api(value = "客流", tags = V5_240802_0)
+@Tag(name = V5_240802_0)
 public class PassengerFlowController {
 
     private final PassengerFlowService passengerFlowService;

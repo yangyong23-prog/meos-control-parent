@@ -12,7 +12,7 @@ import com.persagy.apccontrol.basic.resource.param.runningLog.QueryLogCategoryPa
 import com.persagy.framework.common.entity.R;
 import org.springframework.lang.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.Collection;
 import java.util.List;
 

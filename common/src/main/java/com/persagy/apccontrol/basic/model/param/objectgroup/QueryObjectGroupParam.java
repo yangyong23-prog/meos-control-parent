@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.objectgroup;
 import com.persagy.apccontrol.basic.model.enumtype.objectgroup.ObjectGroupTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 @Data
 public class QueryObjectGroupParam {

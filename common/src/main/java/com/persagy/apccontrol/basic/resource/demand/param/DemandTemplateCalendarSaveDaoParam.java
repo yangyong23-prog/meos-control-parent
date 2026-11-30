@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTypeEnum;
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**

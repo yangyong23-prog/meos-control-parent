@@ -3,8 +3,8 @@ package com.persagy.apccontrol.basic.outside.feign.model.param.calendar;
 import com.persagy.apccontrol.basic.model.dto.calendar.MidCalendarPlanContentDTO;
 import lombok.Data;
 
-import javax.validation.Valid;
-import javax.validation.constraints.Size;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Size;
 import java.time.LocalDateTime;
 import java.util.List;
 

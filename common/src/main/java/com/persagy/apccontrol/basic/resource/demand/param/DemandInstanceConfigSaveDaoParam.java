@@ -8,8 +8,8 @@ import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandIns
 import lombok.Data;
 import lombok.experimental.Accessors;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 需求实例新增参数

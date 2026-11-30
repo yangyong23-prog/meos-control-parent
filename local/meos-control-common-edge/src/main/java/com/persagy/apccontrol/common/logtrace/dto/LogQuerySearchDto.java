@@ -1,31 +1,29 @@
 package com.persagy.apccontrol.common.logtrace.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 
 
-@ApiModel("获取日志检索模板搜索dto")
+@Schema(description = "获取日志检索模板搜索dto")
 @Data
 public class LogQuerySearchDto {
 
-    @ApiModelProperty(value = "模板id", required = true)
+    @Schema(description = "模板id", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty(message = "templateId is null")
     private Long templateId;
 
 
-    @ApiModelProperty(value = "数据开始查询时间", required = true)
+    @Schema(description = "数据开始查询时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty(message = "beginTime is null")
     private LocalDateTime beginTime;
 
-    @ApiModelProperty(value = "数据查询结束时间", required = true)
+    @Schema(description = "数据查询结束时间", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty(message = "endTime is null")
     private LocalDateTime endTime;
 
-//    @ApiModelProperty(value = "业务编码", required = true)
+//    @Schema(description = "业务编码", requiredMode = Schema.RequiredMode.REQUIRED)
 //    private Map<String,String> param;
 
 }

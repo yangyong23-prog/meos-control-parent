@@ -8,8 +8,8 @@ import com.persagy.framework.redis.cache.RedisCacheUtil;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.PostConstruct;
-import javax.annotation.Resource;
+import jakarta.annotation.PostConstruct;
+import jakarta.annotation.Resource;
 import java.util.Collection;
 import java.util.function.Supplier;
 

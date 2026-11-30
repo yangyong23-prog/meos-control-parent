@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.param.demand.openingcalendar;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 需求管理-营业日历全局规则最后更新时间查询参数

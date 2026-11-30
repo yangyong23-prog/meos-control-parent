@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDateTime;
 
 /**

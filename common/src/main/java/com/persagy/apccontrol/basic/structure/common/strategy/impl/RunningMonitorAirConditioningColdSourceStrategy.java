@@ -53,7 +53,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.validation.annotation.Validated;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.text.Collator;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;

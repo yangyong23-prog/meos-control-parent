@@ -1,34 +1,31 @@
 package com.persagy.apccontrol.common.logtrace.dto;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
-import io.swagger.annotations.ApiParam;
 import lombok.Data;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Data
-@ApiModel("根据模板和参数查询数据")
+@Schema(description = "根据模板和参数查询数据")
 public class LogQueryTemplateAndParamDto {
 
-    @ApiModelProperty(value = "模板id", required = true)
+    @Schema(description = "模板id", requiredMode = Schema.RequiredMode.REQUIRED)
     @NotEmpty(message = "templateId is null")
     private Long templateId;
 
-    @ApiModelProperty(value = "参数列表", required = false)
+    @Schema(description = "参数列表")
     private List<LogQueryParamDataDto> params;
 
-    @ApiModelProperty(value = "起始时间", required = true)
+    @Schema(description = "起始时间", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDateTime beginTime;
 
-    @ApiModelProperty(value = "结束时间", required = true)
+    @Schema(description = "结束时间", requiredMode = Schema.RequiredMode.REQUIRED)
     private LocalDateTime endTime;
 
-    @ApiParam(value = "页面大小" ,required = true)
+    @Parameter(description = "页面大小", required = true)
     private int size;
 
-    @ApiParam(value = "当前页码" ,required = true)
+    @Parameter(description = "当前页码", required = true)
     private int current;
 }

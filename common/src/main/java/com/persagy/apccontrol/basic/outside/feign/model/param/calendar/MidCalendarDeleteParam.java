@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.outside.feign.model.param.calendar;
 
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotBlank;
 
 /**
  * 工作历删除参数

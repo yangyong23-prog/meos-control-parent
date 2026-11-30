@@ -1,7 +1,6 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.DmpObjTypeEnum;
-import io.swagger.annotations.ApiModel;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
@@ -13,7 +12,7 @@ import java.util.List;
  * @author mj
  * @date 2023/4/12 10:58
  */
-@ApiModel(value = "ValveIconVo", description = "阀门图标基础数据，包含中心点，方向向量，classCode")
+@Schema(description = "阀门图标基础数据，包含中心点，方向向量，classCode")
 @Data
 public class ValveIconDataVo {
     @Schema(description = "阀门类（画图形用）", required = true)

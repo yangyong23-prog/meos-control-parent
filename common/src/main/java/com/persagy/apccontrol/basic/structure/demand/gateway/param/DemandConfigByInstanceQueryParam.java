@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.structure.demand.gateway.param;
 import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandInstanceValueObject;
 import lombok.Data;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 
 /**

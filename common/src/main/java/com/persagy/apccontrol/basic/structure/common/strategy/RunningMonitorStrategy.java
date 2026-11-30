@@ -20,7 +20,7 @@ import com.persagy.apccontrol.basic.structure.infocodeconfig.gateway.param.InfoC
 import org.springframework.lang.NonNull;
 import org.springframework.lang.Nullable;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;

@@ -22,7 +22,7 @@ import com.persagy.apccontrol.basic.structure.cacherwd.service.CacheRwdDomainSer
 import io.jsonwebtoken.lang.Collections;
 import lombok.extern.slf4j.Slf4j;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.*;
 import java.util.stream.Collectors;
 

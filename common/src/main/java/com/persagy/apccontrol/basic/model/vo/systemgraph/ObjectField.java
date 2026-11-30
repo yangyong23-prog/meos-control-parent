@@ -6,8 +6,6 @@ import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.Lists;
 import com.persagy.apccontrol.basic.utils.systemgraph.FieldUtils;
 import com.persagy.apccontrol.basic.utils.systemgraph.SafeDateUtil;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -32,22 +30,22 @@ import java.util.stream.Collectors;
  */
 @Data
 @Accessors(chain = true)
-@ApiModel(description = "对象字段")
+@Schema(description = "对象字段")
 @Slf4j
 public class ObjectField {
-    @ApiModelProperty("标签")
+    @Schema(description = "标签")
     private String label;
-    @ApiModelProperty("原始值")
+    @Schema(description = "原始值")
     private Object rawValue;
     @Schema(description = "信息点元数据")
     private @Nullable
     FieldMeta fieldMeta;
-    @ApiModelProperty("序号")
+    @Schema(description = "序号")
     private Integer order;
     @Schema(description = "字段是否可编辑", required = true)
     private boolean editable;
 
-    @ApiModelProperty("显示形式")
+    @Schema(description = "显示形式")
     public DisplayMode getType() {
         if (fieldMeta == null) {
             return DisplayMode.TEXT;
@@ -61,7 +59,7 @@ public class ObjectField {
         return DisplayMode.TEXT;
     }
 
-    @ApiModelProperty("显示值")
+    @Schema(description = "显示值")
     public String getShowText() {
         if (fieldMeta == null) {
             return parseShowText(rawValue);

@@ -5,9 +5,9 @@ import com.persagy.apccontrol.basic.model.param.validatedinterface.*;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateTypeEnum;
 import lombok.Data;
 
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.util.Set;
 
 @Data

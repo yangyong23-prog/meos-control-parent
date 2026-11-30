@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.resource.demand.param.lighting.scene.DemandC
 import com.persagy.framework.common.context.ContextUtil;
 import org.springframework.lang.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**

@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.resource.demand.param.DemandTemplateUpdateDa
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTypeEnum;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;

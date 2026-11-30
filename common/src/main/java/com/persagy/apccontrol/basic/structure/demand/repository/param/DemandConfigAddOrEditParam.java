@@ -7,8 +7,8 @@ import com.persagy.apccontrol.basic.structure.demand.model.DemandConfigValueObje
 import lombok.Data;
 import org.apache.commons.collections4.CollectionUtils;
 
-import javax.validation.ValidationException;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.ValidationException;
+import jakarta.validation.constraints.NotNull;
 import java.util.Objects;
 import java.util.Set;
 

@@ -7,16 +7,11 @@ import com.alibaba.fastjson.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.persagy.apccontrol.basic.model.enumtype.systemgraph.DmpObjTypeEnum;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.InfoProperty;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import org.apache.commons.lang3.StringUtils;
 
 import javax.annotation.Nonnull;
 
-@ApiModel(
-        value = "AimObjectDto",
-        description = "对象返回值"
-)
+@Schema(description = "对象返回值")
 public class AimObjectDto {
     private String id;
     private String name;
@@ -24,9 +19,9 @@ public class AimObjectDto {
     private String localName;
     private String classCode;
     private String className;
-    @ApiModelProperty("对象类型")
+    @Schema(description = "对象类型")
     private DmpObjTypeEnum objType;
-    @ApiModelProperty("信息点")
+    @Schema(description = "信息点")
     private String info;
     @PropIgnore
     @JsonIgnore
@@ -62,7 +57,7 @@ public class AimObjectDto {
             serialize = false,
             deserialize = false
     )
-    @ApiModelProperty("id")
+    @Schema(description = "id")
     public String getId() {
         return this.getInfoObject().getString(InfoProperty.ID.getCode());
     }
@@ -72,7 +67,7 @@ public class AimObjectDto {
             serialize = false,
             deserialize = false
     )
-    @ApiModelProperty("名称")
+    @Schema(description = "名称")
     public String getName() {
         return this.getInfoObject().getString(InfoProperty.NAME.getCode());
     }
@@ -82,7 +77,7 @@ public class AimObjectDto {
             serialize = false,
             deserialize = false
     )
-    @ApiModelProperty("本地编码")
+    @Schema(description = "本地编码")
     public String getLocalId() {
         return this.getInfoObject().getString(InfoProperty.LOCAL_ID.getCode());
     }
@@ -92,7 +87,7 @@ public class AimObjectDto {
             serialize = false,
             deserialize = false
     )
-    @ApiModelProperty("本地名称")
+    @Schema(description = "本地名称")
     public String getLocalName() {
         return this.getInfoObject().getString(InfoProperty.LOCAL_NAME.getCode());
     }
@@ -102,7 +97,7 @@ public class AimObjectDto {
             serialize = false,
             deserialize = false
     )
-    @ApiModelProperty("类编码")
+    @Schema(description = "类编码")
     public String getClassCode() {
         return this.getInfoObject().getString(InfoProperty.CLASS_CODE.getCode());
     }

@@ -11,8 +11,6 @@ import com.persagy.apccontrol.basic.service.systemgraph.SystemGraphService;
 import com.persagy.apccontrol.basic.service.systemgraph.impl.ConsumptionSystemGraphService;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
-import io.swagger.annotations.ApiParam;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -34,7 +32,7 @@ import java.util.Map;
 @RequestMapping("/system/graph")
 @Slf4j
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
-@Api(value = "系统图", tags = VersionConstant.V5_240602_0)
+@Tag(name = VersionConstant.V5_240602_0)
 public class SystemGraphController implements LogComponent {
     private final ConsumptionSystemGraphService graphGenerateInstance;
     private final CommonConfigService commonConfigService;
@@ -70,36 +68,36 @@ public class SystemGraphController implements LogComponent {
 
     @Operation(summary = "查询系统实例所有关系图列表")
     @GetMapping("/relation/graph/{systemObjectId}")
-    public List<SystemGraph> getRelationGraphId(@ApiParam(value = "systemObjectId", required = true) @PathVariable("systemObjectId") String systemObjectId,
-                                                @ApiParam(value = "passBy") @RequestParam(defaultValue = "true", required = false) boolean passBy
+    public List<SystemGraph> getRelationGraphId(@Parameter(description = "systemObjectId", required = true) @PathVariable("systemObjectId") String systemObjectId,
+                                                @Parameter(description = "passBy") @RequestParam(defaultValue = "true", required = false) boolean passBy
     ) {
         return graphGenerateInstance.getRelationGraphId(systemObjectId, passBy);
     }
 
     @Operation(summary = "系统图实例查询(id)")
     @GetMapping("/instance/{id}")
-    public SystemGraphInstanceVo selectSystemGraphInstanceById(@ApiParam(value = "id", required = true) @PathVariable("id") Long id) {
+    public SystemGraphInstanceVo selectSystemGraphInstanceById(@Parameter(description = "id", required = true) @PathVariable("id") Long id) {
         return graphGenerateInstance.querySystemGraphById(id);
     }
 
 
     @Operation(summary = "查询联动模型数据")
     @GetMapping("/model/{id}")
-    public SystemGraphModelVo modelInstanceList(@ApiParam(value = "id", required = true) @PathVariable("id") Long id) {
+    public SystemGraphModelVo modelInstanceList(@Parameter(description = "id", required = true) @PathVariable("id") Long id) {
         return graphGenerateInstance.modelInstanceList(id);
     }
 
     @Operation(summary = "查询系统实例是否有系统图")
     @GetMapping("/has/{systemId}")
-    public SystemGraphType getSystemType(@ApiParam(value = "systemId", required = true) @PathVariable("systemId") String systemId) {
+    public SystemGraphType getSystemType(@Parameter(description = "systemId", required = true) @PathVariable("systemId") String systemId) {
         return graphGenerateInstance.getGraphType(systemId);
     }
 
     @Operation(summary = "菜单配置", tags = VersionConstant.V5_240602_0)
     @GetMapping("/menu/config")
-    public R<List<TreeNodeVO>> getMenuConfig(@ApiParam(value = "projectId") @RequestHeader(value = "projectId") String projectId,
-                                             @ApiParam(value = "menuCode") @RequestParam(defaultValue = "all", required = false) String menuCode,
-                                             @ApiParam(value = "productModule") @RequestParam(defaultValue = "状态感知", required = false) String productModule) {
+    public R<List<TreeNodeVO>> getMenuConfig(@Parameter(description = "projectId") @RequestHeader(value = "projectId") String projectId,
+                                             @Parameter(description = "menuCode") @RequestParam(defaultValue = "all", required = false) String menuCode,
+                                             @Parameter(description = "productModule") @RequestParam(defaultValue = "状态感知", required = false) String productModule) {
         try {
             String groupCode = ContextUtil.getGroupCode();
             List<TreeNodeVO> menuConfig = graphGenerateInstance.getMenuConfig(projectId, menuCode, productModule, groupCode);
@@ -136,9 +134,9 @@ public class SystemGraphController implements LogComponent {
 
     @Operation(summary = "系统图实例查询(systemObjectId,classCode)", tags = VersionConstant.V5_240602_0)
     @GetMapping("/instance/select")
-    public R<SystemGraphVO> selectSystemGraphInstance(@ApiParam(value = "systemObjectId") @RequestParam String systemObjectId,
-                                                      @ApiParam(value = "classCode") @RequestParam String classCode,
-                                                      @ApiParam(value = "graphTypeCode") @RequestParam(defaultValue = "供电关系图", required = false) String graphTypeCode) {
+    public R<SystemGraphVO> selectSystemGraphInstance(@Parameter(description = "systemObjectId") @RequestParam String systemObjectId,
+                                                      @Parameter(description = "classCode") @RequestParam String classCode,
+                                                      @Parameter(description = "graphTypeCode") @RequestParam(defaultValue = "供电关系图", required = false) String graphTypeCode) {
         SystemGraph result = systemGraphService.getSystemGraph(systemObjectId, classCode, graphTypeCode);
         if (result == null || result.getSystemGraphDuplicateId() == null) {
             return R.success(null);
@@ -148,8 +146,8 @@ public class SystemGraphController implements LogComponent {
 
     @Operation(summary = "系统图实例查询(systemObjectId,classCode)", tags = VersionConstant.V5_240602_0)
     @GetMapping("/instance/list/select")
-    public R<List<SystemGraphVO>> selectSystemGraphInstanceList(@ApiParam(value = "systemObjectId") @RequestParam String systemObjectId,
-                                                                @ApiParam(value = "classCode") @RequestParam String classCode) {
+    public R<List<SystemGraphVO>> selectSystemGraphInstanceList(@Parameter(description = "systemObjectId") @RequestParam String systemObjectId,
+                                                                @Parameter(description = "classCode") @RequestParam String classCode) {
         List<SystemGraph> result = systemGraphService.listSystemGraph(systemObjectId, classCode);
         if (CollectionUtils.isEmpty(result)) {
             return R.success(Collections.emptyList());

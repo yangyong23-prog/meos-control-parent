@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.model.param.lighting.LightingInstanceStatusQ
 import com.persagy.apccontrol.basic.model.vo.InfoCodeValueVO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

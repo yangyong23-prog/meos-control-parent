@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.validate.utility.enumeration.base.BaseEnum;
 import lombok.AllArgsConstructor;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 运行分析信息点枚举

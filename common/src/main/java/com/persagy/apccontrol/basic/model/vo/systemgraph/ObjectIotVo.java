@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import io.swagger.annotations.ApiModel;
 import lombok.*;
 
 import java.util.List;
@@ -15,7 +14,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@ApiModel("设备对象iot数据")
+@Schema(description = "设备对象iot数据")
 @EqualsAndHashCode(callSuper = false)
 public class ObjectIotVo {
 

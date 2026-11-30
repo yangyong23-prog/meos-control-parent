@@ -8,7 +8,7 @@ import lombok.ToString;
 import lombok.experimental.Accessors;
 import org.springframework.lang.NonNull;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 
 /**
  * 物理世界对象规则实例化查询参数

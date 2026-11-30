@@ -6,8 +6,6 @@ import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.
 import com.persagy.apccontrol.basic.outside.vo.riskevent.ExceptionEventBaseInfoVO;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.SimpleRiskEventDTO;
 import com.persagy.apccontrol.basic.outside.vo.riskevent.SolveProcessEnum;
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -29,71 +27,71 @@ import java.util.Set;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("异常事件队列消息")
+@Schema(description = "异常事件队列消息")
 public class ExceptionEventMsgDTO {
 
-    @ApiModelProperty("异常事件id")
+    @Schema(description = "异常事件id")
     private Long id;
 
-    @ApiModelProperty("项目id")
+    @Schema(description = "项目id")
     private String projectId;
 
-    @ApiModelProperty("集团编码")
+    @Schema(description = "集团编码")
     private String groupCode;
 
-    @ApiModelProperty("一级风控目标")
+    @Schema(description = "一级风控目标")
     private Set<String> riskMeasureAimLevel1Collect;
 
-    @ApiModelProperty("二级风控目标")
+    @Schema(description = "二级风控目标")
     private Set<String> riskMeasureAimLevel2Collect;
 
-    @ApiModelProperty("所属异常事件状态")
+    @Schema(description = "所属异常事件状态")
     private ExceptionEventStatus exceptionEventStatus;
 
-    @ApiModelProperty("对象实例列表")
+    @Schema(description = "对象实例列表")
     private List<ExceptionEventBaseInfoVO.ExceptionInstance> instances;
 
-    @ApiModelProperty("问题列表")
+    @Schema(description = "问题列表")
     private List<ExceptionEventBaseInfoVO.ExceptionProblem> problems;
 
-    @ApiModelProperty("始发时间")
+    @Schema(description = "始发时间")
     private String exceptionStartTime;
 
-    @ApiModelProperty("结束时间")
+    @Schema(description = "结束时间")
     private String exceptionEndTime;
 
-    @ApiModelProperty("状态更新时间")
+    @Schema(description = "状态更新时间")
     private String exceptionStatusUpdateTime;
 
-    @ApiModelProperty("已解决问题数量")
+    @Schema(description = "已解决问题数量")
     private Integer resolvedProblemCount;
 
-    @ApiModelProperty("所有问题数量")
+    @Schema(description = "所有问题数量")
     private Integer allProblemCount;
 
-    @ApiModelProperty("严重程度")
+    @Schema(description = "严重程度")
     private ImportanceDegreeEnum importanceDegree;
 
-    @ApiModelProperty("持续时间,单位分钟")
+    @Schema(description = "持续时间,单位分钟")
     private Long duration;
 
     //--------------------------250701新增字段start----------------------
-    @ApiModelProperty("始发问题")
+    @Schema(description = "始发问题")
     private ExceptionEventProblemResponse originalProblem;
 
-    @ApiModelProperty("最早要求解决时间")
+    @Schema(description = "最早要求解决时间")
     private LocalDateTime minRequireSolveTime;
 
-    @ApiModelProperty("最晚要求解决时间")
+    @Schema(description = "最晚要求解决时间")
     private LocalDateTime maxRequireSolveTime;
 
-    @ApiModelProperty("异常事件是否已逾期")
+    @Schema(description = "异常事件是否已逾期")
     private boolean overdue;
 
-    @ApiModelProperty("关联风险事件")
+    @Schema(description = "关联风险事件")
     private List<SimpleRiskEventDTO> relatedRiskEvents;
 
-    @ApiModelProperty("处理进程")
+    @Schema(description = "处理进程")
     private SolveProcessEnum solveProcess;
 
     /**

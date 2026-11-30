@@ -1,6 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph;
 
-import io.swagger.annotations.ApiModelProperty;
 import lombok.Data;
 
 /**
@@ -11,15 +10,15 @@ import lombok.Data;
 @Data
 public class SystemIconFilterConfigVo {
 
-    @ApiModelProperty("滤镜编码")
+    @Schema(description = "滤镜编码")
     private String filterCode;
 
-    @ApiModelProperty("滤镜名称")
+    @Schema(description = "滤镜名称")
     private String filterName;
 
-    @ApiModelProperty("滤镜参数")
+    @Schema(description = "滤镜参数")
     private String filterParameter;
 
-    @ApiModelProperty("备注")
+    @Schema(description = "备注")
     private String remarks;
 }

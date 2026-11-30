@@ -7,7 +7,7 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateT
 import org.jspecify.annotations.Nullable;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 
 /**

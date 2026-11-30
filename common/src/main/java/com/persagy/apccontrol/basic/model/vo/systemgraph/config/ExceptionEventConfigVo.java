@@ -1,7 +1,5 @@
 package com.persagy.apccontrol.basic.model.vo.systemgraph.config;
 
-import io.swagger.annotations.ApiModel;
-import io.swagger.annotations.ApiModelProperty;
 import lombok.*;
 
 /**
@@ -17,31 +15,31 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 @EqualsAndHashCode(callSuper = false)
-@ApiModel("异常事件配置")
+@Schema(description = "异常事件配置")
 public class ExceptionEventConfigVo {
 
     /**
      * 图名
      */
-    @ApiModelProperty("图名")
+    @Schema(description = "图名")
     private String mapTitle;
 
     /**
      * 取值基础
      */
-    @ApiModelProperty("取值基础")
+    @Schema(description = "取值基础")
     private long valueBasis;
 
     /**
      * 排除规则
      */
-    @ApiModelProperty("排除规则")
+    @Schema(description = "排除规则")
     private String exclusiveRule;
 
     /**
      * 增加规则
      */
-    @ApiModelProperty("增加规则")
+    @Schema(description = "增加规则")
     private String addRule;
 
 }

@@ -8,7 +8,6 @@ import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerRespons
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.DangerInstanceTreeResponse;
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.ExceptionEventOriginalProblemResponse;
 import com.persagy.apccontrol.basic.outside.feign.model.response.exceptionevent.ExceptionEventResponse;
-import io.swagger.annotations.Api;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.cloud.openfeign.FeignClient;
 import org.springframework.context.annotation.Primary;
@@ -21,10 +20,7 @@ import java.util.List;
 @RefreshScope
 @Validated
 @Primary
-@Api(
-        value = "ExceptionEventClient",
-        hidden = true
-)
+@Tag(name = "ExceptionEventClient")
 @FeignClient(
         name = "${persagy.serviceName.exp:yiheng-facility-ops-server}",
         path = "${persagy.service.path.exp:}",
@@ -42,10 +38,8 @@ public interface ExceptionEventClient {
 //     * @return {@code Map<String, List<ExceptionEventBaseInfoVO>> }
 //     * @Deprecated 2025-07-23 已弃用, 请使用 {@link #listExceptionEventProblem}
 //     */
-//    @ApiOperation(
-//            value = "根据对象id查询异常事件基本信息",
-//            tags = {"异常事件对外接口"}
-//    )
+//    @Operation(summary = //            tags = {"异常事件对外接口"}
+//)
 //    @PostMapping({"/exception/event/exception-event-baseInfo-objIds"})
 //    @Nonnull
 //    @Deprecated

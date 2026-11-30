@@ -8,7 +8,6 @@ import com.persagy.apccontrol.basic.service.ventilation.VentilationIotService;
 import com.persagy.apccontrol.basic.service.ventilation.VentilationService;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.entity.R;
-import io.swagger.annotations.Api;
 import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -16,7 +15,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -27,7 +26,7 @@ import static com.persagy.apccontrol.basic.constant.VersionConstant.V7_250201_0;
 
 @RestController
 @RequestMapping(value = "/ventilation")
-@Api(value = "通风", tags = V5_240702_0)
+@Tag(name = V5_240702_0)
 public class VentilationController {
 
     @Resource

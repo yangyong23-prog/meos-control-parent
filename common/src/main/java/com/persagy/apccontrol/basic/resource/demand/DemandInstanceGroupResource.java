@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.resource.demand.param.instance.group.DemandI
 import com.persagy.apccontrol.basic.resource.demand.po.instance.group.DemandInstanceGroupPO;
 import org.jspecify.annotations.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Set;
 

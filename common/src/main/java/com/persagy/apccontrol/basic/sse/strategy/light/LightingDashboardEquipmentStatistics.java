@@ -8,7 +8,7 @@ import com.persagy.apccontrol.basic.sse.SseSubscribeParam;
 import com.persagy.apccontrol.basic.sse.strategy.AbstractSseEventStrategyTemplate;
 import org.springframework.stereotype.Component;
 
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 
 /**
  * 照明DASHBOARD设备统计

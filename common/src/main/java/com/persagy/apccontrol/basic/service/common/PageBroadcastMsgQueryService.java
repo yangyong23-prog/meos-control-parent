@@ -4,7 +4,7 @@ import com.persagy.apccontrol.basic.model.param.log.PageBroadcastQueryParam;
 import com.persagy.apccontrol.basic.model.vo.FeedbackInfoMsgMqttVO;
 import com.persagy.apccontrol.basic.model.vo.log.TodayLogSummaryVo;
 
-import javax.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotNull;
 import java.util.List;
 
 /**

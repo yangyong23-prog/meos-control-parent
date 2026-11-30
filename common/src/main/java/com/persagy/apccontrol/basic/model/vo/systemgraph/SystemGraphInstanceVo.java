@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.model.vo.systemgraph;
 import cn.hutool.json.JSONObject;
 import com.persagy.apccontrol.basic.model.dto.systemgraph.adm.GraphGenerateInstanceDto;
 import com.persagy.apccontrol.basic.model.entity.RcInfoCodeCfg;
-import io.swagger.annotations.ApiModelProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
@@ -18,10 +17,10 @@ import java.util.List;
 @Data
 public class SystemGraphInstanceVo extends GraphGenerateInstanceDto {
 
-    @ApiModelProperty("系统图名称")
+    @Schema(description = "系统图名称")
     private String name;
 
-    @ApiModelProperty("系统实例名称")
+    @Schema(description = "系统实例名称")
     private String instanceName;
 
     private List<EquipmentNodeVo> equipmentNodeVos;
@@ -30,19 +29,19 @@ public class SystemGraphInstanceVo extends GraphGenerateInstanceDto {
 
     private List<GraphGroupVo> groupVos;
 
-    @ApiModelProperty("管道节点信息")
+    @Schema(description = "管道节点信息")
     private List<LineNodeVo> lineNodeVos;
 
-    @ApiModelProperty("管道信息（匹配样式）")
+    @Schema(description = "管道信息（匹配样式）")
     private List<LineVo> lineVos;
 
-    @ApiModelProperty("主管道（母线，立管，环管等）不展示辅助线")
+    @Schema(description = "主管道（母线，立管，环管等）不展示辅助线")
     private List<MainPipeVo> mainPipeVos;
 
-    @ApiModelProperty("区域(楼层，竖井)")
+    @Schema(description = "区域(楼层，竖井)")
     private List<AreaVo> areaVos;
 
-    @ApiModelProperty("文本框")
+    @Schema(description = "文本框")
     private JSONObject textMap;
 
     @Schema(description = "系统图细节vo")

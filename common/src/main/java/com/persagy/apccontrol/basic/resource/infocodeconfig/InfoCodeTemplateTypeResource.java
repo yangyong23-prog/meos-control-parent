@@ -6,7 +6,7 @@ import com.persagy.apccontrol.basic.resource.infocodeconfig.param.InfoCodeTempla
 import com.persagy.apccontrol.basic.resource.infocodeconfig.param.InfoCodeTemplateTypeRemoveDaoParam;
 import org.springframework.lang.NonNull;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.Optional;
 
