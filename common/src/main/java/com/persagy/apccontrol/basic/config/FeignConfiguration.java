@@ -14,7 +14,10 @@ import feign.optionals.OptionalDecoder;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringBootConfiguration;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.http.converter.autoconfigure.ClientHttpMessageConvertersCustomizer;
+import org.springframework.cloud.openfeign.support.HttpMessageConverterCustomizer;
 import org.springframework.cloud.openfeign.support.FeignHttpMessageConverters;
 import org.springframework.cloud.openfeign.FeignFormatterRegistrar;
 import org.springframework.cloud.openfeign.support.ResponseEntityDecoder;
@@ -49,6 +52,21 @@ public class FeignConfiguration {
             registry.addConverter(new OffsetDateTimeConverter());
             registry.addConverter(new OffsetTimeConverter());
         };
+    }
+
+    /**
+     * Feign 消息转换器
+     * <p>
+     * OpenFeign 5 只在每个 FeignClient 的子上下文（FeignClientsConfiguration）里注册该 bean，
+     * 本类的 {@link #decoder} 定义在主上下文，取不到子上下文的 bean，会导致所有 Feign 调用解码时报
+     * "No qualifying bean of type FeignHttpMessageConverters"。这里在主上下文按同样方式注册一份。
+     */
+    @Bean
+    @ConditionalOnMissingBean
+    public FeignHttpMessageConverters feignHttpMessageConverters(
+            ObjectProvider<ClientHttpMessageConvertersCustomizer> customizers,
+            ObjectProvider<HttpMessageConverterCustomizer> cloudCustomizers) {
+        return new FeignHttpMessageConverters(customizers, cloudCustomizers);
     }
 
     @Bean
