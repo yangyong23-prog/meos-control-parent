@@ -32,17 +32,26 @@ public class LocaleMessageUtil {
 
 
     public static String getMessage(String code, Object...args) {
+        String language;
         if(Objects.isNull(LocaleContext.getLocaleContext())){
             // 从paas的环境配置中取
-            String i18n = SpringUtil.getBean(I18nProperties.class).getI18n();
-            final Locale locale = Locale.forLanguageTag(i18n);
-            LocaleContext.setLocaleContext(locale);
+            // ys-cloud 的 LocaleContext 默认为空；Spring 上下文尚未就绪（类静态初始化、单元测试）时退回中文，且不缓存
+            if (SpringUtil.getApplicationContext() == null) {
+                language = Locale.SIMPLIFIED_CHINESE.getLanguage();
+            } else {
+                String i18n = SpringUtil.getBean(I18nProperties.class).getI18n();
+                final Locale locale = Locale.forLanguageTag(i18n);
+                LocaleContext.setLocaleContext(locale);
+                language = locale.getLanguage();
+            }
+        } else {
+            language = LocaleContext.getLocaleContext().getLanguage();
         }
         if(!StringUtils.hasText(code)){
             return code;
         }
         try {
-            final Properties properties = I18nUtil.loadI18nProp(LocaleContext.getLocaleContext().getLanguage());
+            final Properties properties = I18nUtil.loadI18nProp(language);
             if (Objects.isNull(properties)) {
                 return code;
             }

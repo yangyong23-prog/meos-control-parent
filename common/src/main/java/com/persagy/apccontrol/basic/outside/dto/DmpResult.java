@@ -71,9 +71,9 @@ public class DmpResult<T> implements Serializable {
         if (jsonNode == null || jsonNode.isEmpty()) {
             return new ArrayList<T2>();
         }
-        JavaType javaType = new ObjectMapper().getTypeFactory().constructParametricType(List.class, clazz);
+        JavaType javaType = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build().getTypeFactory().constructParametricType(List.class, clazz);
 
-        return new ObjectMapper().readValue(jsonNode.toString(), javaType);
+        return tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build().readValue(jsonNode.toString(), javaType);
     }
 
 

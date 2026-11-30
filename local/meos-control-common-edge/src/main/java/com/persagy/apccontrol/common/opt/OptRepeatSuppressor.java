@@ -27,7 +27,7 @@ import java.util.function.Predicate;
 @Component
 public class OptRepeatSuppressor {
 
-    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builder()
+    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults()
             .enable(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS)
             .enable(tools.jackson.databind.cfg.DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
             .build();

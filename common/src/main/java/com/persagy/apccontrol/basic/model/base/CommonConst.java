@@ -132,7 +132,7 @@ public final class CommonConst {
     /**
      * 系统jsonMapper
      */
-    public static final ObjectMapper JSON_MAPPER = tools.jackson.databind.json.JsonMapper.builder()
+    public static final ObjectMapper JSON_MAPPER = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults()
             .enable(tools.jackson.databind.cfg.DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)
             .enable(tools.jackson.core.json.JsonReadFeature.ALLOW_UNQUOTED_PROPERTY_NAMES)
             .enable(tools.jackson.core.json.JsonReadFeature.ALLOW_SINGLE_QUOTES)

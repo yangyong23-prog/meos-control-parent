@@ -21,7 +21,7 @@ import java.util.function.LongSupplier;
 @Component
 public class OptSsePushDedupe {
 
-    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builder().build();
+    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build();
 
     private final Map<String, Entry> last = new ConcurrentHashMap<>();
     private final LongSupplier clock;

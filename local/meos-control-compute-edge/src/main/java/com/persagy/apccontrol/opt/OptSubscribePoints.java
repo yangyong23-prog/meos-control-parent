@@ -17,7 +17,7 @@ import java.util.TreeSet;
  */
 final class OptSubscribePoints {
 
-    private static final ObjectMapper MAPPER = new ObjectMapper();
+    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build();
     private static final Set<String> POINT_FIELDS = new HashSet<>(Arrays.asList("infoCode", "triggerInfoCode"));
     private static final String POINT_LIST_FIELD = "infoCodes";
 

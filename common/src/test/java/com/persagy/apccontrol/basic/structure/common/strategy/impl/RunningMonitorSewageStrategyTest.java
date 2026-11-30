@@ -74,7 +74,7 @@ public class RunningMonitorSewageStrategyTest {
                     DtpRwdObjectQueryParam param = invocation.getArgument(1);
                     param.setRelationFrom(new DtpRwdObjectRelationQueryParam(
                             DtpRwdRelationTypeEnum.EQUIPMENT_IN_FLOOR)
-                            .setObjTo(Collections.singletonList(invocation.getArgument(0))));
+                            .setObjTo(new java.util.ArrayList<>(invocation.<java.util.Collection<String>>getArgument(0))));
                     return Collections.singletonList(wsstluDto);
                 });
 

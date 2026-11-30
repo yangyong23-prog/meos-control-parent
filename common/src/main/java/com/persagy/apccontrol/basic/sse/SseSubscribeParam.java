@@ -107,7 +107,7 @@ public class SseSubscribeParam {
         this.claasCode2objectIdsByString = claasCode2objectIdsByString;
         if (StringUtils.isNotEmpty(claasCode2objectIdsByString)) {
             try {
-                ObjectMapper objectMapper = new ObjectMapper();
+                ObjectMapper objectMapper = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build();
                 JsonNode rootNode = objectMapper.readTree(claasCode2objectIdsByString);
                 Map<String, Set<String>> map = new HashMap<>();
                 rootNode.properties().forEach(entry -> {

@@ -3,8 +3,6 @@ package com.persagy.apccontrol.basic.structure.demand.model.valueobject.ventilat
 import cn.hutool.extra.spring.SpringUtil;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
-import tools.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTimeTypeEnum;
 import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandTimeIntervalValueObject;
 import com.persagy.apccontrol.basic.structure.demand.model.valueobject.DemandTimeValueObject;
@@ -49,9 +47,7 @@ class DemandConfigVentilationDomeValueObjectTest {
      */
     @BeforeAll
     static void setUpSpringUtil() {
-        DemandConfigVentilationDomeValueObjectTest.objectMapper = new ObjectMapper()
-                .registerModule(new JavaTimeModule())
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+        DemandConfigVentilationDomeValueObjectTest.objectMapper = tools.jackson.databind.json.JsonMapper.builder().build();
         DemandConfigVentilationDomeValueObjectTest.originalApplicationContext = SpringUtil.getApplicationContext();
         StaticApplicationContext applicationContext = new StaticApplicationContext();
         applicationContext.getBeanFactory().registerSingleton("objectMapper",

@@ -23,13 +23,13 @@ public class JackSonTypeHandlerPlus<T> extends BaseTypeHandler<Object> {
     private final ObjectMapper objectMapper;
 
     public JackSonTypeHandlerPlus() {
-        this.objectMapper = new ObjectMapper();
+        this.objectMapper = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build();
         ResolvableType resolvableType = ResolvableType.forClass(getClass());
         this.type = resolvableType.as(JackSonTypeHandlerPlus.class).getGeneric().getType();
     }
     
     public JackSonTypeHandlerPlus(Type type) {
-        this.objectMapper = new ObjectMapper();
+        this.objectMapper = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build();
         this.type = type;
     }
     

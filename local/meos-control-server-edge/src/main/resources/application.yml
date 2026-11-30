@@ -26,6 +26,9 @@ management:
 
 # ------------------------- Spring Setting -------------------------
 spring:
+  # Jackson 3 默认值与 2.x 不同（如 null 写入基本类型字段报错、枚举按 toString 读写），沿用 2.x 默认值保持接口行为不变
+  jackson:
+    use-jackson2-defaults: true
   messages:
     basename: i18n/messages  # 指向资源文件前缀
     encoding: UTF-8

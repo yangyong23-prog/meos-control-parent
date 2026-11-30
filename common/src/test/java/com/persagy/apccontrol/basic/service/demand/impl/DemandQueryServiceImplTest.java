@@ -678,7 +678,7 @@ public class DemandQueryServiceImplTest {
         Mockito.when(this.demandConfigResultRepository.list(
                         Mockito.any(DemandConfigResultRepositoryQueryParam.class)))
                 .thenReturn(Collections.emptyList());
-        DemandConfigResultBatchQueryParam param = new ObjectMapper().readValue(
+        DemandConfigResultBatchQueryParam param = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build().readValue(
                 "{\"templateId\":101,\"instanceType\":\"SPACE\","
                         + "\"instanceIds\":[\"space-1\",null]}",
                 DemandConfigResultBatchQueryParam.class);
@@ -716,7 +716,7 @@ public class DemandQueryServiceImplTest {
      */
     @Test
     public void shouldRejectNullOnlyInstanceIdsWithoutInstanceType() throws Exception {
-        DemandConfigResultBatchQueryParam param = new ObjectMapper().readValue(
+        DemandConfigResultBatchQueryParam param = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build().readValue(
                 "{\"templateId\":101,\"instanceIds\":[null]}",
                 DemandConfigResultBatchQueryParam.class);
 
@@ -741,7 +741,7 @@ public class DemandQueryServiceImplTest {
         Mockito.when(this.demandConfigResultRepository.list(
                         Mockito.any(DemandConfigResultRepositoryQueryParam.class)))
                 .thenReturn(Collections.emptyList());
-        DemandConfigResultBatchQueryParam param = new ObjectMapper().readValue(
+        DemandConfigResultBatchQueryParam param = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build().readValue(
                 "{\"templateId\":101,\"instanceType\":\"SPACE\",\"instanceIds\":[null]}",
                 DemandConfigResultBatchQueryParam.class);
 

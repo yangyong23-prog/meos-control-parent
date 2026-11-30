@@ -105,6 +105,7 @@ public abstract class JSON {
                 return node.isArray() ? (JSONArray) fromNode(node) : null;
             }
         });
+        // Jackson 3 默认值（不剥离 BigDecimal 尾零等）更接近 fastjson，这里不用 builderWithJackson2Defaults
         return JsonMapper.builder()
                 .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
                 .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)

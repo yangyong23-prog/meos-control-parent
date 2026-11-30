@@ -19,7 +19,7 @@ public class BeanUtil {
     /**
      * 系统jsonMapper
      */
-    public static final ObjectMapper JSON_MAPPER = tools.jackson.databind.json.JsonMapper.builder()
+    public static final ObjectMapper JSON_MAPPER = tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults()
             .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
             .defaultDateFormat(new SimpleDateFormat("yyyyMMddHHmmss"))
             .build();

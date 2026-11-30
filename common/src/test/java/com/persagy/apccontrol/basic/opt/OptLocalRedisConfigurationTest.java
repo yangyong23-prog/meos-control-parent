@@ -7,7 +7,6 @@ import com.persagy.framework.redis.lock.RedissonLockAutoConfiguration;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.redisson.api.RedissonClient;
-import org.redisson.spring.starter.RedissonAutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigurations;
 import org.springframework.boot.data.redis.autoconfigure.DataRedisAutoConfiguration;
 import org.springframework.boot.test.context.runner.ApplicationContextRunner;
@@ -26,19 +25,18 @@ public class OptLocalRedisConfigurationTest {
     }
 
     private final ApplicationContextRunner runner = new ApplicationContextRunner()
-            .withBean(ObjectMapper.class, ObjectMapper::new)
+            .withBean(ObjectMapper.class, () -> tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build())
             .withUserConfiguration(OptLocalRedisConfiguration.class)
             .withConfiguration(AutoConfigurations.of(
-                    RedissonAutoConfiguration.class,
-                    RedisAutoConfiguration.class,
+                    DataRedisAutoConfiguration.class,
                     PaasRedisAutoConfiguration.class,
                     RedissonLockAutoConfiguration.class))
             .withPropertyValues(
                     "spring.application.name=meos-control-server-edge",
                     // 指向不存在的端口：只要有任何组件在启动时连接 Redis，上下文就会失败
-                    "spring.redis.host=127.0.0.1",
-                    "spring.redis.port=1",
-                    "spring.redis.timeout=1s",
+                    "spring.data.redis.host=127.0.0.1",
+                    "spring.data.redis.port=1",
+                    "spring.data.redis.timeout=1s",
                     "paas.lock.enabled=true",
                     "paas.lock.address=redis://127.0.0.1:1");
 
@@ -50,9 +48,6 @@ public class OptLocalRedisConfigurationTest {
             Assertions.assertTrue(ctx.getBeansOfType(LettuceConnectionFactory.class).isEmpty());
             Assertions.assertEquals("OptLocalRedissonClient", ctx.getBean(RedissonClient.class).toString());
             Assertions.assertEquals(ctx.getBean(RedissonClient.class), ctx.getBean(RedisLockUtil.class).getRedissonClient());
-            // 4.91 实测：Redisson starter 的 redissonReactive / redissonRx 会被实例化（@Lazy 也会被依赖拉起），不能抛异常
-            Assertions.assertNotNull(ctx.getBean(org.redisson.api.RedissonReactiveClient.class));
-            Assertions.assertNotNull(ctx.getBean(org.redisson.api.RedissonRxClient.class));
             RedisCacheUtil util = ctx.getBean(RedisCacheUtil.class);
             util.set("apc:info_code_config_new:C:I", "cfg");
             Assertions.assertEquals("cfg", util.get("apc:info_code_config_new:C:I"));

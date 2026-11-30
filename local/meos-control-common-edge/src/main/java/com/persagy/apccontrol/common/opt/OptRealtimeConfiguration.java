@@ -25,7 +25,7 @@ public class OptRealtimeConfiguration {
     public OptRealtimeCacheCore optRealtimeCacheCore(RedisCacheUtil redisCacheUtil,
                                                      @Value("${opt.realtime.stale-seconds:120}") long staleSeconds,
                                                      @Value("${opt.realtime.negative-seconds:60}") long negativeSeconds) {
-        return new OptRealtimeCacheCore(new OptRedisRealtimeStore(redisCacheUtil), new ObjectMapper(),
+        return new OptRealtimeCacheCore(new OptRedisRealtimeStore(redisCacheUtil), tools.jackson.databind.json.JsonMapper.builderWithJackson2Defaults().build(),
                 System::currentTimeMillis, staleSeconds, negativeSeconds);
     }
 

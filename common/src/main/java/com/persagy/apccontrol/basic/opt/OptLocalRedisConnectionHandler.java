@@ -5,6 +5,7 @@ import org.springframework.data.redis.connection.DataType;
 import org.springframework.data.redis.connection.RedisConnection;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.connection.RedisStringCommands;
+import org.springframework.data.redis.connection.SetCondition;
 import org.springframework.data.redis.core.Cursor;
 import org.springframework.data.redis.core.ScanCursor;
 import org.springframework.data.redis.core.ScanIteration;
@@ -515,12 +516,25 @@ final class OptLocalRedisConnectionHandler implements InvocationHandler {
             store.set(k, v, 0, false, false, false);
             return true;
         }
-        Expiration exp = (Expiration) a[2];
-        RedisStringCommands.SetOption opt = (RedisStringCommands.SetOption) a[3];
+        // Spring Data Redis 4：set(key, value, SetCondition, Expiration)；旧签名 set(key, value, Expiration, SetOption) 仍保留为默认方法
+        Expiration exp;
+        boolean nx;
+        boolean xx;
+        if (a[2] instanceof SetCondition condition) {
+            exp = (Expiration) a[3];
+            if (condition.getCompareCondition() != null) {
+                throw new InvalidDataAccessApiUsageException("本地 Redis（switch.opt.localRedis）不支持比较条件的 SET");
+            }
+            nx = condition.getKeyCondition() == SetCondition.KeyCondition.IF_ABSENT;
+            xx = condition.getKeyCondition() == SetCondition.KeyCondition.IF_PRESENT;
+        } else {
+            exp = (Expiration) a[2];
+            RedisStringCommands.SetOption opt = (RedisStringCommands.SetOption) a[3];
+            nx = opt == RedisStringCommands.SetOption.SET_IF_ABSENT;
+            xx = opt == RedisStringCommands.SetOption.SET_IF_PRESENT;
+        }
         long ttl = exp == null || exp.isPersistent() || exp.isKeepTtl() ? 0 : exp.getExpirationTimeInMilliseconds();
         boolean keepTtl = exp != null && exp.isKeepTtl();
-        boolean nx = opt == RedisStringCommands.SetOption.SET_IF_ABSENT;
-        boolean xx = opt == RedisStringCommands.SetOption.SET_IF_PRESENT;
         return store.set(k, v, ttl, keepTtl, nx, xx);
     }
 
