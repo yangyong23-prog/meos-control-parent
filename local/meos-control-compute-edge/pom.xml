@@ -23,19 +23,18 @@
         <!-- mqtt -->
         <dependency>
             <groupId>com.persagy</groupId>
-            <artifactId>starter-mqtt</artifactId>
+            <artifactId>ys-mqtt-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.googlecode.aviator</groupId>
+            <artifactId>aviator</artifactId>
+            <version>5.0.0</version>
         </dependency>
 
         <dependency>
             <groupId>com.persagy</groupId>
             <artifactId>meos-control-common-edge</artifactId>
             <version>5.250501.0</version>
-            <exclusions>
-                <exclusion>
-                    <artifactId>knife4j-spring-boot-starter</artifactId>
-                    <groupId>com.github.xiaoymin</groupId>
-                </exclusion>
-            </exclusions>
         </dependency>
 
     </dependencies>

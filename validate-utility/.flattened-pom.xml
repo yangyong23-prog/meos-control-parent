@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <artifactId>meos-control-parent</artifactId>
+        <groupId>com.persagy</groupId>
+        <version>5.250501.0</version>
+    </parent>
+
+    <!--
+      内嵌自 com.persagy:validate-utility-starter:1.6.2（源码包），迁移到 ys-cloud（JDK 25 / Boot 4 / Jakarta / Jackson 3）。
+      包名保持 com.persagy.validate.utility 不变，业务代码无需改 import。
+      原制品没有 Boot 4 版本；上游出新版后可删除本模块改回依赖。
+    -->
+    <artifactId>validate-utility-starter</artifactId>
+    <packaging>jar</packaging>
+    <description>校验与工具（内嵌迁移版）</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.persagy</groupId>
+            <artifactId>ys-common-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.persagy</groupId>
+            <artifactId>ys-web-starter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-annotation</artifactId>
+            <version>${mybatis-plus.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>3.0.2</version>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
+    </dependencies>
+</project>
