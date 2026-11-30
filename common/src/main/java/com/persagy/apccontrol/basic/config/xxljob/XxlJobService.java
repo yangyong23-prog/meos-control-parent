@@ -103,7 +103,7 @@ public class XxlJobService {
             return null;
         }
         JSONObject result = this.xxlJobUtil.addJob(map);
-        Integer xxlJobId = result.getInteger("content");
+        Integer xxlJobId = result.getInteger("data");
         if (null == xxlJobId) {
             log.error("自动创建任务失败：{}", vo.getJobDesc());
             throw new BusinessException(ResponseCode.USER_ERROR_A0400.getCode(), "自动创建任务失败");
@@ -129,19 +129,11 @@ public class XxlJobService {
     private @NonNull LinkedMultiValueMap<String, Object> buildJobParam(@NonNull XxlJobVo vo,
                                                                        @NonNull String scheduleType) {
         LinkedMultiValueMap<String, Object> map = new LinkedMultiValueMap<>();
-        String groupId = this.xxlJobUtil.getJobGroupIdByAppName();
-        if (StringUtils.isBlank(groupId)) {
-            // 添加执行器
-            this.xxlJobUtil.addGroup();
-            // 再次获取groupId
-            groupId = this.xxlJobUtil.getJobGroupIdByAppName();
-            if (StringUtils.isBlank(groupId)) {
-                throw new BusinessException("获取执行器失败", "获取执行器失败");
-            }
-        }
+        String groupId = this.ensureGroup();
 
         map.add("jobGroup", groupId);
-        map.add("jobDesc", vo.getJobDesc());
+        // 3.x 任务描述字段为 name
+        map.add("name", vo.getJobDesc());
         map.add("author", "tec_sys");
         map.add("scheduleType", scheduleType);
         map.add("glueType", "BEAN");
@@ -154,7 +146,7 @@ public class XxlJobService {
         map.add("executorHandler", vo.getJobHandle());
         map.add("executorParam", vo.getExecutorParam());
         // map.add("alarmEmail", "yuyao@persagy.com");
-        map.add("childJobId", null);
+        map.add("childJobId", "");
         // opt 分支 B0：可由 Nacos opt.xxl.executor-timeout 配置（秒），默认 0 与原行为一致
         map.add("executorTimeout", String.valueOf(executorTimeoutSeconds));
         map.add("executorFailRetryCount", vo.getExecutorFailRetryCount());
@@ -168,6 +160,24 @@ public class XxlJobService {
      *
      * @param id
      */
+    /**
+     * 确保本服务的执行器存在且 accessToken 与配置一致（3.x 执行器注册按执行器上的 accessToken 校验），返回执行器ID
+     */
+    private @NonNull String ensureGroup() {
+        JSONObject group = this.xxlJobUtil.getJobGroupByAppName();
+        if (group == null) {
+            // 添加执行器
+            this.xxlJobUtil.addGroup();
+            group = this.xxlJobUtil.getJobGroupByAppName();
+            if (group == null) {
+                throw new BusinessException("获取执行器失败", "获取执行器失败");
+            }
+        } else {
+            this.xxlJobUtil.ensureGroupAccessToken(group);
+        }
+        return group.getString("id");
+    }
+
     public void stopJob(Integer id) {
         xxlJobUtil.stopJob(id);
     }
@@ -232,16 +242,7 @@ public class XxlJobService {
      * @param list 配置任务列表
      */
     public void removeJob(List<XxlJobVo> list) {
-        String groupId = xxlJobUtil.getJobGroupIdByAppName();
-        if (StringUtils.isBlank(groupId)) {
-            // 添加执行器
-            xxlJobUtil.addGroup();
-            // 再次获取groupId
-            groupId = xxlJobUtil.getJobGroupIdByAppName();
-            if (StringUtils.isBlank(groupId)) {
-                throw new BusinessException("获取执行器失败", "获取执行器失败");
-            }
-        }
+        this.ensureGroup();
         Map<String, Integer> ids = getTaskByAppName();
         List<String> retainTask = new ArrayList<>();
         if (CollectionUtils.isNotEmpty(list) && !ids.isEmpty()) {

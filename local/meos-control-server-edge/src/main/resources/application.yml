@@ -1,3 +1,90 @@
+# ------------------------- Tomcat Setting -------------------------
+server:
+  port: 8080
+  # 服务线程池大小配置
+  thread:
+    prefix: async-mqtt-
+    corePoolSize: 10
+    maximumPoolSize: 20
+    keepAliveTime: 60
+
+# SSE 数据 推送的 线程池配置
+executor:
+  pool:
+    sse:
+      corePoolSize: 20
+      maxPoolSize: 30
+      queueCapacity: 1000000
+      keepAliveSeconds: 300
+# ------------------------- 健康监测 -------------------------
+management:
+  health:
+    elasticsearch:
+      enabled: false
+    redis:
+      enabled: false
+
+# ------------------------- Spring Setting -------------------------
+spring:
+  messages:
+    basename: i18n/messages  # 指向资源文件前缀
+    encoding: UTF-8
+  application:
+    name: meos-control-server-edge
+  profiles:
+    include:
+      - paas
+      - db
+      - redis
+      - knife4j
+      - rabbitmq
+      - flyway
+      - xxljob
+      - kafka
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 10
+        queue-capacity: 50
+        keep-alive: 120s
+      shutdown:
+        await-termination: true
+        await-termination-period: 30s
+      thread-name-prefix: apc-task
+  # Boot 4 不再加载 bootstrap 上下文：原 bootstrap.yml 的 Nacos 配置改为 spring.config.import。
+  # 加载顺序与原 bootstrap 一致：共享 x-common.yml < 应用 dataId < 各 profile dataId（后者覆盖前者）。
+  config:
+    import:
+      - optional:nacos:x-common.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-paas.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-db.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-redis.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-knife4j.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-rabbitmq.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-flyway.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-xxljob.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-kafka.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}-${spring.profiles.active:default}.yml?group=${persagy.nacos.group}&refreshEnabled=true
+  cloud:
+    nacos:
+      username: ${persagy.nacos.username}
+      password: ${persagy.nacos.password}
+      server-addr: ${persagy.nacos.ip}:${persagy.nacos.port}
+      config:
+        enabled: true
+        file-extension: yml
+        namespace: ${persagy.nacos.namespace}
+        group: ${persagy.nacos.group}
+        configLongPollTimeout: 6000
+      discovery:
+        namespace: ${persagy.nacos.namespace}
+        group: ${persagy.nacos.group}
+        metadata: # 元数据，用于权限服务实时获取各个服务的所有接口
+          management.context-path: ${server.servlet.context-path:}${spring.mvc.servlet.path:}${management.endpoints.web.base-path:}
+
+# ------------------------- 业务配置 -------------------------
 # 引擎图标host,需要修改为对应环境host
 system.legend.icon.host: ${external-url.paas.paas-filetransfer.service}/downloadFromDB/
 # minio的图标host

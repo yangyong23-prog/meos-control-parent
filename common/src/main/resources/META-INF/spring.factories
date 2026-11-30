@@ -1,0 +1,2 @@
+org.springframework.boot.EnvironmentPostProcessor=\
+com.persagy.apccontrol.basic.config.LegacyPropertyCompatPostProcessor

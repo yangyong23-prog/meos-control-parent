@@ -34,7 +34,7 @@ import java.util.List;
  *   <li>{@link OptLocalLocks} 提供的 RedissonClient 取代 Redisson（@Primary），锁退化为 JVM 内锁；
  *       框架 {@code @RedisLock} 的 RedisLockUtil 也改用它；</li>
  *   <li>{@code opt.local-redis.shared}（默认 true）：与 dtp-meos 共享的键（{@link OptLocalRedisRouter}）仍读写真实 Redis，
- *       连接参数沿用 {@code spring.redis.*}，按需连接；设为 false 时完全不连接 Redis
+ *       连接参数沿用 {@code spring.data.redis.*}（旧键 spring.redis.* 由 LegacyPropertyCompatPostProcessor 兼容），按需连接；设为 false 时完全不连接 Redis
  *       （仅在 dtp-meos 不再读写这些键之后使用）；</li>
  *   <li>{@code opt.local-redis.shared-prefixes}：覆盖共享前缀，逗号分隔；</li>
  *   <li>{@code opt.local-redis.sweep-seconds}（默认 30）：过期键清理周期。</li>
@@ -74,9 +74,9 @@ public class OptLocalRedisConfiguration {
         return new OptLocalRedisConnectionFactory(store, router, real, sweepSeconds);
     }
 
-    /** 按 spring.redis.* 建一个只给共享键用的 Lettuce 连接工厂（单机、共享原生连接、不建连接池） */
+    /** 按 spring.data.redis.* 建一个只给共享键用的 Lettuce 连接工厂（单机、共享原生连接、不建连接池） */
     private static LettuceConnectionFactory realFactory(Environment env) {
-        DataRedisProperties p = Binder.get(env).bind("spring.redis", DataRedisProperties.class).orElseGet(DataRedisProperties::new);
+        DataRedisProperties p = Binder.get(env).bind("spring.data.redis", DataRedisProperties.class).orElseGet(DataRedisProperties::new);
         RedisStandaloneConfiguration standalone = new RedisStandaloneConfiguration(p.getHost(), p.getPort());
         standalone.setDatabase(p.getDatabase());
         if (StringUtils.hasText(p.getUsername())) {
