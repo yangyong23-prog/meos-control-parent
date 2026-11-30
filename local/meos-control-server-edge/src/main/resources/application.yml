@@ -26,6 +26,9 @@ management:
 
 # ------------------------- Spring Setting -------------------------
 spring:
+  main:
+    # 原 paas 框架默认允许循环依赖，业务代码中存在多处字段注入循环（如 DtpRwdServiceImpl 自注入），保持原行为
+    allow-circular-references: true
   # Jackson 3 默认值与 2.x 不同（如 null 写入基本类型字段报错、枚举按 toString 读写），沿用 2.x 默认值保持接口行为不变
   jackson:
     use-jackson2-defaults: true

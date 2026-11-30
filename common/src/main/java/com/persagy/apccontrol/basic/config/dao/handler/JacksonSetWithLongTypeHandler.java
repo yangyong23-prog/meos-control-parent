@@ -22,6 +22,15 @@ public class JacksonSetWithLongTypeHandler extends Jackson3TypeHandler {
         super(Set.class);
     }
 
+    /**
+     * MyBatis 3.5.19 在 XML 指定 javaType 时只尝试 (Class) 构造器
+     *
+     * @param type 字段类型（忽略，固定为 Set）
+     */
+    public JacksonSetWithLongTypeHandler(Class<?> type) {
+        super(Set.class);
+    }
+
     @Override
     public Object parse(String json) {
         return getObjectMapper().readValue(json, new TypeReference<Set<Long>>() {
