@@ -59,10 +59,10 @@ spring:
         await-termination-period: 30s
       thread-name-prefix: apc-task
   # Boot 4 不再加载 bootstrap 上下文：原 bootstrap.yml 的 Nacos 配置改为 spring.config.import。
-  # 加载顺序与原 bootstrap 一致：共享 x-common.yml < 应用 dataId < 各 profile dataId（后者覆盖前者）。
+  # 加载顺序与原 bootstrap 一致：共享配置（默认 x-common-edge.yml，可用 persagy.nacos.shared-config 覆盖；盒子上的 x-common.yml 按规划下线）< 应用 dataId < 各 profile dataId（后者覆盖前者）。
   config:
     import:
-      - optional:nacos:x-common.yml?group=${persagy.nacos.group}&refreshEnabled=true
+      - optional:nacos:${persagy.nacos.shared-config:x-common-edge.yml}?group=${persagy.nacos.group}&refreshEnabled=true
       - optional:nacos:${spring.application.name}.yml?group=${persagy.nacos.group}&refreshEnabled=true
       - optional:nacos:${spring.application.name}-paas.yml?group=${persagy.nacos.group}&refreshEnabled=true
       - optional:nacos:${spring.application.name}-db.yml?group=${persagy.nacos.group}&refreshEnabled=true
@@ -96,9 +96,9 @@ spring:
 
 # ------------------------- 业务配置 -------------------------
 # 引擎图标host,需要修改为对应环境host
-system.legend.icon.host: ${external-url.paas.paas-filetransfer.service}/downloadFromDB/
+system.legend.icon.host: ${external-url.paas.paas-filetransfer.service:}/downloadFromDB/
 # minio的图标host
-edge.graph.pic.host: ${external-url.paas.paas-datatransfer.service}/downloadFile?fileURL=${minio.url}
+edge.graph.pic.host: ${external-url.paas.paas-datatransfer.service:}/downloadFile?fileURL=${minio.url}
 
 # 边缘端异常事件服务
 persagy.serviceName.exp: yiheng-server-edge
