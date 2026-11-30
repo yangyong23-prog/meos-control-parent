@@ -8,9 +8,9 @@
         <result column="demand_template_Tag" property="demandTemplateTag"/>
         <result column="scene_name" property="sceneName"/>
         <result column="begin_time" property="beginTime"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="end_time" property="endTime"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="sequence" property="sequence"/>
         <result column="rel_template_id" property="relTemplateId"/>
         <result column="create_time" property="createTime"/>

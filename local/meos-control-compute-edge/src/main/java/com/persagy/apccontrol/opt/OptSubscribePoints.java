@@ -78,7 +78,7 @@ final class OptSubscribePoints {
         JsonNode cls = node.get("classCode");
         String current = cls != null && cls.isTextual() && !isBlank(cls.asText())
                 ? normalizeClass(cls.asText()) : classCode;
-        Iterator<Map.Entry<String, JsonNode>> fields = node.fields();
+        Iterator<Map.Entry<String, JsonNode>> fields = node.properties().iterator();
         while (fields.hasNext()) {
             Map.Entry<String, JsonNode> f = fields.next();
             JsonNode v = f.getValue();

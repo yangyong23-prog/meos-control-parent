@@ -19,12 +19,10 @@ public class BeanUtil {
     /**
      * 系统jsonMapper
      */
-    public static final ObjectMapper JSON_MAPPER = new ObjectMapper();
-
-    static {
-        JSON_MAPPER.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-        JSON_MAPPER.setDateFormat(new SimpleDateFormat("yyyyMMddHHmmss"));
-    }
+    public static final ObjectMapper JSON_MAPPER = tools.jackson.databind.json.JsonMapper.builder()
+            .disable(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)
+            .defaultDateFormat(new SimpleDateFormat("yyyyMMddHHmmss"))
+            .build();
 
 
     public static <E> List<E> jsonMapperCopyProperties(List<?> list, Class<E> target) throws JacksonException {

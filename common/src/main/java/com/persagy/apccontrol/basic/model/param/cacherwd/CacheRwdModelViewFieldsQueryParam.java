@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.model.param.cacherwd;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import org.jspecify.annotations.NonNull;
 
 import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
@@ -26,7 +25,7 @@ public class CacheRwdModelViewFieldsQueryParam {
      */
     @NotNull(message = "{key_a2aa6d0437464447b95289dc0cf17ac9}")
     @Schema(description = "运行监测一级类型", required = true)
-    private @NonNull RunningMonitorTypeEnum runningMonitorType;
+    private RunningMonitorTypeEnum runningMonitorType;
 
     /**
      * 待查询的真实对象 ID 集合。
@@ -35,5 +34,5 @@ public class CacheRwdModelViewFieldsQueryParam {
      */
     @NotEmpty(message = "{key_9f4f3dd621fb415e88ff0e83734a6710}")
     @Schema(description = "对象 ID 集合", required = true)
-    private @NonNull List<String> objectIds;
+    private List<String> objectIds;
 }

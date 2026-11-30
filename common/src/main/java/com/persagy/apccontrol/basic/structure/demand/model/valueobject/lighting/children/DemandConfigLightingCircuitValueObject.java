@@ -7,7 +7,6 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.lighting.Demand
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 
 import jakarta.validation.Valid;
 import jakarta.validation.ValidationException;
@@ -29,7 +28,7 @@ public class DemandConfigLightingCircuitValueObject implements ValueObject, Base
      * 照明回路ID
      */
     @NotBlank(message = "{key_d76ea9b42948435aabcf79f837dc128f}")
-    private @NonNull String circuitId;
+    private String circuitId;
 
     /**
      * 照明回路配置模式
@@ -42,7 +41,7 @@ public class DemandConfigLightingCircuitValueObject implements ValueObject, Base
      * </ul>
      */
     @NotNull(message = "{key_e59ff1c22edb44158ece1b081c425861}")
-    private @NonNull DemandLightingCircuitSettingModeEnum settingMode;
+    private DemandLightingCircuitSettingModeEnum settingMode;
 
     /**
      * 回路级反馈调节条件配置

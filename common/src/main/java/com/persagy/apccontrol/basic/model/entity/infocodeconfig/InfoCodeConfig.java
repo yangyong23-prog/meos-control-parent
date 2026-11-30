@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.entity.infocodeconfig;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.config.dao.handler.JacksonSetWithLongTypeHandler;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
@@ -55,7 +55,7 @@ public class InfoCodeConfig extends BaseAssignIdDO implements Serializable {
     /**
      * 取值逻辑
      */
-    @TableField(value = "tack_value_logic", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "tack_value_logic", typeHandler = Jackson3TypeHandler.class)
     private JsonNode tackValueLogic;
 
     /**

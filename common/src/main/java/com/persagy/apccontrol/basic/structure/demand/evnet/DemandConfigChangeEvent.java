@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.model.enumtype.system.DataTypeEnum;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.context.ApplicationEvent;
 
@@ -42,7 +41,7 @@ public class DemandConfigChangeEvent extends ApplicationEvent {
         /**
          * 模版ID
          */
-        private @NonNull Long templateId;
+        private Long templateId;
 
         /**
          * 场景ID
@@ -70,7 +69,7 @@ public class DemandConfigChangeEvent extends ApplicationEvent {
         /**
          * 数据操作类型
          */
-        private @NonNull DataTypeEnum dataType;
+        private DataTypeEnum dataType;
 
         /**
          * 变更内容

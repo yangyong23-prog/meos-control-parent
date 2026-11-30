@@ -106,35 +106,35 @@ public class InstanceServiceImpl implements InstanceService, LogComponent {
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新缓存对象关系仓库，读取设备-空间关系。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectRelRepository cacheObjectRelRepository;
+    private final CacheObjectRelRepository cacheObjectRelRepository;
 
     /**
      * 缓存规则仓库，读取 IoT 规则可运行状态。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheRuleRepository cacheRuleRepository;
+    private final CacheRuleRepository cacheRuleRepository;
 
     /**
      * 缓存对象模型状态服务，检查 isReady 状态。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * 缓存对象模型视图仓库，读取 BIM 模型视图数据。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectModelViewRepository cacheObjectModelViewRepository;
+    private final CacheObjectModelViewRepository cacheObjectModelViewRepository;
 
     @Override
     public List<DtpRwdBuildingDTO> treeBuildingFloorSpace(@NonNull TreeBuildingFloorSpaceQueryParam param) {

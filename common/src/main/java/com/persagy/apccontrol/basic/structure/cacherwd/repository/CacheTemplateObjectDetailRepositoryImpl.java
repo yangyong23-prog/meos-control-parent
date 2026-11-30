@@ -34,14 +34,14 @@ public class CacheTemplateObjectDetailRepositoryImpl implements CacheTemplateObj
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheTemplateObjectDetailService cacheTemplateObjectDetailService;
+    private final CacheTemplateObjectDetailService cacheTemplateObjectDetailService;
 
     /**
      * 缓存模板对象明细记录转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheTemplateObjectDetailRecordConverter detailRecordConverter;
+    private final CacheTemplateObjectDetailRecordConverter detailRecordConverter;
 
     @Override
     public @NonNull Map<CacheTemplateObjectDetailBusinessKey, List<InfoCodeRwdObjectDetailDTO>>

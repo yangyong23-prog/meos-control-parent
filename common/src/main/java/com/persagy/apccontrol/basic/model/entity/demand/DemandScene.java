@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.entity.demand;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.entity.demand.lighting.DemandConfigLightingScene;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateTypeEnum;
@@ -53,13 +53,13 @@ public class DemandScene extends BaseAssignIdDO implements Serializable {
     /**
      * 开始时间
      */
-    @TableField(value = "begin_time", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "begin_time", typeHandler = Jackson3TypeHandler.class)
     private DemandTimeValueObject beginTime;
 
     /**
      * 结束时间
      */
-    @TableField(value = "end_time", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "end_time", typeHandler = Jackson3TypeHandler.class)
     private DemandTimeValueObject endTime;
 
     /**

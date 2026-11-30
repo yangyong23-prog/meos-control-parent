@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.structure.demand.model.scene.domain.DemandSc
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.context.ApplicationEvent;
 
 import java.util.List;
@@ -41,7 +40,7 @@ public class DemandSceneChangeEvent extends ApplicationEvent {
         /**
          * 模版ID
          */
-        private @NonNull Long templateId;
+        private Long templateId;
 
         /**
          * 变更内容
@@ -64,7 +63,7 @@ public class DemandSceneChangeEvent extends ApplicationEvent {
         /**
          * 数据操作类型
          */
-        private @NonNull DataTypeEnum dataType;
+        private DataTypeEnum dataType;
 
         /**
          * 变更内容

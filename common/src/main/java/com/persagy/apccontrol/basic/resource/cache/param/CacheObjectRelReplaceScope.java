@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.resource.cache.param;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 
 import java.util.Collection;
 
@@ -26,26 +25,26 @@ public class CacheObjectRelReplaceScope {
      *
      * @since v7.260701.0
      */
-    private @NonNull String objectId;
+    private String objectId;
 
     /**
      * 图谱编码。
      *
      * @since v7.260701.0
      */
-    private @NonNull String graphCode;
+    private String graphCode;
 
     /**
      * 关系编码。
      *
      * @since v7.260701.0
      */
-    private @NonNull String relCode;
+    private String relCode;
 
     /**
      * 完整目标对象 ID 集合；空集合表示清理范围。
      *
      * @since v7.260701.0
      */
-    private @NonNull Collection<String> relObjectIds;
+    private Collection<String> relObjectIds;
 }

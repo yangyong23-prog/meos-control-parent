@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.entity.po;
 
 import com.baomidou.mybatisplus.annotation.*;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import com.persagy.apccontrol.basic.model.entity.AnalysisAirConditionerSpace;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
 import com.persagy.apccontrol.basic.model.po.common.TimeTagPO;
@@ -87,19 +87,19 @@ public class AnalysisAirConditionerSpacePO {
     /**
      * 需要过滤信息点规则
      */
-    @TableField(value = "info_code_rule", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "info_code_rule", typeHandler = Jackson3TypeHandler.class)
     private Set<String> infoCodeRule;
 
     /**
      * 营业时间
      */
-    @TableField(value = "business_time", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "business_time", typeHandler = Jackson3TypeHandler.class)
     private LinkedHashSet<String> businessTime;
 
     /**
      * 时间标签数据
      */
-    @TableField(value = "time_tag", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "time_tag", typeHandler = Jackson3TypeHandler.class)
     private Map<String, String> timeTag;
 
     /**

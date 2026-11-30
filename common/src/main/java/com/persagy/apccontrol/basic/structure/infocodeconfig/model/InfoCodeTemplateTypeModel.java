@@ -144,18 +144,18 @@ public class InfoCodeTemplateTypeModel implements ValueObject {
      *
      * @since v7.260701.0
      */
-    private static final @NonNull CacheObjectModelStatusService CACHE_OBJECT_MODEL_STATUS_SERVICE =
+    private static final CacheObjectModelStatusService CACHE_OBJECT_MODEL_STATUS_SERVICE =
             SpringUtil.getBean(CacheObjectModelStatusService.class);
 
     /**
      * 模版类型ID
      */
-    private @NonNull Long templateTypeId;
+    private Long templateTypeId;
 
     /**
      * 运行监测类型
      */
-    private @NonNull RunningMonitorTypeEnum runningMonitorType;
+    private RunningMonitorTypeEnum runningMonitorType;
 
     /**
      * 运行监测二级类型
@@ -165,17 +165,17 @@ public class InfoCodeTemplateTypeModel implements ValueObject {
     /**
      * 模版类型
      */
-    private @NonNull InfoCodeTemplateTypeEnum templateType;
+    private InfoCodeTemplateTypeEnum templateType;
 
     /**
      * 对象类型
      */
-    private @NonNull DtpRwdObjectTypeEnum objectType;
+    private DtpRwdObjectTypeEnum objectType;
 
     /**
      * 设备类编码
      */
-    private @NonNull String classCode;
+    private String classCode;
 
     /**
      * 信息点过滤

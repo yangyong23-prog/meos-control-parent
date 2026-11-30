@@ -81,9 +81,9 @@ public class DemandConfigResultRepositoryImpl implements DemandConfigResultRepos
      */
     private static final int WRITE_LOCK_WAIT_MILLIS = 120_000;
 
-    private final @NonNull DemandConfigResultService demandConfigResultService;
-    private final @NonNull DemandConfigResultSnapshotService demandConfigResultSnapshotService;
-    private final @NonNull RedissonDistributedLockerService redissonDistributedLockerService;
+    private final DemandConfigResultService demandConfigResultService;
+    private final DemandConfigResultSnapshotService demandConfigResultSnapshotService;
+    private final RedissonDistributedLockerService redissonDistributedLockerService;
 
     @Override
     public @NonNull Optional<DemandConfigResult> getOptByBusinessKey(@NonNull DemandConfigResultBusinessKey businessKey) {

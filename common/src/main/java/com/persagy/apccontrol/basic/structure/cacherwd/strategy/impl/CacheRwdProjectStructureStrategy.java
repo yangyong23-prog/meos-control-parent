@@ -34,16 +34,16 @@ import java.util.List;
 public class CacheRwdProjectStructureStrategy extends BaseCacheRwdStrategy {
 
     /** Spring Bean 名称。 */
-    public static final @NonNull String BEAN_NAME = "cacheRwdProjectStructureStrategy";
+    public static final String BEAN_NAME = "cacheRwdProjectStructureStrategy";
 
-    private static final @NonNull List<String> STRUCTURE_CLASS_CODES =
+    private static final List<String> STRUCTURE_CLASS_CODES =
             Collections.unmodifiableList(Arrays.asList(
                     DtpRwdClassCodeEnum.BUILDING.value(),
                     DtpRwdClassCodeEnum.FLOOR.value()));
 
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

@@ -63,21 +63,21 @@ public class DemandConfigAirconditioningQueryEnricher {
      *
      * @since v7.260701.0
      */
-    private final @NonNull MidCalendarClientService midCalendarClientService;
+    private final MidCalendarClientService midCalendarClientService;
 
     /**
      * 空调需求项目级自定义配置服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DemandConfigAirconditioningCustomService demandConfigAirconditioningCustomService;
+    private final DemandConfigAirconditioningCustomService demandConfigAirconditioningCustomService;
 
     /**
      * 空调需求配置解析策略，用于获取与实时链路一致的项目默认配置。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DemandConfigAirConditioningAnalyzeStrategy demandConfigAnalyzeStrategy;
+    private final DemandConfigAirConditioningAnalyzeStrategy demandConfigAnalyzeStrategy;
 
     /**
      * 补充预计算结果查询返回的空调需求配置。

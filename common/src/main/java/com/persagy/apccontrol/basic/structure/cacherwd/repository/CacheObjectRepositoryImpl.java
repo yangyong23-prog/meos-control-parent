@@ -47,21 +47,21 @@ public class CacheObjectRepositoryImpl implements CacheObjectRepository {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectService cacheObjectService;
+    private final CacheObjectService cacheObjectService;
 
     /**
      * 缓存键与对象关联资源服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectKeyRelService cacheObjectKeyRelService;
+    private final CacheObjectKeyRelService cacheObjectKeyRelService;
 
     /**
      * 对象公共列与扩展 JSON 的重建转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRecordConverter cacheObjectRecordConverter;
+    private final CacheObjectRecordConverter cacheObjectRecordConverter;
 
     @Override
     public @NonNull List<DtpRwdObjectDTO> listByCacheKey(

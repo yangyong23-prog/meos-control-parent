@@ -68,7 +68,7 @@ public class InfoCodeConfigQueryContext implements LogComponent {
     /**
      * 初始化参数
      */
-    private final @NonNull InfoCodeConfigByTemplateIdQueryParam param;
+    private final InfoCodeConfigByTemplateIdQueryParam param;
 
     /**
      * 执行次数, 默认为 {@literal 1}

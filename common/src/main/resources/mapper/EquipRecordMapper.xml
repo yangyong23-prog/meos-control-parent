@@ -187,7 +187,7 @@
         <result property="systemCode" column="system_code" jdbcType="VARCHAR"/>
         <result property="objId" column="obj_id" jdbcType="VARCHAR"/>
         <result property="classCode" column="class_code" jdbcType="VARCHAR"/>
-        <result property="changeContent" column="change_content" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result property="changeContent" column="change_content" typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result property="execStatus" column="exec_status" jdbcType="INTEGER"/>
         <result property="creator" column="creator" jdbcType="VARCHAR"/>
         <result property="creationTime" column="creation_time" jdbcType="VARCHAR"/>

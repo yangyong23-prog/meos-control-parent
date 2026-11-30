@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.config.dao;
 
 import com.baomidou.mybatisplus.core.handlers.MetaObjectHandler;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import tools.jackson.databind.ObjectMapper;
 import com.persagy.apccontrol.basic.model.base.BaseDO;
 import com.persagy.apccontrol.basic.utils.dateUtil.DateUtils;
@@ -27,7 +27,7 @@ public class MybatisPlusMetaObjectHandler implements MetaObjectHandler {
      * @since v5.8.0
      */
     public MybatisPlusMetaObjectHandler(ObjectMapper objectMapper) {
-        JacksonTypeHandler.setObjectMapper(objectMapper);
+        Jackson3TypeHandler.setObjectMapper(objectMapper);
     }
 
     @Override

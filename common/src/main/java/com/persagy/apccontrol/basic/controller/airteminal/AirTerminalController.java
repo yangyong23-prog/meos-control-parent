@@ -54,7 +54,7 @@ public class AirTerminalController {
      *
      * @since v7.260701.0
      */
-    private final @NonNull AirTerminalConverter airTerminalConverter;
+    private final AirTerminalConverter airTerminalConverter;
 
     @Operation(summary = "查询-Dashboard设备统计显隐", tags = V7_251101_0)
     @PostMapping(value = "/statistic/dashboardEquipmentVisible")

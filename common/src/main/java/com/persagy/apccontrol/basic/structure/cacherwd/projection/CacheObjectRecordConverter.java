@@ -32,7 +32,7 @@ public class CacheObjectRecordConverter {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectExtensionProjector extensionProjector;
+    private final CacheObjectExtensionProjector extensionProjector;
 
     /**
      * 将 RWD 实际返回字段转换为缓存对象记录。

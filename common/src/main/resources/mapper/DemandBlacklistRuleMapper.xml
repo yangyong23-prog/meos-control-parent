@@ -10,7 +10,7 @@
         <result property="demandType" column="demand_type" jdbcType="VARCHAR"/>
         <result property="demandTemplateType" column="demand_template_type" jdbcType="VARCHAR"/>
         <result column="config_data" jdbcType="VARCHAR" property="configData"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result property="createTime" column="create_time" jdbcType="DATE"/>
         <result property="createUser" column="create_user" jdbcType="VARCHAR"/>
         <result property="updateTime" column="update_time" jdbcType="DATE"/>

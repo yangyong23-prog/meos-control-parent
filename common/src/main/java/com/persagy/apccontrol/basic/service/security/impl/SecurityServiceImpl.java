@@ -94,7 +94,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_DASHBOARD_SPACE_FIELDS =
+    private static final Set<String> SECURITY_DASHBOARD_SPACE_FIELDS =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.localName,
@@ -106,7 +106,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_DASHBOARD_EQUIPMENT_FIELDS =
+    private static final Set<String> SECURITY_DASHBOARD_EQUIPMENT_FIELDS =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.classCode,
@@ -117,7 +117,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_DASHBOARD_BUILDING_FIELDS =
+    private static final Set<String> SECURITY_DASHBOARD_BUILDING_FIELDS =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.localName,
@@ -128,7 +128,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_DASHBOARD_FLOOR_FIELDS =
+    private static final Set<String> SECURITY_DASHBOARD_FLOOR_FIELDS =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.localName,
@@ -143,7 +143,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
     */
-    private static final @NonNull Set<String> SECURITY_EQUIPMENT_CACHE_FIELDS =
+    private static final Set<String> SECURITY_EQUIPMENT_CACHE_FIELDS =
             CacheObjectExtensionFieldConfig.listObjectQueryFields(
                     SECURITY_EQUIPMENT_CLASS_VALUE);
 
@@ -152,7 +152,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_STATISTICS_CLASS_CODES =
+    private static final Set<String> SECURITY_STATISTICS_CLASS_CODES =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdClassCodeEnum.CFCSDR.value(),
                     DtpRwdClassCodeEnum.CFCSFR.value(),
@@ -166,7 +166,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> SECURITY_STATISTICS_CACHE_FIELDS =
+    private static final Set<String> SECURITY_STATISTICS_CACHE_FIELDS =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.classCode,
@@ -181,7 +181,7 @@ public class SecurityServiceImpl implements SecurityService {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull List<String> SECURITY_STATISTICS_INFO_CODES =
+    private static final List<String> SECURITY_STATISTICS_INFO_CODES =
             Collections.unmodifiableList(Arrays.asList(
                     InfoCodeEnum.ARMING_STATUS.value(),
                     InfoCodeEnum.ONLINE_STATUS.getCode(),

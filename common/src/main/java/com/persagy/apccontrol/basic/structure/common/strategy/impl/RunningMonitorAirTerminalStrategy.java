@@ -68,7 +68,7 @@ public class RunningMonitorAirTerminalStrategy extends BaseRunningMonitorStrateg
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> CACHE_SPACE_FIELDS = ImmutableSet.of(
+    private static final Set<String> CACHE_SPACE_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.projectId,
             DtpRwdObjectDTO.Fields.localName,
@@ -96,7 +96,7 @@ public class RunningMonitorAirTerminalStrategy extends BaseRunningMonitorStrateg
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

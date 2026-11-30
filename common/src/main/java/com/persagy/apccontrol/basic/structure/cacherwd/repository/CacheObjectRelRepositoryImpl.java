@@ -30,7 +30,7 @@ public class CacheObjectRelRepositoryImpl implements CacheObjectRelRepository {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRelService cacheObjectRelService;
+    private final CacheObjectRelService cacheObjectRelService;
 
     @Override
     public @NonNull List<CacheObjectRel> listForward(@NonNull CacheObjectRelQueryDaoParam param) {

@@ -7,7 +7,7 @@
         <result column="group_code" jdbcType="VARCHAR" property="groupCode"/>
         <result column="group_name" jdbcType="VARCHAR" property="groupName"/>
         <result column="show_style" jdbcType="LONGVARCHAR" property="showStyle"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="sequence" jdbcType="INTEGER" property="sequence"/>
         <result column="rel_parent_id" jdbcType="BIGINT" property="relParentId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>

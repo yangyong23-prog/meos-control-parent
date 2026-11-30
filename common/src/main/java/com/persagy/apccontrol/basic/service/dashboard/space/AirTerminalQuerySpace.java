@@ -60,7 +60,7 @@ public class AirTerminalQuerySpace implements QuerySpace {
      *
      * @since v7.260701.0
      */
-    private final @NonNull ShellConfigService shellConfigService;
+    private final ShellConfigService shellConfigService;
 
     private final RunningMonitorAirTerminalStrategy runningMonitorAirTerminalStrategy;
     /**
@@ -68,21 +68,21 @@ public class AirTerminalQuerySpace implements QuerySpace {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * 缓存键与对象 ID 关联仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 模型视图独立表仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewRepository cacheObjectModelViewRepository;
+    private final CacheObjectModelViewRepository cacheObjectModelViewRepository;
 
     /**
      * 模型视图记录恢复转换器。
@@ -97,14 +97,14 @@ public class AirTerminalQuerySpace implements QuerySpace {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRuleRepository cacheRuleRepository;
+    private final CacheRuleRepository cacheRuleRepository;
 
     /**
      * 当前部署端规则类型提供者。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheIotRuleRepository cacheIotRuleRepository;
+    private final CacheIotRuleRepository cacheIotRuleRepository;
 
     @Override
     public List<AirDtpRwdSpaceVO> querySpace(DemandInstanceValueObject instance, boolean useCache) {

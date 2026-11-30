@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateT
 import com.persagy.apccontrol.basic.structure.demand.enumeration.lighting.DemandLightingCircuitSettingModeEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.time.LocalDateTime;
@@ -24,18 +23,18 @@ public class DtpMeosCircuitDemandParam {
     /**
      * 需求模板类型
      */
-    private @NonNull DemandTemplateTypeEnum templateType;
+    private DemandTemplateTypeEnum templateType;
 
     /**
      * 计算时间，yyyyMMddHHmmss
      */
     @JsonFormat(pattern = "yyyyMMddHHmmss")
-    private @NonNull LocalDateTime time;
+    private LocalDateTime time;
 
     /**
      * 是否强制下发回路设定
      */
-    private @NonNull Boolean forcibleExecution;
+    private Boolean forcibleExecution;
 
     /**
      * 回路ID和设定map映射

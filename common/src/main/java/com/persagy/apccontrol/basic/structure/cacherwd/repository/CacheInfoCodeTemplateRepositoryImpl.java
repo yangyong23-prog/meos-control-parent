@@ -57,7 +57,7 @@ public class CacheInfoCodeTemplateRepositoryImpl implements CacheInfoCodeTemplat
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheTemplateRebuildService templateRebuildService;
+    private final CacheTemplateRebuildService templateRebuildService;
 
     /**
      * Redisson分布式锁服务, 用于项目级缓存重建锁。

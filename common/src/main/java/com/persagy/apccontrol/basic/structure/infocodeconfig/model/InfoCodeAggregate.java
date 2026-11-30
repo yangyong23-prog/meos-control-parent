@@ -27,19 +27,19 @@ public class InfoCodeAggregate implements AggregateRoot<InfoCodeIdentifier> {
      * 标识符
      */
 
-    private final @NonNull InfoCodeIdentifier identifier;
+    private final InfoCodeIdentifier identifier;
 
     // ------------------------- 核心字段 -------------------------
 
     /**
      * 模版类型模型
      */
-    private final @NonNull InfoCodeTemplateTypeModel templateTypeModel;
+    private final InfoCodeTemplateTypeModel templateTypeModel;
 
     /**
      * 信息点配置模型
      */
-    private final @NonNull InfoCodeConfigModel configModel;
+    private final InfoCodeConfigModel configModel;
 
     /**
      * 组合配置模型
@@ -49,7 +49,7 @@ public class InfoCodeAggregate implements AggregateRoot<InfoCodeIdentifier> {
     /**
      * 分组配置模型
      */
-    private final @NonNull InfoCodeGroupModel groupModel;
+    private final InfoCodeGroupModel groupModel;
 
     // ------------------------- 聚合模型 -------------------------
 

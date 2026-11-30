@@ -60,35 +60,35 @@ public class CacheRwdAirTerminalWhiteListStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260701.0
      */
-    private final @NonNull ShellConfigService shellConfigService;
+    private final ShellConfigService shellConfigService;
 
     /**
      * 缓存对象模型状态服务；历史白名单只允许在数据库首次 READY 前迁移一次。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * RWD 对象服务，用于按白名单 ID 一次查询完整缓存字段。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 新版对象 Key 关联仓储；首版迁移完成后，白名单配置范围只从该关联读取。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新版对象模型写入服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

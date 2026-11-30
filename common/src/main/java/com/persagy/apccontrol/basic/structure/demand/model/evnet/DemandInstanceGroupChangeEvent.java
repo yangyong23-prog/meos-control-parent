@@ -5,7 +5,6 @@ import com.persagy.apccontrol.basic.resource.demand.po.instance.group.DemandInst
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateTypeEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.context.ApplicationEvent;
 
 /**
@@ -39,12 +38,12 @@ public class DemandInstanceGroupChangeEvent extends ApplicationEvent {
         /**
          * 模版类型
          */
-        private @NonNull DemandTemplateTypeEnum templateType;
+        private DemandTemplateTypeEnum templateType;
 
         /**
          * 变更类型
          */
-        private @NonNull DataTypeEnum type;
+        private DataTypeEnum type;
 
         /**
          * 操作前分组

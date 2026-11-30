@@ -38,7 +38,7 @@ public class LogNodePo implements Serializable {
      * 数据存储
      */
 
-//    @TableField(typeHandler = JacksonTypeHandler.class)
+//    @TableField(typeHandler = Jackson3TypeHandler.class)
 //    private JsonNode extend;
 
     /**

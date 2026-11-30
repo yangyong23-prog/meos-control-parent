@@ -53,14 +53,14 @@ public class CacheRwdAirTerminalStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * RWD 对象服务，用于在写事务外查询末端设备的完整关系快照。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

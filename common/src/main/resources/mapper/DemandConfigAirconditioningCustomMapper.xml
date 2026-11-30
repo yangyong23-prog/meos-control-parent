@@ -10,7 +10,7 @@
         <result column="demand_instance_type" jdbcType="VARCHAR" property="demandInstanceType"/>
         <result column="demand_instance_id" jdbcType="VARCHAR" property="demandInstanceId"/>
         <result column="config_data" jdbcType="LONGVARCHAR" property="configData"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="rel_template_id" jdbcType="VARCHAR" property="relTemplateId"/>
         <result column="rel_scene_id" jdbcType="VARCHAR" property="relSceneId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
@@ -26,7 +26,7 @@
         <result column="demand_instance_type" jdbcType="VARCHAR" property="demandInstanceType"/>
         <result column="demand_instance_id" jdbcType="VARCHAR" property="demandInstanceId"/>
         <result column="config_data" jdbcType="LONGVARCHAR" property="configData"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="rel_template_id" jdbcType="VARCHAR" property="relTemplateId"/>
         <result column="rel_scene_id" jdbcType="VARCHAR" property="relSceneId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>
@@ -183,7 +183,7 @@
 
     <update id="updateDemandConfigAirconditioningCustomTimeGroup">
         update demand_config_airconditioning_custom_snapshot
-        set config_data = #{configData, jdbcType=LONGVARCHAR, typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler}
+        set config_data = #{configData, jdbcType=LONGVARCHAR, typeHandler=com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler}
         where id = #{id} and valid_end_time = #{maxValidEndTime}
     </update>
 

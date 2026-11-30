@@ -10,9 +10,9 @@
         <result column="demand_type" jdbcType="VARCHAR" property="demandType"/>
         <result column="demand_template_type" jdbcType="VARCHAR" property="demandTemplateType"/>
         <result column="begin_time" jdbcType="LONGVARCHAR" property="beginTime"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="end_time" jdbcType="LONGVARCHAR" property="endTime"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="scene_name" jdbcType="VARCHAR" property="sceneName"/>
         <result column="sequence" jdbcType="INTEGER" property="sequence"/>
         <result column="rel_demand_template_id" jdbcType="BIGINT" property="relDemandTemplateId"/>

@@ -36,7 +36,9 @@ public class InfoCodeSetExtendServiceImpl extends ServiceImpl<InfoCodeSetExtendM
                 .eq(InfoCodeSetExtend.COL_INFO_CODE, infoCodeSetExtend.getInfoCode());
 
         // 保存
-        saveOrUpdate(infoCodeSetExtend, wrap);
+        if (!update(infoCodeSetExtend, wrap)) {
+            saveOrUpdate(infoCodeSetExtend);
+        }
 
         List<InfoCodeSetExtend> data = lambdaQuery()
                 .eq(InfoCodeSetExtend::getObjId, infoCodeSetExtend.getObjId())

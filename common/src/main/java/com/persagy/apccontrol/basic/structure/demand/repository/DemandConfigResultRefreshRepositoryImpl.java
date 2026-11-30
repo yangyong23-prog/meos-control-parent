@@ -82,7 +82,7 @@ public class DemandConfigResultRefreshRepositoryImpl<T extends BaseDemandConfig>
      * {@link #listSupportedTemplateTypes()} / {@link #supportsTemplateType(DemandTemplateTypeEnum)} 判断，
      * 不得再分散硬编码具体需求类型。</p>
      */
-    private static final @NonNull Set<DemandTypeEnum> SUPPORTED_DEMAND_TYPES =
+    private static final Set<DemandTypeEnum> SUPPORTED_DEMAND_TYPES =
             Collections.unmodifiableSet(EnumSet.of(
                     DemandTypeEnum.AIRCONDITIONING,
                     DemandTypeEnum.SECURITY,
@@ -91,17 +91,17 @@ public class DemandConfigResultRefreshRepositoryImpl<T extends BaseDemandConfig>
     /**
      * 根据支持的需求类型派生模板类型列表。
      */
-    private static final @NonNull List<DemandTemplateTypeEnum> SUPPORTED_TEMPLATE_TYPES =
+    private static final List<DemandTemplateTypeEnum> SUPPORTED_TEMPLATE_TYPES =
             Collections.unmodifiableList(DemandConfigResultRefreshRepositoryImpl.SUPPORTED_DEMAND_TYPES.stream()
                     .flatMap(demandType -> demandType.toDemandTemplateTypes().stream())
                     .distinct()
                     .collect(Collectors.toList()));
 
-    private final @NonNull DemandConfigGateway<T> demandConfigGateway;
-    private final @NonNull DemandTemplateRepository demandTemplateRepository;
-    private final @NonNull DemandInstanceRepository demandInstanceRepository;
-    private final @NonNull InstanceService instanceService;
-    private final @NonNull DemandConfigResultRepository demandConfigResultRepository;
+    private final DemandConfigGateway<T> demandConfigGateway;
+    private final DemandTemplateRepository demandTemplateRepository;
+    private final DemandInstanceRepository demandInstanceRepository;
+    private final InstanceService instanceService;
+    private final DemandConfigResultRepository demandConfigResultRepository;
 
     @Override
     public @NonNull List<DemandTemplateTypeEnum> listSupportedTemplateTypes() {

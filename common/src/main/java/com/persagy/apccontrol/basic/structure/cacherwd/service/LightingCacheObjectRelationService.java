@@ -57,42 +57,42 @@ public class LightingCacheObjectRelationService {
      *
      * @since v7.260701.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 新对象主表仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新模型视图仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewRepository cacheObjectModelViewRepository;
+    private final CacheObjectModelViewRepository cacheObjectModelViewRepository;
 
     /**
      * 新对象关系仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRelRepository cacheObjectRelRepository;
+    private final CacheObjectRelRepository cacheObjectRelRepository;
 
     /**
      * 对象独立列与扩展字段转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRecordConverter cacheObjectRecordConverter;
+    private final CacheObjectRecordConverter cacheObjectRecordConverter;
 
     /**
      * 模型视图独立列与扩展字段转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewRecordConverter cacheObjectModelViewRecordConverter;
+    private final CacheObjectModelViewRecordConverter cacheObjectModelViewRecordConverter;
 
     /**
      * 准备一个照明缓存键的关系写入动作。
@@ -181,28 +181,28 @@ public class LightingCacheObjectRelationService {
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheObject> objects;
+        private final List<CacheObject> objects;
 
         /**
          * 关系目标对象模型视图记录。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheObjectModelView> modelViews;
+        private final List<CacheObjectModelView> modelViews;
 
         /**
          * 当前 Key 替换前后涉及的回路 ID。
          *
          * @since v7.260701.0
          */
-        private final @NonNull Set<String> circuitIds;
+        private final Set<String> circuitIds;
 
         /**
          * 当前 Key 的完整关系记录。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheObjectRel> relations;
+        private final List<CacheObjectRel> relations;
 
         /**
          * 创建一次照明关系重建所需的完整快照。

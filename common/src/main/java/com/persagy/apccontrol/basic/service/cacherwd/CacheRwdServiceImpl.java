@@ -96,7 +96,7 @@ public class CacheRwdServiceImpl implements CacheRwdService, BizComponent<CacheR
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> AIR_TERMINAL_CONTROL_SPACE_FIELDS =
+    private static final Set<String> AIR_TERMINAL_CONTROL_SPACE_FIELDS =
             ImmutableSet.of(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.localName,
@@ -108,14 +108,14 @@ public class CacheRwdServiceImpl implements CacheRwdService, BizComponent<CacheR
      *
      * @since v7.260701.0
      */
-    private static final @NonNull String MODEL_VIEW_OBJECT_ID_FIELD = "objectId";
+    private static final String MODEL_VIEW_OBJECT_ID_FIELD = "objectId";
 
     /**
      * 白名单查询接口需要返回的空间缓存字段。
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> WHITELIST_SPACE_FIELDS = ImmutableSet.of(
+    private static final Set<String> WHITELIST_SPACE_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.projectId,
             DtpRwdObjectDTO.Fields.localName,
@@ -135,49 +135,49 @@ public class CacheRwdServiceImpl implements CacheRwdService, BizComponent<CacheR
      *
      * @since v7.260701.0
      */
-    private final @NonNull RunningMonitorAirTerminalStrategy runningMonitorAirTerminalStrategy;
+    private final RunningMonitorAirTerminalStrategy runningMonitorAirTerminalStrategy;
 
     /**
      * 缓存对象模型共享 READY 状态服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * 新缓存键与对象 ID 关联仓储，用于区分白名单配置存在性和对象实际命中结果。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新缓存模型视图批量查询仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewRepository cacheObjectModelViewRepository;
+    private final CacheObjectModelViewRepository cacheObjectModelViewRepository;
 
     /**
      * 物理世界实时查询服务，供新版缓存未 READY 时读取当前模型视图字段。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 新版缓存对象模型写服务，白名单只通过该服务替换或删除新版 Key。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * 壳配置服务，用于持久化和读取白名单空间范围模式。
      *
      * @since v7.260701.0
      */
-    private final @NonNull ShellConfigService shellConfigService;
+    private final ShellConfigService shellConfigService;
 
 
     @Override

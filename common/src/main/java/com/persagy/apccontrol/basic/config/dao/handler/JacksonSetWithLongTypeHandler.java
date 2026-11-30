@@ -1,9 +1,8 @@
 package com.persagy.apccontrol.basic.config.dao.handler;
 
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import tools.jackson.core.type.TypeReference;
 
-import java.io.IOException;
 import java.util.Set;
 
 /**
@@ -12,7 +11,7 @@ import java.util.Set;
  * @author JiYinchuan
  * @since 5.241001.0
  */
-public class JacksonSetWithLongTypeHandler extends JacksonTypeHandler {
+public class JacksonSetWithLongTypeHandler extends Jackson3TypeHandler {
 
     /**
      * 构造器
@@ -24,12 +23,8 @@ public class JacksonSetWithLongTypeHandler extends JacksonTypeHandler {
     }
 
     @Override
-    protected Object parse(String json) {
-        try {
-            return getObjectMapper().readValue(json, new TypeReference<Set<Long>>() {
-            });
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+    public Object parse(String json) {
+        return getObjectMapper().readValue(json, new TypeReference<Set<Long>>() {
+        });
     }
 }

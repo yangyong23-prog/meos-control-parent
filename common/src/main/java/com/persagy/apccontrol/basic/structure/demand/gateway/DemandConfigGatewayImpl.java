@@ -113,21 +113,21 @@ public class DemandConfigGatewayImpl<T extends BaseDemandConfig> implements Dema
      *
      * @since v7.260701.0
      */
-    private final @NonNull DemandConfigResultRepository demandConfigResultRepository;
+    private final DemandConfigResultRepository demandConfigResultRepository;
 
     /**
      * 需求实例配置查询网关。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DemandInstanceGateway demandInstanceGateway;
+    private final DemandInstanceGateway demandInstanceGateway;
 
     /**
      * 空调需求查询期动态配置补全器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DemandConfigAirconditioningQueryEnricher demandConfigAirconditioningQueryEnricher;
+    private final DemandConfigAirconditioningQueryEnricher demandConfigAirconditioningQueryEnricher;
 
     @Override
     public Optional<DemandTemplate> getByTemplate(@NonNull BaseDemandTemplateParam param) {

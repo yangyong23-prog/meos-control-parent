@@ -38,7 +38,7 @@ public class OptRealtimeContractTest {
         v.setWriteTime(1793700000000L);
         JsonNode json = mapper.readTree(mapper.writeValueAsString(v));
         Set<String> fields = new HashSet<>();
-        for (Iterator<String> it = json.fieldNames(); it.hasNext(); ) {
+        for (Iterator<String> it = json.propertyNames().iterator(); it.hasNext(); ) {
             fields.add(it.next());
         }
         Assertions.assertEquals(new HashSet<>(Arrays.asList("objectId", "classCode", "infoCode", "dataValue",

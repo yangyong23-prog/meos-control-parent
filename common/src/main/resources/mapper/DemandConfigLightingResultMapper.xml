@@ -9,7 +9,7 @@
         <result column="project_id" jdbcType="VARCHAR" property="projectId"/>
         <result column="circuit_id" jdbcType="VARCHAR" property="circuitId"/>
         <result column="config_data" jdbcType="LONGVARCHAR" property="configData"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="config_source_type" jdbcType="VARCHAR" property="configSourceType"/>
         <result column="config_source_obj_id" jdbcType="VARCHAR" property="configSourceObjId"/>
         <result column="rel_demand_template_id" jdbcType="BIGINT" property="relDemandTemplateId"/>
@@ -28,7 +28,7 @@
             (
             #{item.projectId},
             #{item.circuitId},
-            #{item.configData, typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler},
+            #{item.configData, typeHandler=com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler},
             #{item.configSourceType},
             #{item.configSourceObjId},
             #{item.relDemandTemplateId},

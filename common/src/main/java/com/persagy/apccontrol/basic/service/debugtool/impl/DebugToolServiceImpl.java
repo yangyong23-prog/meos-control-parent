@@ -376,7 +376,7 @@ public class DebugToolServiceImpl implements DebugToolService, LogComponent {
             return debugToolShowStyle;
         }
         if (originalNode.isObject() && debugToolNode.isObject()) {
-            ObjectNode mergedNode = originalNode.deepCopy();
+            ObjectNode mergedNode = (ObjectNode) originalNode.deepCopy();
             this.mergeShowStyleObjectNode(mergedNode, (ObjectNode) debugToolNode);
             return this.writeShowStyleJsonNode(mergedNode, debugToolShowStyle);
         }
@@ -411,14 +411,14 @@ public class DebugToolServiceImpl implements DebugToolService, LogComponent {
      * @since v7.260602.0
      */
     private void mergeShowStyleObjectNode(@NonNull ObjectNode originalNode, @NonNull ObjectNode debugToolNode) {
-        Iterator<Map.Entry<String, JsonNode>> fields = debugToolNode.fields();
+        Iterator<Map.Entry<String, JsonNode>> fields = debugToolNode.properties().iterator();
         while (fields.hasNext()) {
             Map.Entry<String, JsonNode> field = fields.next();
             String fieldName = field.getKey();
             JsonNode debugToolValue = field.getValue();
             JsonNode originalValue = originalNode.get(fieldName);
             if (Objects.nonNull(originalValue) && originalValue.isObject() && debugToolValue.isObject()) {
-                ObjectNode childNode = originalValue.deepCopy();
+                ObjectNode childNode = (ObjectNode) originalValue.deepCopy();
                 this.mergeShowStyleObjectNode(childNode, (ObjectNode) debugToolValue);
                 originalNode.set(fieldName, childNode);
                 continue;

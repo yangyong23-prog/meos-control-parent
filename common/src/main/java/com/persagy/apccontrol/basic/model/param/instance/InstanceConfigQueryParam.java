@@ -6,7 +6,6 @@ import com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdObjectTypeEnum;
 import com.persagy.apccontrol.basic.model.enumtype.instance.InstanceConfigTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
-import org.jspecify.annotations.NonNull;
 
 import jakarta.validation.constraints.NotNull;
 import java.util.Set;
@@ -16,7 +15,7 @@ public class InstanceConfigQueryParam {
 
     @Schema(description = "配置类型")
     @NotNull(message = "{key_ab1e8b7a618540a1afa65dc57a12cce6}")
-    private @NonNull InstanceConfigTypeEnum configType;
+    private InstanceConfigTypeEnum configType;
 
     @Schema(description = "对象类型")
     private DtpRwdObjectTypeEnum objectType;
@@ -26,7 +25,7 @@ public class InstanceConfigQueryParam {
 
     @Schema(description = "运行监测一级类型")
     @NotNull(message = "{key_261245b8e14a4b48b25eb41878934c8b}")
-    private @NonNull RunningMonitorTypeEnum runningMonitorType;
+    private RunningMonitorTypeEnum runningMonitorType;
     
     @Schema(description = "关联信息")
     private String templateTypeKey;

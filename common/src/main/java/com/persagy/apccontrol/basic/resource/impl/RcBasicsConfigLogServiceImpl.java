@@ -83,7 +83,7 @@ public class RcBasicsConfigLogServiceImpl extends SuperServiceImpl<RcBasicsConfi
 
         if (CollectionUtils.isEmpty(params.getOrders())) {
             //默认执行时间排序
-            OrderItem oi = new OrderItem("createTime", false);
+            OrderItem oi = OrderItem.desc("createTime");
             List<OrderItem> orders = ListUtil.toList();
             orders.add(oi);
             params.setOrders(orders);

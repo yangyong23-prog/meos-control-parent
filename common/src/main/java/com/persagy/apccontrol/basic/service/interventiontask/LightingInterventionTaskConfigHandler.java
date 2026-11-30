@@ -153,7 +153,7 @@ public class LightingInterventionTaskConfigHandler extends AbstractInterventionT
                 case IMMEDIATELY:
                     // 立即执行和仅生效一次永远仅存在一个时间段
                     executeTimeRanges.addAll(timeSlot.stream()
-                            .map(slot -> Range.between(slot.getBeginTime(), slot.getEndTime()))
+                            .map(slot -> Range.<ChronoLocalDateTime<?>>between(slot.getBeginTime(), slot.getEndTime()))
                             .collect(Collectors.toList()));
                     break;
                 case MULTI:

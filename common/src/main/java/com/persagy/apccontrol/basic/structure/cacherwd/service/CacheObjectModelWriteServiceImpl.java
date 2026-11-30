@@ -57,28 +57,28 @@ public class CacheObjectModelWriteServiceImpl implements CacheObjectModelWriteSe
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新模型视图仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewRepository cacheObjectModelViewRepository;
+    private final CacheObjectModelViewRepository cacheObjectModelViewRepository;
 
     /**
      * 新对象关系仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRelRepository cacheObjectRelRepository;
+    private final CacheObjectRelRepository cacheObjectRelRepository;
 
     /**
      * 对象记录转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRecordConverter cacheObjectRecordConverter;
+    private final CacheObjectRecordConverter cacheObjectRecordConverter;
 
     /**
      * 模型视图记录转换器。
@@ -93,14 +93,14 @@ public class CacheObjectModelWriteServiceImpl implements CacheObjectModelWriteSe
      *
      * @since v7.260701.0
      */
-    private final @NonNull PlatformTransactionManager transactionManager;
+    private final PlatformTransactionManager transactionManager;
 
     /**
      * 对象模型项目级保存锁服务。
      *
      * @since v7.260802.0
      */
-    private final @NonNull RedissonDistributedLockerService redissonDistributedLockerService;
+    private final RedissonDistributedLockerService redissonDistributedLockerService;
 
     @Override
     public @NonNull String logTag() {
@@ -522,21 +522,21 @@ public class CacheObjectModelWriteServiceImpl implements CacheObjectModelWriteSe
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<String> objectIds;
+        private final List<String> objectIds;
 
         /**
          * 已完成投影的对象主表记录。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheObject> objects;
+        private final List<CacheObject> objects;
 
         /**
          * 已完成投影的模型视图记录。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheObjectModelView> modelViews;
+        private final List<CacheObjectModelView> modelViews;
 
         /**
          * 创建一个已完成事务外投影的对象写入范围。

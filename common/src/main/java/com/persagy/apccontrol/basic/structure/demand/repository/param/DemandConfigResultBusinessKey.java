@@ -25,22 +25,22 @@ public class DemandConfigResultBusinessKey {
     /**
      * 需求模板类型
      */
-    private @NonNull DemandTemplateTypeEnum demandTemplateType;
+    private DemandTemplateTypeEnum demandTemplateType;
 
     /**
      * 需求实例类型
      */
-    private @NonNull DemandInstanceTypeEnum demandInstanceType;
+    private DemandInstanceTypeEnum demandInstanceType;
 
     /**
      * 需求实例ID
      */
-    private @NonNull String demandInstanceId;
+    private String demandInstanceId;
 
     /**
      * 关联需求模板ID
      */
-    private @NonNull Long relTemplateId;
+    private Long relTemplateId;
 
     /**
      * 关联需求场景ID

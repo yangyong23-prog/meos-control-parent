@@ -54,42 +54,42 @@ public class CacheRwdComputerRoomSecurityStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260802.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 新版对象模型写入服务。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * 缓存对象模型状态服务。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * IoT 数据缓存服务，查询规则实例化状态。
      *
      * @since v7.260802.0
      */
-    private final @NonNull AbstractIotDataCacheServer<?> abstractIotDataCacheServer;
+    private final AbstractIotDataCacheServer<?> abstractIotDataCacheServer;
 
     /**
      * 缓存规则仓库，写入/替换 IoT 规则缓存。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheRuleRepository cacheRuleRepository;
+    private final CacheRuleRepository cacheRuleRepository;
 
     /**
      * IoT 规则仓库，获取部署端规则类型。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheIotRuleRepository cacheIotRuleRepository;
+    private final CacheIotRuleRepository cacheIotRuleRepository;
 
     /**
      * Dashboard 空间缓存固定 key，读取侧 {@code RunningMonitorComputerRoomSecurityStrategy#listDashboardSpaces}

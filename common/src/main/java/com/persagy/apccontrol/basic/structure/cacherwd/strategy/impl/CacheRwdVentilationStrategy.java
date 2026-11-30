@@ -16,7 +16,6 @@ import com.persagy.apccontrol.basic.structure.cacherwd.strategy.BaseCacheRwdStra
 import com.persagy.apccontrol.basic.structure.common.strategy.impl.RunningMonitorVentilationStrategy;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -47,7 +46,7 @@ public class CacheRwdVentilationStrategy extends BaseCacheRwdStrategy {
     /**
      * 新版对象模型写入服务，不修改历史缓存数据。
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

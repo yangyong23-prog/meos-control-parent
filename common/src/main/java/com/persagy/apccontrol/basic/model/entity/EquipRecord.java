@@ -5,7 +5,7 @@ import cn.hutool.core.date.DateUtil;
 import com.alibaba.cloud.commons.lang.StringUtils;
 import com.persagy.apccontrol.basic.utils.JSONObject;
 import com.baomidou.mybatisplus.annotation.*;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import com.persagy.apccontrol.basic.utils.UserUtils;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -70,7 +70,7 @@ public class EquipRecord implements Serializable {
     /**
      * 变更内容
      */
-    @TableField(value = "change_content", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "change_content", typeHandler = Jackson3TypeHandler.class)
     private ChangeContent changeContent;
 
     /**
@@ -110,7 +110,7 @@ public class EquipRecord implements Serializable {
     /**
      * 扩展字段
      */
-    @TableField(value = "extend", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "extend", typeHandler = Jackson3TypeHandler.class)
     private Object extend;
 
     @TableField(insertStrategy = FieldStrategy.NEVER, updateStrategy = FieldStrategy.NEVER)

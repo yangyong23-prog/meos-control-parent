@@ -29,7 +29,7 @@ public class LightingCacheObjectRelationWriteExtension implements CacheTemplateW
      *
      * @since v7.260701.0
      */
-    private final @NonNull LightingCacheObjectRelationService relationService;
+    private final LightingCacheObjectRelationService relationService;
 
     @Override
     public @NonNull CacheWriteAction prepareModelSave(

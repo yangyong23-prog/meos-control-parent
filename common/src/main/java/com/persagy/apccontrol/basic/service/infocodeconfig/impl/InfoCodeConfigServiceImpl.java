@@ -99,7 +99,7 @@ public class InfoCodeConfigServiceImpl implements InfoCodeConfigService, LogComp
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     @Override
     public List<InfoCodeTemplateVO> listTemplateTypes(@NonNull InfoCodeConfigTemplateTypeQueryParam param) {

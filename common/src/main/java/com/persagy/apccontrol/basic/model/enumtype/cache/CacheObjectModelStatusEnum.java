@@ -38,7 +38,7 @@ public enum CacheObjectModelStatusEnum {
      *
      * @since v7.260701.0
      */
-    private final @NonNull String code;
+    private final String code;
 
     /**
      * 按状态编码解析状态；未知编码按未就绪处理，不向业务请求抛出状态异常。

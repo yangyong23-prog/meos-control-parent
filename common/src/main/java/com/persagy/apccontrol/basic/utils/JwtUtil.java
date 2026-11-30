@@ -30,8 +30,8 @@ public class JwtUtil {
                 //.setSubject("system")  //说明
                 //.setIssuer("") //签发者信息
                 //.setAudience("web")  //接收用户
-                .compressWith(CompressionCodecs.DEFLATE)  //数据压缩方式
-                .signWith(SignatureAlgorithm.HS256, generalKey()) //加密方式
+                .compressWith(Jwts.ZIP.DEF)  //数据压缩方式
+                .signWith(generalKey(), Jwts.SIG.HS256) //加密方式
                 .addClaims(claimMaps) //cla信息
                 .compact();
     }
@@ -44,8 +44,9 @@ public class JwtUtil {
      */
     private static Jws<Claims> getJws(String token) {
         return Jwts.parser()
-                .setSigningKey(generalKey())
-                .parseClaimsJws(token);
+                .verifyWith(generalKey())
+                .build()
+                .parseSignedClaims(token);
     }
 
     /**
@@ -56,7 +57,7 @@ public class JwtUtil {
      */
     public static Claims getClaimsBody(String token) {
         try {
-            return getJws(token).getBody();
+            return getJws(token).getPayload();
         } catch (Exception e) {
             e.printStackTrace();
             return null;
@@ -106,7 +107,7 @@ public class JwtUtil {
      */
     public static SecretKey generalKey() {
         byte[] encodedKey = Base64.getEncoder().encode(TOKEN_ENCRY_KEY.getBytes());
-        SecretKey key = new SecretKeySpec(encodedKey, 0, encodedKey.length, "AES");
+        SecretKey key = new SecretKeySpec(encodedKey, 0, encodedKey.length, "HmacSHA256");
         return key;
     }
 
@@ -115,7 +116,7 @@ public class JwtUtil {
         String token = JwtUtil.getToken("11");
         System.out.println(token);
         Jws<Claims> jws = JwtUtil.getJws(token);
-        Claims claims = jws.getBody();
+        Claims claims = jws.getPayload();
         System.out.println(claims.get("id"));
 
     }

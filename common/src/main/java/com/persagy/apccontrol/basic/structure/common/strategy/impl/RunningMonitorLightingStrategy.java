@@ -77,7 +77,7 @@ public class RunningMonitorLightingStrategy extends BaseRunningMonitorStrategy i
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> CACHE_CIRCUIT_FIELDS = ImmutableSet.of(
+    private static final Set<String> CACHE_CIRCUIT_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdEquipmentDTO.Fields.buildingId,
             DtpRwdCircuitDTO.Fields.serviceAreaType,
@@ -93,7 +93,7 @@ public class RunningMonitorLightingStrategy extends BaseRunningMonitorStrategy i
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> CACHE_RELATION_SPACE_FIELDS = ImmutableSet.of(
+    private static final Set<String> CACHE_RELATION_SPACE_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.localName,
             DtpRwdObjectDTO.Fields.classCode,
@@ -106,7 +106,7 @@ public class RunningMonitorLightingStrategy extends BaseRunningMonitorStrategy i
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> CACHE_RELATION_FLOOR_FIELDS = ImmutableSet.of(
+    private static final Set<String> CACHE_RELATION_FLOOR_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.localName,
             DtpRwdObjectDTO.Fields.classCode,
@@ -118,7 +118,7 @@ public class RunningMonitorLightingStrategy extends BaseRunningMonitorStrategy i
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> CACHE_RELATION_CONTROL_OBJECT_FIELDS =
+    private static final Set<String> CACHE_RELATION_CONTROL_OBJECT_FIELDS =
             ImmutableSet.of(
                     DtpRwdObjectDTO.Fields.id,
                     DtpRwdObjectDTO.Fields.localName,
@@ -152,14 +152,14 @@ public class RunningMonitorLightingStrategy extends BaseRunningMonitorStrategy i
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新缓存对象关系仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRelRepository cacheObjectRelRepository;
+    private final CacheObjectRelRepository cacheObjectRelRepository;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

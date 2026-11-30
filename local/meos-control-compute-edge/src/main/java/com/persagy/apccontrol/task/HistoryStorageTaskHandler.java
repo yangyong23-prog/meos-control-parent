@@ -144,7 +144,7 @@ public class HistoryStorageTaskHandler implements LogComponent {
         //删除180天前的数据
         delQw.lt(HistoryStorageResult::getRecordDate, date);
         historyStorageResultService.remove(delQw);
-        boolean saveBool = historyStorageResultService.saveOrUpdate(result, uw);
+        boolean saveBool = historyStorageResultService.update(result, uw) || historyStorageResultService.saveOrUpdate(result);
         if (saveBool) {
             return historyStorageResultService.getOne(uw);
         }

@@ -69,7 +69,7 @@ public class FeignResponseDecoder implements Decoder, LogComponent {
             }
             if (isError) {
                 throw new FeignException.FeignServerException(response.status(), res.getMessage(),
-                        request, toResponseJsonBytes(request, res));
+                        request, toResponseJsonBytes(request, res), response.headers());
             }
             printLog(LocaleMessageUtil.getMessage("key_2f018f1086fd42a8bfbfb9ac09651922"), isTraceEnabled() ? Level.TRACE : Level.DEBUG, request, res);
             return res;
@@ -85,7 +85,7 @@ public class FeignResponseDecoder implements Decoder, LogComponent {
             }
             if (isError) {
                 throw new FeignException.FeignServerException(response.status(), res.getResultMsg(),
-                        request, toResponseJsonBytes(request, res));
+                        request, toResponseJsonBytes(request, res), response.headers());
             }
             printLog(LocaleMessageUtil.getMessage("key_2f018f1086fd42a8bfbfb9ac09651922"), isTraceEnabled() ? Level.TRACE : Level.DEBUG, request, res);
             return res;

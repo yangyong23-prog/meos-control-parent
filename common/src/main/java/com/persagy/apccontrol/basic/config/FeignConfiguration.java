@@ -15,7 +15,7 @@ import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringBootConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
-import org.springframework.boot.http.converter.autoconfigure.HttpMessageConverters;
+import org.springframework.cloud.openfeign.support.FeignHttpMessageConverters;
 import org.springframework.cloud.openfeign.FeignFormatterRegistrar;
 import org.springframework.cloud.openfeign.support.ResponseEntityDecoder;
 import org.springframework.cloud.openfeign.support.SpringDecoder;
@@ -53,7 +53,7 @@ public class FeignConfiguration {
 
     @Bean
     public Decoder decoder(
-            ObjectProvider<HttpMessageConverters> messageConverters,
+            ObjectProvider<FeignHttpMessageConverters> messageConverters,
             ObjectProvider<ObjectMapper> objectMapperProvider) {
         return new OptionalDecoder(new ResponseEntityDecoder(new FeignResponseDecoder(
                 new SpringDecoder(messageConverters), objectMapperProvider)));

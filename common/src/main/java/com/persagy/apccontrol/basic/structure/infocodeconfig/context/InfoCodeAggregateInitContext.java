@@ -70,12 +70,12 @@ public class InfoCodeAggregateInitContext implements LogComponent {
     /**
      * 初始化参数
      */
-    private final @NonNull InfoCodeInitByObjectParam param;
+    private final InfoCodeInitByObjectParam param;
 
     /**
      * 生命周期
      */
-    private final @NonNull List<InfoCodeAggregateLifeAware> awares;
+    private final List<InfoCodeAggregateLifeAware> awares;
 
     /**
      * 信息点转换器
@@ -143,7 +143,7 @@ public class InfoCodeAggregateInitContext implements LogComponent {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRuleRepository cacheRuleRepository =
+    private final CacheRuleRepository cacheRuleRepository =
             SpringUtil.getBean(CacheRuleRepository.class);
 
     /**
@@ -151,7 +151,7 @@ public class InfoCodeAggregateInitContext implements LogComponent {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService =
+    private final CacheObjectModelStatusService cacheObjectModelStatusService =
             SpringUtil.getBean(CacheObjectModelStatusService.class);
 
     // ------------------------- 过程 -------------------------

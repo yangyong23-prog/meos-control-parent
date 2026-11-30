@@ -35,7 +35,7 @@ public class CacheObjectModelViewRecordConverter {
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> DEFAULT_COMMON_FIELDS = ImmutableSet.of(
+    private static final Set<String> DEFAULT_COMMON_FIELDS = ImmutableSet.of(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.localName,
             DtpRwdObjectDTO.Fields.classCode,
@@ -48,7 +48,7 @@ public class CacheObjectModelViewRecordConverter {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectExtensionProjector extensionProjector;
+    private final CacheObjectExtensionProjector extensionProjector;
 
     /**
      * 将 RWD 实际返回字段转换为缓存对象模型视图记录。

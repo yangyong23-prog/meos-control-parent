@@ -90,7 +90,7 @@ public class PaasDataTransferClientServiceImpl implements PaasDataTransferClient
                     Map<String, String> propertyAndColumn = analyzePropertyAndColumn(tableInfo);
                     JsonNode jsonNode = objectMapper.readTree(objectMapper.writeValueAsString(data));
                     ObjectNode objectNode = objectMapper.createObjectNode();
-                    jsonNode.fields().forEachRemaining(item -> objectNode.set(
+                    jsonNode.properties().forEach(item -> objectNode.set(
                             propertyAndColumn.get(item.getKey()), item.getValue()));
                     String tableName = tableInfo.getTableName();
                     PaasDataCacheVo.PaasDataCacheKey key = new PaasDataCacheVo.PaasDataCacheKey();
@@ -143,7 +143,7 @@ public class PaasDataTransferClientServiceImpl implements PaasDataTransferClient
      */
     private void convertCamelToUnderscore(ObjectNode node) {
         List<String> fieldNames = new ArrayList<>();
-        node.fields().forEachRemaining(entry -> fieldNames.add(entry.getKey()));
+        node.properties().forEach(entry -> fieldNames.add(entry.getKey()));
 
         for (String fieldName : fieldNames) {
             String underscoreName = toUnderscoreCase(fieldName);

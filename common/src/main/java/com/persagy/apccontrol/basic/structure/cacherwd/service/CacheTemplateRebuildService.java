@@ -50,42 +50,42 @@ public class CacheTemplateRebuildService {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * RWD 对象服务，用于在写事务外取得模板关系完整快照。
      *
      * @since v7.260701.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 尚未接入新对象模型的系统所使用的现有 RWD 缓存服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRwdDomainService cacheRwdDomainService;
+    private final CacheRwdDomainService cacheRwdDomainService;
 
     /**
      * 新对象模型固定支持范围服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * 模板缓存元数据服务，用于按唯一 Key 获取内部存储路由信息。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheInfoCodeTemplateService cacheInfoCodeTemplateService;
+    private final CacheInfoCodeTemplateService cacheInfoCodeTemplateService;
 
     /**
      * 模板明细、规则和照明关系等写入扩展。
      *
      * @since v7.260701.0
      */
-    private final @NonNull List<CacheTemplateWriteExtension> writeExtensions;
+    private final List<CacheTemplateWriteExtension> writeExtensions;
 
     /**
      * 同步替换模板对象缓存。
@@ -623,7 +623,7 @@ public class CacheTemplateRebuildService {
          *
          * @since v7.260701.0
          */
-        private final @NonNull String cacheKey;
+        private final String cacheKey;
 
         /**
          * 是否使用新版对象模型路径。
@@ -644,28 +644,28 @@ public class CacheTemplateRebuildService {
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<DtpRwdObjectDTO> sourceObjects;
+        private final List<DtpRwdObjectDTO> sourceObjects;
 
         /**
          * 调用方已经准备好的通用关系完整快照。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<PreparedObjectRelation> objectRelations;
+        private final List<PreparedObjectRelation> objectRelations;
 
         /**
          * 已准备的扩展写入动作。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<CacheWriteAction> writeActions;
+        private final List<CacheWriteAction> writeActions;
 
         /**
          * 原始模板模型，仅供现有 RWD 对象转换使用。
          *
          * @since v7.260701.0
          */
-        private final @NonNull InfoCodeTemplateTypeModel templateTypeModel;
+        private final InfoCodeTemplateTypeModel templateTypeModel;
 
         /**
          * 创建已准备模板写入。
@@ -710,14 +710,14 @@ public class CacheTemplateRebuildService {
          *
          * @since v7.260701.0
          */
-        private final @NonNull DtpRwdRelationTypeEnum relationType;
+        private final DtpRwdRelationTypeEnum relationType;
 
         /**
          * 以主体 ID 和完整目标集合表示的关系对象。
          *
          * @since v7.260701.0
          */
-        private final @NonNull List<DtpRwdObjectDTO> relationObjects;
+        private final List<DtpRwdObjectDTO> relationObjects;
 
         /**
          * 创建一个已完成查询方向归一化的关系写入。

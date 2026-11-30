@@ -47,8 +47,6 @@ public class VelocityConfig {
         repo.putStringResource(templateMsg, templateMsg);
         Template template = velocityEngine.getTemplate(templateMsg);
         ObjectMapper objectMapper = CommonConst.JSON_MAPPER;
-        objectMapper.configure(JsonParser.Feature.ALLOW_UNQUOTED_FIELD_NAMES, true);
-        objectMapper.configure(JsonParser.Feature.ALLOW_SINGLE_QUOTES, true);
         Map<String, Object> map = objectMapper.readValue(JSON.toJSONString(msgDto), new TypeReference<Map<String, Object>>() {});
         VelocityContext context = new VelocityContext(map);
         StringWriter writer = new StringWriter();

@@ -179,8 +179,6 @@ public class RedisCacheExpUtil {
             while (c.hasNext()) {
                 keys.add(new String(c.next(), StandardCharsets.UTF_8));
             }
-        } catch (IOException e) {
-            // 游标关闭异常不影响已收集的 key，忽略
         }
     }
 }

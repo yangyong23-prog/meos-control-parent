@@ -3,7 +3,6 @@ package com.persagy.apccontrol.basic.model.param.demand;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import jakarta.validation.constraints.NotNull;
@@ -36,7 +35,7 @@ public class DemandConfigResultBatchQueryParam extends BaseDemandTemplateParam {
      */
     @NotNull(message = "{key_3b13463321154c7695bc97753eeede5e}")
     @Schema(description = "需求实例类型；必填，实例ID为空时查询该类型全部结果", required = true)
-    private @NonNull DemandInstanceTypeEnum instanceType;
+    private DemandInstanceTypeEnum instanceType;
 
     /**
      * 需求实例ID集合.

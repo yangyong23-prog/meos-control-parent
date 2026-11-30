@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.entity.intervention;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.enumtype.RunningMonitorSecondTypeEnum;
@@ -68,7 +68,7 @@ public class InterventionConfig extends BaseAssignIdDO implements Serializable {
     /**
      * 干预数据
      */
-    @TableField(value = "config_data", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "config_data", typeHandler = Jackson3TypeHandler.class)
     private JsonNode configData;
 
     /**

@@ -3,7 +3,7 @@ package com.persagy.apccontrol.basic.model.entity.demand;
 import com.baomidou.mybatisplus.annotation.FieldStrategy;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import tools.jackson.databind.JsonNode;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandInstanceTypeEnum;
@@ -53,7 +53,7 @@ public class DemandConfigResult extends BaseAssignIdDO implements Serializable {
     /**
      * 最终合并后的配置JSON
      */
-    @TableField(value = "final_config_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "final_config_json", typeHandler = Jackson3TypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JsonNode finalConfigJson;
 
     /**
@@ -71,7 +71,7 @@ public class DemandConfigResult extends BaseAssignIdDO implements Serializable {
     /**
      * 从自身到项目的继承链路JSON
      */
-    @TableField(value = "inherit_instances_json", typeHandler = JacksonTypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
+    @TableField(value = "inherit_instances_json", typeHandler = Jackson3TypeHandler.class, updateStrategy = FieldStrategy.ALWAYS)
     private JsonNode inheritInstancesJson;
 
     /**

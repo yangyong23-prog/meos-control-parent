@@ -54,7 +54,7 @@ public class CacheRwdDomainServiceImpl implements CacheRwdDomainService {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     private final ApplicationContext applicationContext;
 

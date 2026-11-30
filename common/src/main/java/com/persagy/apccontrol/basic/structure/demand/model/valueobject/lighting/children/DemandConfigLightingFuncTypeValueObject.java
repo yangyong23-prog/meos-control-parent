@@ -10,7 +10,6 @@ import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.apache.commons.collections4.CollectionUtils;
-import org.jspecify.annotations.NonNull;
 
 import jakarta.validation.Valid;
 import jakarta.validation.ValidationException;
@@ -32,7 +31,7 @@ public class DemandConfigLightingFuncTypeValueObject implements ValueObject, Bas
      * 照明回路功能类型
      */
     @NotBlank(message = "{key_0b89340dffc8430a9cc7967116246d55}")
-    private @NonNull String funcType;
+    private String funcType;
 
     /**
      * 配置模式
@@ -47,7 +46,7 @@ public class DemandConfigLightingFuncTypeValueObject implements ValueObject, Bas
      * </ul>
      */
     @NotNull(message = "{key_7288bbec93cc469f84df47060e635e83}")
-    private @NonNull DemandLightingTypeSettingModeEnum settingMode;
+    private DemandLightingTypeSettingModeEnum settingMode;
 
     /**
      * 照明回路配置

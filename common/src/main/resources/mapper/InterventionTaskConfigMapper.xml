@@ -17,7 +17,7 @@
             <result property="beginTime" column="begin_time" jdbcType="TIMESTAMP"/>
             <result property="endTime" column="end_time" jdbcType="TIMESTAMP"/>
             <result column="config_data" jdbcType="VARCHAR" property="configData"
-                    typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                    typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
             <result property="reason" column="reason" jdbcType="VARCHAR"/>
             <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
             <result property="createUser" column="create_user" jdbcType="VARCHAR"/>

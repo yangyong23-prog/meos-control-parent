@@ -32,9 +32,9 @@ import java.util.stream.Collectors;
 public interface BaseService<T extends BaseAssignIdDO> extends IService<T>, CheckProvider {
 
     /**
-     * JacksonTypeHandler
+     * Jackson3TypeHandler
      */
-    String JACKSON_MAPPING = "typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler";
+    String JACKSON_MAPPING = "typeHandler=com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler";
 
     /**
      * 查询锁后缀

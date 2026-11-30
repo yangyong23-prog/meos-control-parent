@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import com.persagy.apccontrol.basic.model.dto.ExtendSetting;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -67,7 +67,7 @@ public class InfoCodeSetExtend {
     /**
      * 扩展字段
      */
-    @TableField(value = "extend", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "extend", typeHandler = Jackson3TypeHandler.class)
     private ExtendSetting extend;
 
     public static final String COL_ID = "id";

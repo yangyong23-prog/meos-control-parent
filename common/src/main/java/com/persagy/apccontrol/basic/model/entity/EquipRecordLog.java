@@ -1,7 +1,7 @@
 package com.persagy.apccontrol.basic.model.entity;
 
 import com.baomidou.mybatisplus.annotation.*;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -47,7 +47,7 @@ public class EquipRecordLog implements Serializable {
     /**
      * 变更内容
      */
-    @TableField(value = "change_content", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "change_content", typeHandler = Jackson3TypeHandler.class)
     private ChangeContent changeContent;
 
     /**

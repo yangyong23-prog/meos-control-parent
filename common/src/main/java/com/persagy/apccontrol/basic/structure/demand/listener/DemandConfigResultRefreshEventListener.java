@@ -43,8 +43,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor(onConstructor_ = @Autowired)
 public class DemandConfigResultRefreshEventListener {
 
-    private final @NonNull DemandConfigResultRefreshRepository demandConfigResultRefreshRepository;
-    private final @NonNull DemandConfigResultRepository demandConfigResultRepository;
+    private final DemandConfigResultRefreshRepository demandConfigResultRefreshRepository;
+    private final DemandConfigResultRepository demandConfigResultRepository;
 
     /**
      * DTX 发布后刷新所有模板类型结果。

@@ -56,7 +56,7 @@ public class InfoCodeTakeValueLogicRwdObjectDetailModel extends BaseInfoCodeTack
      * 查询条件
      */
     @NotNull(message = "{key_b0198d86cf1b416dae8e5d577d550fe0}")
-    private @NonNull DtpRwdObjectQueryParam queryParam;
+    private DtpRwdObjectQueryParam queryParam;
 
     /**
      * 回退查询条件列表

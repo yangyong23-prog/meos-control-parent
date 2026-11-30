@@ -10,7 +10,9 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.data.redis.cache.CacheKeyPrefix;
 import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer;
+import tools.jackson.databind.DefaultTyping;
+import tools.jackson.databind.jsontype.BasicPolymorphicTypeValidator;
 import org.springframework.data.redis.serializer.RedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
 
@@ -112,7 +114,7 @@ public class RedisConfiguration {
      * @since v5.7.0
      */
     public static RedisSerializer<Object> originalValueSerializer() {
-        return new GenericJackson2JsonRedisSerializer(objectMapper.copy());
+        return new GenericJacksonJsonRedisSerializer(objectMapper);
     }
 
     /**
@@ -122,10 +124,10 @@ public class RedisConfiguration {
      * @since v5.1.0
      */
     public static RedisSerializer<Object> withClassValueSerializer() {
-        return new GenericJackson2JsonRedisSerializer(objectMapper.copy()
-                .activateDefaultTyping(objectMapper.getPolymorphicTypeValidator(),
-                        ObjectMapper.DefaultTyping.NON_FINAL, JsonTypeInfo.As.PROPERTY)
-        );
+        return new GenericJacksonJsonRedisSerializer(objectMapper.rebuild()
+                .activateDefaultTyping(BasicPolymorphicTypeValidator.builder().allowIfSubType(Object.class).build(),
+                        DefaultTyping.NON_FINAL, JsonTypeInfo.As.PROPERTY)
+                .build());
     }
 
     /**

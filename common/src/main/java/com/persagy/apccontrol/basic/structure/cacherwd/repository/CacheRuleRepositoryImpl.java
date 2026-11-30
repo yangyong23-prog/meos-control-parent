@@ -46,21 +46,21 @@ public class CacheRuleRepositoryImpl implements CacheRuleRepository {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRuleService cacheRuleService;
+    private final CacheRuleService cacheRuleService;
 
     /**
      * 缓存键与规则写入归属关联资源服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRuleKeyRelService cacheRuleKeyRelService;
+    private final CacheRuleKeyRelService cacheRuleKeyRelService;
 
     /**
      * 项目级规则业务键分配锁服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull RedissonDistributedLockerService redissonDistributedLockerService;
+    private final RedissonDistributedLockerService redissonDistributedLockerService;
 
     @Override
     public @NonNull Map<String, Set<String>> mapInfoCodesByObjectIds(

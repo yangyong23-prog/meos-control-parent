@@ -4,7 +4,6 @@ import com.persagy.apccontrol.basic.model.entity.demand.DemandTemplate;
 import com.persagy.apccontrol.basic.structure.demand.enumeration.DemandTemplateChangeTypeEnum;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.context.ApplicationEvent;
 
 /**
@@ -38,7 +37,7 @@ public class DemandTemplateChangeEvent extends ApplicationEvent {
         /**
          * 数据操作类型
          */
-        private @NonNull DemandTemplateChangeTypeEnum dataType;
+        private DemandTemplateChangeTypeEnum dataType;
 
         /**
          * 操作前模版实体

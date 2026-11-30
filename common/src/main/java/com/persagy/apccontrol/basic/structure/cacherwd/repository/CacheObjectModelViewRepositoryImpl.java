@@ -28,7 +28,7 @@ public class CacheObjectModelViewRepositoryImpl implements CacheObjectModelViewR
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelViewService cacheObjectModelViewService;
+    private final CacheObjectModelViewService cacheObjectModelViewService;
 
     @Override
     public @NonNull List<CacheObjectModelView> listModelViews(

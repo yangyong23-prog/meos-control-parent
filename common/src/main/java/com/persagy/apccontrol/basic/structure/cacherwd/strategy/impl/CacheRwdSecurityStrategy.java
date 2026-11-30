@@ -49,14 +49,14 @@ public class CacheRwdSecurityStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260802.0
      */
-    public static final @NonNull String BEAN_NAME = "cacheRwdSecurityStrategy";
+    public static final String BEAN_NAME = "cacheRwdSecurityStrategy";
 
     /**
      * 安防设备固定缓存范围。
      *
      * @since v7.260802.0
      */
-    private static final @NonNull List<DtpRwdClassCodeEnum> SECURITY_CLASS_CODES =
+    private static final List<DtpRwdClassCodeEnum> SECURITY_CLASS_CODES =
             Collections.unmodifiableList(Arrays.asList(
                     DtpRwdClassCodeEnum.CFCSDR,
                     DtpRwdClassCodeEnum.CFCSFR,
@@ -79,7 +79,7 @@ public class CacheRwdSecurityStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260802.0
      */
-    private static final @NonNull Set<String> IN_SPACE_CLASS_CODES =
+    private static final Set<String> IN_SPACE_CLASS_CODES =
             Collections.unmodifiableSet(new LinkedHashSet<>(Arrays.asList(
                     DtpRwdClassCodeEnum.CFCSDR.value(),
                     DtpRwdClassCodeEnum.CFCSFR.value(),
@@ -92,21 +92,21 @@ public class CacheRwdSecurityStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260802.0
      */
-    private final @NonNull DtpRwdClientService dtpRwdClientService;
+    private final DtpRwdClientService dtpRwdClientService;
 
     /**
      * 新对象模型写入服务。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * 新对象仓储，用于在完整重建前取得上一版安防设备主体范围。
      *
      * @since v7.260802.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     @Override
     public @NonNull RunningMonitorTypeEnum runningMonitorType() {

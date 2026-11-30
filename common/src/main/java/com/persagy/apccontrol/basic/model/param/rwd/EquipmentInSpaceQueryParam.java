@@ -24,7 +24,7 @@ public class EquipmentInSpaceQueryParam {
 
     @Schema(description = "空间ID")
     @NotBlank(message = "{key_c78c2ee89cbd491ea193306bff87f524}")
-    private @NonNull String spaceId;
+    private String spaceId;
 
     @Schema(description = "设备ID, 为空时查询所有")
     private @Nullable Set<@NonNull String> equipmentIds;

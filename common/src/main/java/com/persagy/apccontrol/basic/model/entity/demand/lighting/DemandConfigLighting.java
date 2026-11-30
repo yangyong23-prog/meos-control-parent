@@ -2,7 +2,7 @@ package com.persagy.apccontrol.basic.model.entity.demand.lighting;
 
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
-import com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler;
+import com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler;
 import com.persagy.apccontrol.basic.model.base.BaseAssignIdDO;
 import com.persagy.apccontrol.basic.model.base.StateTypeEnum;
 import com.persagy.apccontrol.basic.model.dto.demand.lighting.DemandConfigLightingDataDTO;
@@ -80,7 +80,7 @@ public class DemandConfigLighting extends BaseAssignIdDO implements Serializable
     /**
      * 配置数据
      */
-    @TableField(value = "config_data", typeHandler = JacksonTypeHandler.class)
+    @TableField(value = "config_data", typeHandler = Jackson3TypeHandler.class)
     private DemandConfigLightingDataDTO configData;
 
     /**

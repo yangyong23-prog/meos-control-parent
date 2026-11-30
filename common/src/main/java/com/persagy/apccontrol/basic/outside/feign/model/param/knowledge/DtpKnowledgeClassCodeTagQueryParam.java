@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.outside.feign.model.param.knowledge;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Set;
@@ -39,6 +38,6 @@ public class DtpKnowledgeClassCodeTagQueryParam {
      *
      * @see com.persagy.apccontrol.basic.model.enumtype.dtprwd.DtpRwdObjectTypeEnum
      */
-    private @NonNull Set<String> objTypes;
+    private Set<String> objTypes;
 
 }

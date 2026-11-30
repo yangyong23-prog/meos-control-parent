@@ -37,17 +37,17 @@ public class DemandSceneEntity implements Entity<Long> {
     /**
      * 场景名称
      */
-    private @NonNull String sceneName;
+    private String sceneName;
 
     /**
      * 开始时间
      */
-    private @NonNull DemandTimeValueObject beginTime;
+    private DemandTimeValueObject beginTime;
 
     /**
      * 结束时间
      */
-    private @NonNull DemandTimeValueObject endTime;
+    private DemandTimeValueObject endTime;
 
     /**
      * 最终开始时间
@@ -62,22 +62,22 @@ public class DemandSceneEntity implements Entity<Long> {
     /**
      * 需求模版类型
      */
-    private @NonNull DemandTemplateTypeEnum demandTemplateType;
+    private DemandTemplateTypeEnum demandTemplateType;
 
     /**
      * 需求模版标签
      */
-    private @NonNull String demandTemplateTag;
+    private String demandTemplateTag;
 
     /**
      * 排序
      */
-    private @NonNull Integer sequence;
+    private Integer sequence;
 
     /**
      * 关联模版ID
      */
-    private @NonNull Long relTemplateId;
+    private Long relTemplateId;
 
     /**
      * 获取是否为当前场景

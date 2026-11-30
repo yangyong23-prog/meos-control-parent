@@ -6,7 +6,6 @@ import com.persagy.apccontrol.basic.structure.demand.model.DemandConfigValueObje
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -25,7 +24,7 @@ public class DemandConfigResultVO<T extends BaseDemandConfig> {
      * 实例ID.
      */
     @Schema(description = "实例ID")
-    private @NonNull String instanceId;
+    private String instanceId;
 
     /**
      * 是否被屏蔽.

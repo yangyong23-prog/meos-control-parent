@@ -591,7 +591,7 @@ public class DemandConfigAggregateInitByInstanceContext<T extends BaseDemandConf
             if (Objects.nonNull(configData)) {
                 JsonNode spaceFuncTypeConfigs = configData.get(DemandConfigValueObject.Fields.spaceFuncTypeConfigs);
                 if (Objects.nonNull(spaceFuncTypeConfigs)) {
-                    Iterator<JsonNode> spaceFuncTypeConfigIterator = spaceFuncTypeConfigs.elements();
+                    Iterator<JsonNode> spaceFuncTypeConfigIterator = spaceFuncTypeConfigs.values().iterator();
                     while (spaceFuncTypeConfigIterator.hasNext()) {
                         JsonNode spaceFuncTypeConfig = spaceFuncTypeConfigIterator.next();
                         JsonNode spaceFuncTypeConfigRelGroupId = spaceFuncTypeConfig.get(

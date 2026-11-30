@@ -8,7 +8,6 @@ import com.persagy.apccontrol.basic.model.enumtype.instance.InstanceConfigTypeEn
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 
 import jakarta.validation.constraints.NotNull;
 
@@ -18,18 +17,18 @@ public class InstanceConfigSaveParam {
 
     @Schema(description = "配置类型")
     @NotNull(message = "{key_ab1e8b7a618540a1afa65dc57a12cce6}")
-    private @NonNull InstanceConfigTypeEnum configType;
+    private InstanceConfigTypeEnum configType;
 
     @Schema(description = "对象类型")
     @NotNull(message = "{key_86c480967d6542b0820033cce366d29a}")
-    private @NonNull DtpRwdObjectTypeEnum objectType;
+    private DtpRwdObjectTypeEnum objectType;
 
     @Schema(description = "运行监测二级类型")
     private RunningMonitorSecondTypeEnum runningMonitorSecondType;
 
     @Schema(description = "运行监测一级类型")
     @NotNull(message = "{key_261245b8e14a4b48b25eb41878934c8b}")
-    private @NonNull RunningMonitorTypeEnum runningMonitorType;
+    private RunningMonitorTypeEnum runningMonitorType;
 
     @Schema(description = "配置数据")
     private JsonNode configData;

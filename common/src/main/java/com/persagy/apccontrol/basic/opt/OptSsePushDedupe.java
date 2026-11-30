@@ -21,7 +21,7 @@ import java.util.function.LongSupplier;
 @Component
 public class OptSsePushDedupe {
 
-    private static final ObjectMapper MAPPER = new ObjectMapper().findAndRegisterModules();
+    private static final ObjectMapper MAPPER = tools.jackson.databind.json.JsonMapper.builder().build();
 
     private final Map<String, Entry> last = new ConcurrentHashMap<>();
     private final LongSupplier clock;
@@ -76,7 +76,7 @@ public class OptSsePushDedupe {
     private static byte[] digest(Object data) {
         try {
             return MessageDigest.getInstance("SHA-256").digest(MAPPER.writeValueAsBytes(data));
-        } catch (NoSuchAlgorithmException | tools.jackson.core.JacksonException | RuntimeException e) {
+        } catch (NoSuchAlgorithmException | RuntimeException e) {
             // 无法序列化时不做去重
             return null;
         }

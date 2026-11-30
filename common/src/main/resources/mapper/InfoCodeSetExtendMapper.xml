@@ -11,7 +11,7 @@
     <result column="info_code" jdbcType="VARCHAR" property="infoCode" />
     <result column="create_time" jdbcType="DATE" property="createTime" />
     <result column="update_time" jdbcType="DATE" property="updateTime" />
-    <result column="extend" jdbcType="VARCHAR" property="extend" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+    <result column="extend" jdbcType="VARCHAR" property="extend" typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
   </resultMap>
   <sql id="Base_Column_List">
     <!--@mbg.generated-->

@@ -110,7 +110,7 @@ public class SseSubscribeParam {
                 ObjectMapper objectMapper = new ObjectMapper();
                 JsonNode rootNode = objectMapper.readTree(claasCode2objectIdsByString);
                 Map<String, Set<String>> map = new HashMap<>();
-                rootNode.fields().forEachRemaining(entry -> {
+                rootNode.properties().forEach(entry -> {
                     JsonNode valueNode = entry.getValue();
                     if (valueNode.isArray()) {
                         Set<String> stringSet = new HashSet<>();

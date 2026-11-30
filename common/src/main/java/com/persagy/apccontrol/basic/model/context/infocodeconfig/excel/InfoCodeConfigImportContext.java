@@ -216,7 +216,7 @@ public class InfoCodeConfigImportContext implements LogComponent {
                             JsonNode sourceNode = this.tackValueLogic.get("source");
                             if (sourceNode.isObject() && !sourceNode.isEmpty()) {
                                 ArrayNode sourceSequenceArray = ObjectMapperUtils.getObjectMapper().createArrayNode();
-                                sourceNode.fieldNames().forEachRemaining(sourceSequenceArray::add);
+                                sourceNode.propertyNames().forEach(sourceSequenceArray::add);
                                 ((tools.jackson.databind.node.ObjectNode) this.tackValueLogic)
                                         .set("sourceSequence", sourceSequenceArray);
                             }

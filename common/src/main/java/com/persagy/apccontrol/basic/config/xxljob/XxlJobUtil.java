@@ -156,7 +156,7 @@ public class XxlJobUtil {
         headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
         headers.setAccept(Collections.singletonList(MediaType.APPLICATION_JSON));
         log.info("path:{};param:{}", path, JSONObject.toJSONString(map));
-        HttpEntity<MultiValueMap<String, Object>> param = new HttpEntity<>(map, headers);
+        org.springframework.http.HttpEntity<MultiValueMap<String, Object>> param = new org.springframework.http.HttpEntity<>(map, headers);
         ResponseEntity<String> entity = restTemplate.postForEntity(xxlJobConfig.getAdminAddresses() + path, param, String.class);
         if (entity.getStatusCode() != HttpStatus.OK) {
             throw new BusinessException("访问xxlJob失败", "访问xxlJob失败");
@@ -174,7 +174,7 @@ public class XxlJobUtil {
         map.add("password", xxlJobConfig.getPassword());
         map.add("ifRemember", "on");
         //构造实体对象
-        HttpEntity<MultiValueMap<String, Object>> param = new HttpEntity<>(map, null);
+        org.springframework.http.HttpEntity<MultiValueMap<String, Object>> param = new org.springframework.http.HttpEntity<>(map, (HttpHeaders) null);
         ResponseEntity<String> entity = restTemplate.postForEntity(xxlJobConfig.getAdminAddresses() + XXLJOB_LOGIN, param, String.class);
         List<String> cookies = entity.getHeaders().get("Set-Cookie");
         StringBuilder tmpcookies = new StringBuilder();

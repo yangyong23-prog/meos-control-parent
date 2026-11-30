@@ -10,7 +10,6 @@ import com.persagy.apccontrol.basic.structure.infocodeconfig.model.InfoCodeTempl
 import com.persagy.apccontrol.basic.structure.infocodeconfig.model.tackvalue.InfoCodeTakeValueLogicRwdObjectDetailModel;
 import lombok.Data;
 import org.apache.commons.lang3.ObjectUtils;
-import org.jspecify.annotations.NonNull;
 import org.springframework.lang.Nullable;
 
 import jakarta.validation.constraints.NotNull;
@@ -28,7 +27,7 @@ public class ObjectQueryParam implements BaseCheckParamProvider {
     /**
      * 运行监测类型
      */
-    private @NonNull RunningMonitorTypeEnum runningMonitorType;
+    private RunningMonitorTypeEnum runningMonitorType;
 
     /**
      * 运行监测类型
@@ -39,7 +38,7 @@ public class ObjectQueryParam implements BaseCheckParamProvider {
      * 取值逻辑
      */
     @NotNull(message = "{key_faa0b7f1363a4e4189e3d01657752030}")
-    private @NonNull InfoCodeTakeValueLogicRwdObjectDetailModel takeValueLogic;
+    private InfoCodeTakeValueLogicRwdObjectDetailModel takeValueLogic;
 
     /**
      * 开始时间

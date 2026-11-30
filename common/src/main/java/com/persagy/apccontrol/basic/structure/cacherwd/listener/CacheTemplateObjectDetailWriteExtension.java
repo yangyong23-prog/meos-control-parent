@@ -51,21 +51,21 @@ public class CacheTemplateObjectDetailWriteExtension implements CacheTemplateWri
      *
      * @since v7.260701.0
      */
-    private final @NonNull InfoCodeGateway infoCodeGateway;
+    private final InfoCodeGateway infoCodeGateway;
 
     /**
      * 模板对象明细范围替换仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheTemplateObjectDetailRepository detailRepository;
+    private final CacheTemplateObjectDetailRepository detailRepository;
 
     /**
      * 模板对象明细 JSON 投影转换器。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheTemplateObjectDetailRecordConverter detailRecordConverter;
+    private final CacheTemplateObjectDetailRecordConverter detailRecordConverter;
 
     @Override
     public @NonNull CacheWriteAction prepareModelSave(

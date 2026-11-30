@@ -10,7 +10,7 @@
         <result column="demand_instance_type" jdbcType="VARCHAR" property="demandInstanceType"/>
         <result column="demand_instance_id" jdbcType="VARCHAR" property="demandInstanceId"/>
         <result column="config_data" jdbcType="VARCHAR" property="configData"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="rel_template_Id" jdbcType="BIGINT" property="relTemplateId"/>
         <result column="rel_scene_id" jdbcType="BIGINT" property="relSceneId"/>
         <result column="rel_group_id" jdbcType="BIGINT" property="relGroupId"/>

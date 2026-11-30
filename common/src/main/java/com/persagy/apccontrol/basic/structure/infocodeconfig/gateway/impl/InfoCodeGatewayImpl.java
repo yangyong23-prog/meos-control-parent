@@ -95,14 +95,14 @@ public class InfoCodeGatewayImpl implements InfoCodeGateway {
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     /**
      * 新缓存对象仓储。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     @Override
     public List<InfoCodeAggregate> of(@NonNull InfoCodeInitByObjectParam param) {

@@ -50,7 +50,7 @@ public class RwdObjectDetailInfoCodeAnalyzeStrategy
      *
      * @since v7.260701.0
      */
-    public static final @NonNull String FORCE_SOURCE_CALCULATION_OPTION =
+    public static final String FORCE_SOURCE_CALCULATION_OPTION =
             "cacheObjectModel.forceRwdObjectDetailSourceCalculation";
 
     /**
@@ -66,7 +66,7 @@ public class RwdObjectDetailInfoCodeAnalyzeStrategy
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelStatusService cacheObjectModelStatusService;
+    private final CacheObjectModelStatusService cacheObjectModelStatusService;
 
     @Override
     public InfoCodeTypeEnum infoCodeType() {

@@ -8,11 +8,11 @@
         <result column="info_code_alias_name" jdbcType="VARCHAR" property="infoCodeAliasName"/>
         <result column="info_code_type" jdbcType="VARCHAR" property="infoCodeType"/>
         <result column="tack_value_logic" jdbcType="LONGNVARCHAR" property="tackValueLogic"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="sequence" jdbcType="INTEGER" property="sequence"/>
         <result column="show_style" jdbcType="VARCHAR" property="showStyle"/>
         <result column="rel_info_code_config_ids" jdbcType="OTHER" property="relInfoCodeConfigIds"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="rel_group_code" jdbcType="VARCHAR" property="relGroupCode"/>
         <result column="rel_template_type_id" jdbcType="BIGINT" property="relTemplateTypeId"/>
         <result column="create_time" jdbcType="TIMESTAMP" property="createTime"/>

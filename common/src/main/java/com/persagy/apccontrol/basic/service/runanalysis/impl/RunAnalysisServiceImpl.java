@@ -914,7 +914,7 @@ public class RunAnalysisServiceImpl implements RunAnalysisService {
         //删除180天前的数据
         delQw.lt(HistoryStorageResult::getRecordDate, date);
         historyStorageResultService.remove(delQw);
-        return historyStorageResultService.saveOrUpdate(result, uw);
+        return historyStorageResultService.update(result, uw) || historyStorageResultService.saveOrUpdate(result);
     }
 
     /**

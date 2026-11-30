@@ -15,7 +15,6 @@ import com.persagy.apccontrol.basic.structure.cacherwd.strategy.BaseCacheRwdStra
 import com.persagy.apccontrol.basic.structure.common.strategy.impl.RunningMonitorLightingStrategy;
 import com.persagy.apccontrol.basic.task.BusinessThreadPoolExecutor;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -42,21 +41,21 @@ public class CacheRwdLightingStrategy extends BaseCacheRwdStrategy {
      *
      * @since v7.260701.0
      */
-    private final @NonNull RunningMonitorLightingStrategy runningMonitorLightingStrategy;
+    private final RunningMonitorLightingStrategy runningMonitorLightingStrategy;
 
     /**
      * 新版对象模型复合写入服务。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectModelWriteService cacheObjectModelWriteService;
+    private final CacheObjectModelWriteService cacheObjectModelWriteService;
 
     /**
      * 照明关系快照服务；初始化与模板增量共用同一关系写入动作。
      *
      * @since v7.260701.0
      */
-    private final @NonNull LightingCacheObjectRelationService lightingCacheObjectRelationService;
+    private final LightingCacheObjectRelationService lightingCacheObjectRelationService;
 
     @Override
     public RunningMonitorTypeEnum runningMonitorType() {

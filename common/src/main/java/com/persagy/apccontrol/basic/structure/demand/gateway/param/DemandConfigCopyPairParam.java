@@ -2,7 +2,6 @@ package com.persagy.apccontrol.basic.structure.demand.gateway.param;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
 import jakarta.validation.constraints.NotNull;
@@ -21,7 +20,7 @@ public class DemandConfigCopyPairParam {
      * 模版ID
      */
     @NotNull(message = "{key_02bebf76336942da9503b791f451570d}")
-    private @NonNull Long templateId;
+    private Long templateId;
 
     /**
      * 场景ID

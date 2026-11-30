@@ -316,8 +316,6 @@ final class OptLocalRedisConnectionHandler implements InvocationHandler {
                         out.add(k);
                     }
                 }
-            } catch (java.io.IOException e) {
-                throw new InvalidDataAccessApiUsageException("关闭 Redis SCAN 游标失败", e);
             }
         }
         return out;
@@ -640,8 +638,8 @@ final class OptLocalRedisConnectionHandler implements InvocationHandler {
     private static <T> Cursor<T> cursor(List<T> items) {
         return new ScanCursor<T>(ScanOptions.NONE) {
             @Override
-            protected ScanIteration<T> doScan(long cursorId, ScanOptions options) {
-                return new ScanIteration<>(0, items);
+            protected ScanIteration<T> doScan(Cursor.CursorId cursorId, ScanOptions options) {
+                return new ScanIteration<>(Cursor.CursorId.of(0L), items);
             }
         }.open();
     }

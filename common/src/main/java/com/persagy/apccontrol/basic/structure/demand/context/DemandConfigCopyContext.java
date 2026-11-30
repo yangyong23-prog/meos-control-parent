@@ -71,7 +71,7 @@ public class DemandConfigCopyContext<T extends BaseDemandConfig> implements LogC
     /**
      * 来源模版
      */
-    private @NonNull DemandTemplate fromTemplate;
+    private DemandTemplate fromTemplate;
 
     /**
      * 来源场景
@@ -81,7 +81,7 @@ public class DemandConfigCopyContext<T extends BaseDemandConfig> implements LogC
     /**
      * 目标模版
      */
-    private @NonNull DemandTemplate toTemplate;
+    private DemandTemplate toTemplate;
 
     /**
      * 目标场景

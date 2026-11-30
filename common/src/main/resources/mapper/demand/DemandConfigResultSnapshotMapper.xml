@@ -10,11 +10,11 @@
         <result column="demand_instance_type" property="demandInstanceType"/>
         <result column="demand_instance_id" property="demandInstanceId"/>
         <result column="final_config_json" property="finalConfigJson"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="is_customized_config" property="isCustomizedConfig"/>
         <result column="is_shielded" property="isShielded"/>
         <result column="inherit_instances_json" property="inheritInstancesJson"
-                typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+                typeHandler="com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler"/>
         <result column="rel_template_id" property="relTemplateId"/>
         <result column="rel_scene_id" property="relSceneId"/>
         <result column="create_time" property="createTime"/>
@@ -53,11 +53,11 @@
             #{snapshot.demandInstanceType},
             #{snapshot.demandInstanceId},
             #{snapshot.finalConfigJson,
-            typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler},
+            typeHandler=com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler},
             #{snapshot.isCustomizedConfig},
             #{snapshot.isShielded},
             #{snapshot.inheritInstancesJson,
-            typeHandler=com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler},
+            typeHandler=com.baomidou.mybatisplus.extension.handlers.Jackson3TypeHandler},
             #{snapshot.relTemplateId},
             #{snapshot.relSceneId},
             #{snapshot.createTime},

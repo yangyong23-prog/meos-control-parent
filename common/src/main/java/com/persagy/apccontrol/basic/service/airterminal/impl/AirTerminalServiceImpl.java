@@ -164,7 +164,7 @@ public class AirTerminalServiceImpl implements AirTerminalService, BizComponent<
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> SPACE_EQUIPMENT_SPACE_FIELDS = Sets.newHashSet(
+    private static final Set<String> SPACE_EQUIPMENT_SPACE_FIELDS = Sets.newHashSet(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.name,
             DtpRwdObjectDTO.Fields.localId,
@@ -184,7 +184,7 @@ public class AirTerminalServiceImpl implements AirTerminalService, BizComponent<
      *
      * @since v7.260701.0
      */
-    private static final @NonNull Set<String> SPACE_EQUIPMENT_EQUIPMENT_FIELDS = Sets.newHashSet(
+    private static final Set<String> SPACE_EQUIPMENT_EQUIPMENT_FIELDS = Sets.newHashSet(
             DtpRwdObjectDTO.Fields.id,
             DtpRwdObjectDTO.Fields.name,
             DtpRwdObjectDTO.Fields.localId,
@@ -223,7 +223,7 @@ public class AirTerminalServiceImpl implements AirTerminalService, BizComponent<
      *
      * @since v7.260701.0
      */
-    private final @NonNull AirTerminalQuerySpace airTerminalQuerySpace;
+    private final AirTerminalQuerySpace airTerminalQuerySpace;
 
     /**
      * 缓存对象模型共享 READY 状态服务。
@@ -238,7 +238,7 @@ public class AirTerminalServiceImpl implements AirTerminalService, BizComponent<
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheObjectRepository cacheObjectRepository;
+    private final CacheObjectRepository cacheObjectRepository;
 
     /**
      * 新缓存对象关系仓储。
@@ -253,14 +253,14 @@ public class AirTerminalServiceImpl implements AirTerminalService, BizComponent<
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheRuleRepository cacheRuleRepository;
+    private final CacheRuleRepository cacheRuleRepository;
 
     /**
      * 当前部署端规则类型提供者。
      *
      * @since v7.260701.0
      */
-    private final @NonNull CacheIotRuleRepository cacheIotRuleRepository;
+    private final CacheIotRuleRepository cacheIotRuleRepository;
 
     private static final ExpressRunner EXPRESS_RUNNER = new ExpressRunner(true, false);
 

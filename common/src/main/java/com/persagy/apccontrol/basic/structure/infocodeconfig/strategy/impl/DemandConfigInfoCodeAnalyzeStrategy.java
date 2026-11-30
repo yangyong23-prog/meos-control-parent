@@ -50,8 +50,8 @@ public class DemandConfigInfoCodeAnalyzeStrategy
 
     public static final String BEAN_NAME = "demandConfigInfoCodeAnalyzeStrategy";
 
-    private final @NonNull MidCalendarClientService midCalendarClientService;
-    private final @NonNull DemandConfigGateway<DemandConfigAirconditioningValueObject> demandConfigGateway;
+    private final MidCalendarClientService midCalendarClientService;
+    private final DemandConfigGateway<DemandConfigAirconditioningValueObject> demandConfigGateway;
 
     @Override
     public InfoCodeTypeEnum infoCodeType() {
