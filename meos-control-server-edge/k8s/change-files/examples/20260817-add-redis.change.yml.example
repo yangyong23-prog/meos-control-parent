@@ -1,0 +1,60 @@
+# =========================================================================
+# 【变更单示例 1／3】新增配置项（action: add）
+#
+# 启用方式：复制到上一级目录并去掉 .example 后缀
+#   cp examples/20260817-add-redis.change.yml.example ../20260817-add-redis.change.yml
+#
+# 场景：服务首次接入 Redis，往 Nacos 私有配置里补一组连接参数。
+# 内容取自原 k8s/nacos/config-changes/x-common-cloud.yml（老流程由 CI 直推 Nacos，
+# 新流程改为声明式变更单，由 ps-config-server 落库并发布）。
+#
+# 注意：value 里的 ${REDIS_HOST} 不会被替换，原样存进 Nacos 配置，
+#       运行时由容器环境变量解析；若目标环境没有该变量，发布预检会报 B0620。
+# =========================================================================
+version: 1
+
+metadata:
+  # 服务编码，必须与 k8s/k8s_config_params 的 CM_APP_CODE 一致
+  app-name: ci-template-java
+  # 部署侧，必须与 CM_SIDE 一致
+  side: cloud
+  # 文件级默认目标资产类型
+  target-type: nacos-config
+  author: hiram
+  date: 2026-08-17
+  description: 新增 Redis 连接配置
+  # 关联工单，可选
+  ticket: ""
+  source-repo: persagy-ci/ci-template-java
+  source-branch: qa
+
+changes:
+  # target = 目标资产文件名（对应 Nacos DataId 的那份配置资产）
+  # path   = PathExpression，点号分隔的配置项路径
+  - action: add
+    target: ci-template-java.yml
+    path: spring.data.redis.host
+    value: "${REDIS_HOST}"
+    comment: Redis 主机地址
+    change-status: 1
+
+  - action: add
+    target: ci-template-java.yml
+    path: spring.data.redis.port
+    value: 6379
+    comment: Redis 端口
+    change-status: 1
+
+  - action: add
+    target: ci-template-java.yml
+    path: spring.data.redis.password
+    value: "${REDIS_PASSWORD}"
+    comment: Redis 密码，由 CI 以 sec=1 上报
+    change-status: 1
+
+  - action: add
+    target: ci-template-java.yml
+    path: spring.data.redis.database
+    value: 0
+    comment: Redis 库序号
+    change-status: 1

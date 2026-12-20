@@ -94,8 +94,8 @@
 
 检查清单：
 
-- 搜索 `paas.mqtt`、`MqttCounter`、`starter-mqtt` 和 `ConditionalOnMqttEnabled`。
-- 确认 starter-mqtt 是否绑定当前配置键名。
+- 搜索 `paas.mqtt`、`MqttCounter`、`ys-mqtt-starter` 和 `ConditionalOnMqttEnabled`。
+- 确认 ys-mqtt-starter 是否绑定当前配置键名。
 - 压测或现场观察消费队列，避免盲目调大线程导致下游缓存、Redis、SSE 或历史兼容推送压力放大。
 - 修改 `handler=drop` 时要评估断联重连风险。
 - 多实例部署时保留 `client-id-random` 或提供明确的 clientId 隔离方案。
@@ -104,7 +104,7 @@
 
 | 问题 | 排查顺序 |
 | --- | --- |
-| 没有收到消息 | broker 配置、`receive-topics`、`paas.mqtt.enabled`、starter-mqtt、`mqtt_receivedTopic`。 |
+| 没有收到消息 | broker 配置、`receive-topics`、`paas.mqtt.enabled`、ys-mqtt-starter、`mqtt_receivedTopic`。 |
 | 收到但未进入业务 | topic 分支、payload 解析、空值保护、`dataValue` 是否为 `~`。 |
 | 点位未落缓存 | `MqttServiceImpl`、`PushIOTEventListener`、信息点配置、`IotDataCacheService#insert`。 |
 | 前端未刷新 | `ComputeIotDataHandler#sseStrategy`、SSE 订阅参数、SSE 策略；历史兼容场景再检查 `WsMessageServiceImpl`。 |

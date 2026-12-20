@@ -29,7 +29,7 @@ local/meos-control-compute-edge/src/main/java/com/persagy/apccontrol/controller/
 
 | 现象 | 优先排查 |
 | --- | --- |
-| broker 收不到或 topic 不分流 | `paas.mqtt`、starter-mqtt、`MqttReceiveServiceImpl`。 |
+| broker 收不到或 topic 不分流 | `paas.mqtt`、ys-mqtt-starter、`MqttReceiveServiceImpl`。 |
 | 模拟发数正常但真实 MQTT 异常 | topic、payload、`mqtt_receivedTopic`、反馈值/控制值识别。 |
 | 模拟和真实都异常 | `MqttServiceImpl`、`PushIOTEventListener`、`ComputeIotDataHandler`、缓存或推送链路。 |
 
@@ -83,8 +83,8 @@ Excel 模拟发数同样不经过 topic 分流，使用时需要在 Excel 中准
 
 排查消费堆积时，建议同时查看：
 
-- `paas.mqtt.comsumer.consumer-buffer-queue-size`
-- `paas.mqtt.comsumer.consumer-thread.*`
+- `paas.mqtt.disruptor.ring-buffer-size`（框架默认，须为 2 的幂）
+- `paas.mqtt.consumer.consumer-thread.*`（含 `handler: DROP` 拒绝策略）
 - `/mqtt/sse/executorQueueSize`
 - `DailyStringCounter` 中接收数、反馈值数、控制值数、SSE 发送数和历史 WebSocket 失败数
 - 业务日志中的解析错误、无效值丢弃、推送失败

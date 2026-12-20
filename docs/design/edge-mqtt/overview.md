@@ -4,7 +4,7 @@
 
 ## 模块职责
 
-- 启用 `starter-mqtt` 并读取 `paas.mqtt` 配置，建立边缘端 MQTT 接收能力。
+- 启用 `ys-mqtt-starter` 并读取 `paas.mqtt` 配置，建立边缘端 MQTT 接收能力。
 - 在系统初始化时向 DTP Twin 注册边缘计算服务需要订阅的对象类。
 - 接收单条或批量 MQTT 消息，并根据 `mqtt_receivedTopic` 分流。
 - 将 Twin 点位消息转换为 `FeedbackInfoMsgMqttVO`，区分反馈值和控制值。
@@ -28,7 +28,7 @@
 
 ```mermaid
 flowchart TD
-    A["边缘端 paas.mqtt 配置"] --> B["starter-mqtt"]
+    A["边缘端 paas.mqtt 配置"] --> B["ys-mqtt-starter"]
     B --> C["MqttReceiveServiceImpl"]
     D["MqttSubscribeInitServiceImpl"] --> E["DtpTwinClient.addComputeSubscribe"]
     C --> F{"mqtt_receivedTopic"}

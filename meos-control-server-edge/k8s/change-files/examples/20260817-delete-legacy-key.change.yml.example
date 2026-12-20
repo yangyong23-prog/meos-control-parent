@@ -1,0 +1,47 @@
+# =========================================================================
+# 【变更单示例 3／3】删除废弃配置项（action: delete）+ 待确认项演示
+#
+# 启用方式：
+#   cp examples/20260817-delete-legacy-key.change.yml.example \
+#      ../20260817-delete-legacy-key.change.yml
+#
+# 场景：下线一批废弃配置；同时演示 change-status: 2（待确认）的阻断效果。
+#
+# ⚠️ delete 的前提是 key 存在，否则报 A0609。
+# ⚠️ 最后一项 change-status: 2 表示「待人工确认」，只要单里存在这类项，
+#    发布阶段就会被 A0605 阻断。真要执行时把它改成 1。
+#    这一项刻意留成 2，用来验证阻断逻辑；不想触发阻断就删掉该项。
+# =========================================================================
+version: 1
+
+metadata:
+  app-name: ci-template-java
+  side: cloud
+  target-type: nacos-config
+  author: hiram
+  date: 2026-08-17
+  description: 清理废弃配置项
+  ticket: ""
+  source-repo: persagy-ci/ci-template-java
+  source-branch: qa
+
+changes:
+  # delete 只需 path，不需要 value
+  - action: delete
+    target: ci-template-java.yml
+    path: spring.redis.host
+    comment: 迁移到 spring.data.redis.host（Spring Boot 3+ 新路径）后废弃
+    change-status: 1
+
+  - action: delete
+    target: ci-template-java.yml
+    path: spring.redis.port
+    comment: 同上
+    change-status: 1
+
+  # ── 待确认项演示：存在此项时发布会被 A0605 阻断 ──────────────────────
+  - action: delete
+    target: ci-template-java.yml
+    path: legacy.feature.switch
+    comment: 影响面待确认，确认后把 change-status 改为 1
+    change-status: 2

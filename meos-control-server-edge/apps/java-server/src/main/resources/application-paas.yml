@@ -1,0 +1,129 @@
+# ------------------------- Paas Setting -------------------------
+# 业务 topic：公共配置不再统一提供，改由服务自己的 yml 定义一份，订阅列表与代码都引用这里
+# mqtt.url/username/password 仍来自公共配置
+mqtt:
+  topic:
+    meos-control:
+      name: twin/control_external
+    meos-compute:
+      name: twin/compute_external
+    event-change:
+      name: 'ee-event-change-${project.id}'
+    danger-event:
+      name: 'tree_status_change/${project.id}'
+    dtp-meos:
+      name: twin/business_external
+paas:
+  async:
+    enabled: false
+  database:
+    # 以下 key 由旧驼峰规范化为 kebab-case（新框架配置绑定规则）
+    tenant-database-prefix: ${persagy.db_name.meos_control}
+    multi-tenant-type: SCHEMA
+    tenant-location: HEAD
+    is-not-write: false
+    is-block-attack: false
+    is-seata: false
+    id-type: HU_TOOL
+    ignore-tables:
+      - websocket_config
+      - info_code_config
+      - common_config
+      - graph_icon
+      - graph_legend
+      - equipment_info_code_config
+      - equipment_info_code_group
+      - equipment_info_code_template_type
+      - object_info_code_config
+      - object_info_code_group
+      - object_info_code_template_type
+  json:
+    # 恢复旧框架默认行为（enableLargeNumberTypeStr=true）：Long/long/BigInteger/BigDecimal 统一序列化为字符串，
+    # 防前端 JS 精度丢失；Redis 缓存与 HTTP 响应共用同一 ObjectMapper，两侧一并恢复（新框架默认 SMART 仅超 2^53 才转字符串）
+    large-number-serialize-mode: STRING
+  # Flyway（边缘端：一个公共库 + 一个集团库，与云端结构一致，由 ys-flyway-starter 接管）
+  flyway:
+    # 默认开启，部署即执行迁移；本地开发不需要迁移时在本地配置覆盖为 false
+    enabled: true
+    # 主迁移默认 schema：公共库（db/migration/mysql 下的公共脚本在此执行）
+    default-schema: ${persagy.db_name.meos_control}
+    # SQL 占位符：脚本中的 ${db_name} 替换为含环境后缀的主库名，避免脚本写死 meos_control 在带后缀环境建错库/写错库
+    placeholders:
+      db_name: ${persagy.db_name.meos_control}
+    # 沿用旧历史表名，避免升级后被识别为新库重新 baseline
+    table: flyway_schema_history
+    baseline-version: "1"
+    baseline-on-migrate: true
+    multi-tenant:
+      enabled: true
+      mode: SCHEMA
+      # 边缘端只有一个集团，直接用公共配置的 project.groupcode 作为租户清单（无需 Nacos 额外配置 tenants）
+      tenant-source: PROPERTY
+      tenants:
+        - ${project.groupcode}
+      # 集团库脚本按文档 §2.3 的约定目录自动加载：db/migration/tenant/{dialect}（即 tenant/mysql）
+  # 提供一份默认配置
+  mqtt:
+    enabled: true
+    url: ${mqtt.url}
+    username: ${mqtt.username}
+    password: ${mqtt.password}
+    auth-type: USERNAME
+    # 规范化为 kebab-case（旧写法 cleanSession 仅靠松散绑定兼容，不是规范 key）
+    clean-session: true
+    ca-crt: classpath:/certs/ca.crt
+    client-key-pass: paas-client
+    client-key: classpath:/certs/client.key
+    client-crt: classpath:/certs/client.crt
+    # 引用上面 mqtt.topic.* 的定义，改 topic 名只改一处
+    receive-topics:
+      - qos: 1
+        name: ${mqtt.topic.meos-control.name}
+      - qos: 1
+        name: ${mqtt.topic.meos-compute.name}
+      - qos: 1
+        name: ${mqtt.topic.event-change.name}
+      - qos: 1
+        name: ${mqtt.topic.danger-event.name}
+      - qos: 1
+        name: ${mqtt.topic.dtp-meos.name}
+    keep-alive: 150
+    completion-timeout: 30000
+    client: ${spring.application.name}_client
+    client-id-random: true
+    # 旧 comsumer 拼写错误已修正为 consumer（新框架按正确拼写绑定）
+    consumer:
+      consumer-thread:
+        core-pool-size: 5       #初始池大小
+        maximum-pool-size: 50   #最大池大小（允许同时执行的最大线程数）
+        capacity: 1024          #默认的等待队列容
+        # 队列满时的拒绝策略。旧配置写在 consumer.handler 下，但旧 starter 的消费者属性
+        # 没有该字段，实际从未生效；新 starter 该键位于 consumer-thread 下，此处按原注释
+        # 意图（drop 丢弃）落到正确位置，即本次升级后开始生效
+        handler: DROP
+    # 批量消费参数。旧配置写在 consumer.consumer-batch-size 下同样没有对应字段，
+    # 新框架归属于 disruptor 配置组
+    disruptor:
+      # 消费线程一次批处理的数据量（原 consumer.consumer-batch-size: 50）
+      consumer-batch-size: 50
+      # 原 consumer.consumer-buffer-queue-size: 102400 在新框架无对应键：缓冲队列即
+      # ring-buffer-size，而 Disruptor 要求该值必须为 2 的幂（102400 不满足，直接配置会
+      # 启动失败），故此处不覆盖，沿用 starter 默认值
+
+# ------------------------- Feign Setting -------------------------
+# Boot 4 / Spring Cloud 2025：feign.* 前缀迁移到 spring.cloud.openfeign.*
+spring:
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            # 旧公共配置 feign.client.config.default.connectTimeout=100000 / loggerLevel=BASIC，
+            # 新公共配置只留了 compression 段；超时和日志级别保持旧值
+            connect-timeout: 100000
+            read-timeout: 300000
+            logger-level: BASIC
+      # Spring Cloud OpenFeign 5 已移除 OkHttp 客户端支持，也没有 httpclient.enabled 开关：
+      # 旧配置（httpclient.enabled=false + okhttp.enabled=true）在新版本下均不生效。
+      # classpath 存在 httpclient5 时默认使用 Apache HttpClient 5（hc5.enabled 默认 true）；
+      # 需要 JDK Http2 客户端时可改用 http2client.enabled=true

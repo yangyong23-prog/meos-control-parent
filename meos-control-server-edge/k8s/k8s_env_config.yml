@@ -1,0 +1,151 @@
+# =========================================================================
+# 【本仓库唯一 CI 配置文件】k8s/k8s_env_config.yml —— 瘦身形态
+#
+# 本仓库 k8s/ 只保留两样东西：
+#   1. 本文件：项目自主值（当前仅 VERSION_TAG 放开）+ 全部可覆盖参数目录
+#      （注释形态，默认走中央基线/语言约定兜底）
+#   2. k8s/change-files/：Nacos 配置变更单（业务内容，与基线无关）
+# 其余文件（env/<env>.yml、k8s_env_config_defaults.yml、k8s_config_params、
+# ci-infra 脚本/Dockerfile）已删除，每次构建由「拉取基线并加载参数」步骤从中央
+# ci-template-infra 仓库基线自动补齐（仓库已有文件优先、永不覆盖），自动跟随最新基线。
+#
+# ── 放开 vs 注释 的区别 ──────────────────────────────────────────────
+# 本文件在 load_params.sh 中【最先加载】，其后的 defaults / config_params
+# 全部是 ${VAR:-默认} 兜底语义（先到先得，不会盖回来）：
+#   放开（取消注释）= 本仓库锁定该值，压过基线默认值，构建立即生效
+#   保持注释        = 本仓库不表态，取基线 env/<env>.yml 或 defaults /
+#                     config_params 里的默认值（写在各行行尾【默认…】）
+# ⚠️ 唯一例外：文末【环境坐标】区的 4 个变量在本文件放开也【无效】，
+#    原因与替代做法见该区说明。
+#
+# ── 语法约束 ────────────────────────────────────────────────────────
+# 本文件被 shell `set -a; source` 执行，只能写 KEY=value：
+# 等号两边不能有空格；值含空格/特殊字符要加引号；不支持 YAML 缩进结构。
+# =========================================================================
+
+
+# =========================================================================
+# 一、项目身份（按需放开；注释时走兜底）
+# =========================================================================
+
+# 应用标识：镜像名 + 配置中心台账 appCode + 容器内 spring.application.name，
+# 三处共用，必须与配置中心台账已登记的 appCode 一致。
+# 留空会用仓库名兜底（本仓库恰好同名），显式写死最稳妥，禁止假值兜底。
+IMAGE_NAME=meos-control-server-edge
+
+# 额外服务登记清单（逗号分隔）：本次构建的同一镜像（同 imageRef）再给这些
+# appCode 各登记一行配置中心镜像行，实现 N 个服务共用一份物理镜像
+# （Harbor 内容寻址去重，零额外存储；无需推第二个仓库名）。
+# 前置：每个额外 appCode 必须先在配置中心登记服务台账且启用，否则
+# report-image 阶段 fail-fast 中断构建；台账/登记只到镜像行为止，
+# 额外服务的发布仍需在配置中心单独操作。留空=只登记本服务【默认空】。例：
+#   CM_EXTRA_APP_CODES=svc-b,svc-c
+
+# Maven 模块路径：pom.xml 所在目录（相对仓库根）。
+# 留空走语言约定目录 apps/java-server（兜在基线 infra/build_java.sh 的
+# run_maven，与 Web 的 WEB_MODULE_PATH 兜在 resolve_web_dirs 同构）；
+# 本仓库目录与约定一致，无需配置。目录不同时取消注释显式指定，例：
+#   pom.xml 就在仓库根             → MAVEN_MODULE_PATH=.
+#   多层子模块 apps/java-server/svc → MAVEN_MODULE_PATH=apps/java-server/svc
+MAVEN_MODULE_PATH=apps/java-server
+
+# 版本号：参与镜像 tag 拼接 {VERSION_TAG}-{sha8}-{timestamp}【基线默认 0.1.0】
+VERSION_TAG=7.261102.0
+
+
+# =========================================================================
+# 二、镜像仓库（保持注释，走基线兜底）
+# =========================================================================
+
+# 全司统一值，由基线 k8s/k8s_config_params 文末兜底段统一提供（该文件业务
+# 仓库从不自带、每次构建必从基线补齐，${VAR:-} 语义不覆盖显式配置）。
+# 全司改值改基线一处生效，本仓库无需同步。
+# （2026-09-08 修复时曾短暂要求放开：当时兜底只在基线 k8s_env_config.yml
+#  里、对自带本文件的仓库不生效；同日兜底上收 k8s_config_params 后恢复
+#  可注释，本仓库与 ci-template-web 口径一致。）
+# HARBOR_ADDR=harbor.meos.center
+# HARBOR_PROJECT=public
+
+# 构建前清掉 CI 本地 Maven 仓库里 com.persagy 的旧缓存包：本模块依赖 ys-parent、
+# ys-*-starter 与 meos-control-common（同版本号迭代），不清缓存会吃到上一版包，
+# 导致镜像与本次源码不一致。
+MAVEN_PURGE_GROUPIDS=com.persagy
+
+
+# =========================================================================
+# 三、配置中心总开关（按需放开）
+# =========================================================================
+
+# 设为 false：跳过全部配置中心交互（校验/登记镜像/变更单/发布），
+# 只打包推镜像。联调打镜像、配置中心故障时最常用。【默认 true】
+# CM_ENABLED=false
+
+
+# =========================================================================
+# 四、发布行为（按需放开；注释时走 config_params 的默认值）
+# =========================================================================
+
+# CM_PUBLISH_MODE=staged                  # dispatch=一键推进；staged=分阶段推进，
+#                                         # 联调期定位发布卡在哪一段用【默认 dispatch】
+# CM_PUBLISH_REASON="手工触发说明"         # 发布单备注【默认空】
+# CM_SKIP_PRECHECK=true                   # 跳过服务端预检（仅应急）【默认 false】
+# CM_CONFIRM_ONLINE=true                  # C-2 步骤发布单线上确认【默认 false，交给 Argo CD/人工】
+# CM_CONFIRM_SOURCE=ci                    # 确认来源标记【默认 ci】
+
+
+# =========================================================================
+# 五、网络与健壮性（按需放开；服务端慢/证书问题时临时放宽）
+# =========================================================================
+
+# CM_HTTP_TIMEOUT=120                     # 单请求超时秒数【默认 60】
+# CM_HTTP_RETRIES=3                       # 幂等接口重试次数【默认 2】
+# CM_DISPATCH_RETRIES=8                   # dispatch 推进对 5xx 的重试次数【默认 5】
+# CM_POLL_INTERVAL=10                     # 发布单轮询间隔秒【默认 5】
+# CM_POLL_TIMEOUT=900                     # 发布单轮询总超时秒【默认 600】
+# CM_TLS_INSECURE=true                    # 跳过 TLS 校验，仅限内网联调【默认 false】
+# CM_CA_BUNDLE=/path/to/ca.pem            # 自定义 CA 证书【默认空】
+# CM_API_PREFIX=/api/cm                   # 接口路径前缀【默认 /api/cm】
+
+
+# =========================================================================
+# 六、变更单与上报（按需放开）
+# =========================================================================
+
+# CM_CHANGE_DIR=k8s/change-files          # 变更单扫描目录【默认 k8s/change-files】
+# CM_ENV_VAR_KEYS=DB_HOST,REDIS_HOST      # 环境变量上报白名单，逗号分隔。
+#                                         # 默认空=不上报；服务端预检报 B0620
+#                                         # 缺值时把缺的 key 填进来【默认空】
+
+# 台账坐标微调（一般不动；appCode 默认取 IMAGE_NAME）
+# CM_APP_CODE=ci-template-java            # 【默认 =IMAGE_NAME】
+CM_SIDE=edge                           # cloud=云侧 / edge=边侧【默认 cloud】
+# CM_ENV_PROFILE=qa                       # 【默认 =DEPLOY_ENV】
+# CM_ENV_MODE=saas                        # 【默认 saas】
+# CM_ENV_GROUP_CODE=                      # 【默认空】
+# CM_ENV_PROJECT_ID=                      # 【默认空】
+
+
+# =========================================================================
+# 七、环境坐标（⚠️ 在本文件放开【无效】，仅作备忘）
+# =========================================================================
+# 这 4 个变量由基线 k8s/env/<DEPLOY_ENV>.yml 维护（构建时自动补齐并在本文件
+# 【之后】以普通赋值加载），在这里放开也会被基线环境文件盖掉。
+#
+# 环境选择机制（env/ 目录删除后依然成立）：
+#   分支 → DEPLOY_ENV 映射：main→prod  develop/dev→dev  qa/qa_test→qa
+#   → 加载基线 k8s/env/<DEPLOY_ENV>.yml，当前基线取值：
+#   dev : CM_API_BASE=https://dev.meos.plus/ps-config-server
+#         CM_ENV_ID=00000000000000000000000000000001  CM_OVERRIDE_CONFLICT=true
+#   qa  : CM_API_BASE=https://qa.meos.plus/ps-config-server
+#         CM_ENV_ID=01M073XZBR2AC8TPP257FPCBAP        CM_OVERRIDE_CONFLICT=true
+#   prod: CM_API_BASE=https://meos.plus/ps-config-server
+#         CM_OVERRIDE_CONFLICT=false
+#
+# 确需覆盖它们时，二选一：
+#   a) 临时覆盖：新建 k8s/env/local.yml（加载顺序在环境文件之后、优先级最高，
+#      基线永不同步该文件；对所有环境生效，用完删除），例如：
+#        CM_API_BASE=https://qa.meos.plus/ps-config-server
+#        CM_ENV_ID=01M073XZBR2AC8TPP257FPCBAP
+#      提交进仓库对 CI 生效；不提交只对本机 source 生效。
+#   b) 长期定制某个环境：重建本仓库的 k8s/env/<env>.yml（整文件优先于基线，
+#      注意要把该环境需要的键写全，基线那份不会再补进来）。

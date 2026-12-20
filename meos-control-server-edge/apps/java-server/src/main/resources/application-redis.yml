@@ -1,0 +1,16 @@
+# ------------------------- Redis Setting -------------------------
+spring:
+  data:
+    redis:
+      host: ${redis.host:127.0.0.1}
+      port: ${redis.port:6379}
+      username: ${redis.username:}
+      password: ${redis.password:}
+      timeout: ${redis.timeout:60s}
+      connect-timeout: ${redis.connect-timeout:3s}
+      database: ${redis.database.meos-ai-control:10}
+      lettuce:
+        pool:
+          min-idle: ${redis.pool.min-idle:5}
+          max-active: ${redis.pool.max-active:30}
+          max-wait: ${redis.pool.max-wait:1m}

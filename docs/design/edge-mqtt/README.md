@@ -9,7 +9,7 @@ SaaS 不配置、不订阅、不消费 MQTT。`local/meos-control-common-edge` �
 | 文档 | 内容 |
 | --- | --- |
 | [模块总览](./overview.md) | 模块职责、边界、核心代码入口和总体链路。 |
-| [配置与订阅初始化](./configuration-and-subscription.md) | `starter-mqtt`、`paas.mqtt` 配置、订阅 topic 和 Twin 订阅初始化流程。 |
+| [配置与订阅初始化](./configuration-and-subscription.md) | `ys-mqtt-starter`、`paas.mqtt` 配置、订阅 topic 和 Twin 订阅初始化流程。 |
 | [接收与分流](./receive-and-routing.md) | `MqttReceiveServiceImpl` 的单条/批量接收、上下文设置、topic 分流和入参校验。 |
 | [Twin 点位消费](./twin-iot-consumption.md) | `FeedbackInfoMsgMqttVO`、反馈值/控制值识别、消费入口和 IOT 事件监听。 |
 | [IOT 缓存与推送](./iot-cache-and-push.md) | 信息点二次计算、缓存写入、SSE 推送、历史 WebSocket 兼容边界、运行状态跟踪和运行日志衔接。 |

@@ -1,0 +1,47 @@
+# =========================================================================
+# 【变更单示例 2／3】修改已有配置项（action: update）
+#
+# 启用方式：
+#   cp examples/20260817-update-datasource.change.yml.example \
+#      ../20260817-update-datasource.change.yml
+#
+# 场景：数据库实例迁移，改数据源连接串与日志级别。
+#
+# ⚠️ update 的前提是 path 对应的 key 已存在，否则报 A0609（改用 action: add）。
+# ⚠️ 已成功执行过的变更单不要回来改内容——会撞 A0619。
+#    要再改一次配置，请新建一个带新日期的文件。
+# =========================================================================
+version: 1
+
+metadata:
+  app-name: ci-template-java
+  side: cloud
+  target-type: nacos-config
+  author: hiram
+  date: 2026-08-17
+  description: 数据源迁移至新实例，日志级别降到 WARN
+  ticket: ""
+  source-repo: persagy-ci/ci-template-java
+  source-branch: qa
+
+changes:
+  - action: update
+    target: ci-template-java.yml
+    path: spring.datasource.url
+    value: "jdbc:mysql://${DB_HOST}:${DB_PORT}/ci_template_server_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai"
+    comment: 数据源连接串，主机与端口走运行时环境变量
+    change-status: 1
+
+  - action: update
+    target: ci-template-java.yml
+    path: spring.datasource.username
+    value: "${DB_USERNAME}"
+    comment: 数据库账号
+    change-status: 1
+
+  - action: update
+    target: ci-template-java.yml
+    path: logging.level.root
+    value: WARN
+    comment: 根日志级别从 INFO 降到 WARN，减少日志量
+    change-status: 1

@@ -1,0 +1,9 @@
+# ------------------------- Spring Setting -------------------------
+spring:
+  # 仅 local profile 生效：本地启动配置全部放 Nacos 的 meos-control-server-edge-local.yml
+  # （中间件地址覆盖、本地关闭开关、Druid 监控、日志级别），仓库里只留导入入口。
+  # 正常部署不带 local profile，不会加载此文件，故不影响线上。
+  config:
+    import:
+      # 与云端统一为 NACOS_GROUP，默认值与 application.yml 的 import 保持一致。
+      - optional:nacos:${spring.application.name}-local.yml?group=${NACOS_GROUP:X}&refreshEnabled=true

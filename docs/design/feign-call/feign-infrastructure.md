@@ -7,13 +7,13 @@ SaaS 启动类 `ApcControlServerApplication` 通过 `@EnableFeignClients` 扫描
 | 包 | 说明 |
 | --- | --- |
 | `com.persagy.apccontrol.basic.outside.feign.client` | 公共 Feign 客户端。 |
-| `com.persagy.apccontrol.common.outside` | SaaS 侧 Feign 适配实现和少量服务接口。 |
+| `com.persagy.apccontrol.outside` | SaaS 侧 Feign 适配实现和少量服务接口。 |
 
 边缘启动类 `ApcControlServerEdgeApplication` 额外扫描：
 
 | 包 | 说明 |
 | --- | --- |
-| `com.persagy.apccontrol.common.outside.feign` | 边缘专属 Feign 客户端，例如 `DtpTwinClient`、`PaasDatatransferClient`、`AlgorithmFeignClient`、`RcSaasClient`。 |
+| `com.persagy.apccontrol.outside.feign` | 边缘专属 Feign 客户端，例如 `DtpTwinClient`、`PaasDatatransferClient`、`AlgorithmFeignClient`、`RcSaasClient`。 |
 
 两个启动类都排除了平台默认的 `OpenFeignAutoConfiguration`，使用项目内 `FeignConfiguration` 统一注册解码器、请求拦截器和格式转换器。
 

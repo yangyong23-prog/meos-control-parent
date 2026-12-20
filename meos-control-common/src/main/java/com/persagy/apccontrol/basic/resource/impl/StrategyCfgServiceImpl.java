@@ -1,0 +1,26 @@
+package com.persagy.apccontrol.basic.resource.impl;
+
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.persagy.apccontrol.basic.mapper.StrategyCfgMapper;
+import com.persagy.apccontrol.basic.model.entity.strategy.StrategyCfg;
+import com.persagy.apccontrol.basic.resource.StrategyCfgService;
+import com.persagy.apccontrol.basic.resource.param.strategy.StrategyCfgQueryDaoParam;
+import org.jspecify.annotations.NonNull;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+/**
+ * 策略配置表服务实现
+ *
+ * @author JiYinchuan
+ * @since v5.6.0
+ */
+@Service
+public class StrategyCfgServiceImpl extends ServiceImpl<StrategyCfgMapper, StrategyCfg> implements StrategyCfgService {
+
+    @Override
+    public List<StrategyCfg> list(@NonNull StrategyCfgQueryDaoParam param) {
+        return getBaseMapper().list(param);
+    }
+}

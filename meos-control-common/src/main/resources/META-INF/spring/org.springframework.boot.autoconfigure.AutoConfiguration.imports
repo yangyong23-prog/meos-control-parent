@@ -1,0 +1,2 @@
+com.persagy.validate.utility.framework.AutoConfiguration
+com.persagy.apccontrol.basic.config.dao.MapperIdentifierGeneratorAutoConfiguration

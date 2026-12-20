@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- defaults.xml 的 %trace 依赖这两个注册；业务扩展覆盖了框架入口，需显式保留。 -->
+    <contextListener class="com.persagy.framework.log.trace.logback.TraceMdcContextListener"/>
+    <conversionRule conversionWord="trace" class="com.persagy.framework.log.trace.logback.TracePatternConverter"/>
+    <include resource="defaults.xml"/>
+
+    <!-- 公共配置给的是 logback.max-history-days / logback.total-size，而 defaults.xml 认的是 max-history / total-size-cap；
+         这里按公共配置的键名重新取值覆盖同名变量，公共配置不用改也能生效（后定义覆盖 defaults.xml 里的同名变量） -->
+    <springProperty scope="context" name="LOG_MAX_HISTORY" source="logback.max-history-days" defaultValue="60"/>
+    <springProperty scope="context" name="LOG_TOTAL_SIZE_CAP" source="logback.total-size" defaultValue="20GB"/>
+
+    <!-- 复用框架标准日志，控制日志在下方单独输出。 -->
+    <root level="${LOG_LEVEL_ROOT}">
+        <appender-ref ref="ASYNC_ROOT_APPENDER"/>
+        <appender-ref ref="ASYNC_CONSOLE_APPENDER"/>
+        <appender-ref ref="ASYNC_EXCEPTION_APPENDER"/>
+    </root>
+    <logger name="com.persagy.framework.log.event.RequestLogListener" level="${LOG_LEVEL_ROOT}" additivity="true">
+        <appender-ref ref="ASYNC_REQUEST_APPENDER"/>
+    </logger>
+    <logger name="com.persagy.framework.log.util.OperationLogHelper" level="${LOG_LEVEL_ROOT}" additivity="true">
+        <appender-ref ref="ASYNC_POINT_LOG_APPENDER"/>
+    </logger>
+
+    <logger name="com.alibaba.nacos.client" level="${LOG_LEVEL_NACOS}" additivity="false">
+        <appender-ref ref="ASYNC_THIRD_PARTY_APPENDER"/>
+    </logger>
+
+    <logger name="com.alibaba.nacos.client.config" level="${LOG_LEVEL_NACOS}" additivity="false">
+        <appender-ref ref="ASYNC_THIRD_PARTY_APPENDER"/>
+    </logger>
+
+    <logger name="com.alibaba.nacos.client.naming" level="${LOG_LEVEL_NACOS}" additivity="false">
+        <appender-ref ref="ASYNC_THIRD_PARTY_APPENDER"/>
+    </logger>
+
+
+    <!-- ============================== 控制日志 ================================= -->
+    <appender name="CONTROL_LOG_APPENDER" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_DIR}/control-log/log.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <!-- 每天一归档 -->
+            <fileNamePattern>${LOG_DIR}/control-log/log-%d{yyyy-MM-dd}-%i.log.gz
+            </fileNamePattern>
+            <!--单文件最大限制-->
+            <maxFileSize>${LOG_MAX_FILE_SIZE}</maxFileSize>
+            <!--保留时间,单位:天-->
+            <maxHistory>${LOG_MAX_HISTORY}</maxHistory>
+            <!-- 日志总大小 -->
+            <totalSizeCap>${LOG_TOTAL_SIZE_CAP}</totalSizeCap>
+            <cleanHistoryOnStart>true</cleanHistoryOnStart>
+        </rollingPolicy>
+        <!-- 日志的格式化 -->
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>${PATTERN_FILE}</pattern>
+        </encoder>
+    </appender>
+    <appender name="ASYNC_CONTROL_LOG_APPENDER" class="ch.qos.logback.classic.AsyncAppender">
+        <discardingThreshold>0</discardingThreshold>
+        <queueSize>256</queueSize>
+        <appender-ref ref="CONTROL_LOG_APPENDER"/>
+    </appender>
+    <logger name="com.persagy.apccontrol.basic.utils.ControlLogUtil" level="${LOG_LEVEL_ROOT}" additivity="false">
+        <appender-ref ref="ASYNC_CONTROL_LOG_APPENDER" />
+    </logger>
+
+</configuration>

@@ -1,0 +1,36 @@
+# Git 相关
+.git
+.gitea
+.gitattributes
+.gitignore
+
+# Maven 构建产物（Dockerfile 只需 target/*.jar，其余排除减小构建上下文）
+target/classes
+target/generated-sources
+target/generated-test-sources
+target/maven-status
+target/surefire-reports
+target/test-classes
+
+# CI/CD 临时目录与脚本（Dockerfile 只需 target/*.jar，构建上下文无需这些）
+config-folder/
+dagger
+ci-infra/
+k8s/
+pw/
+__pycache__/
+
+# IDE 配置
+.idea
+*.iml
+*.iws
+*.ipr
+.vscode
+
+# 文档
+*.md
+HELP.md
+
+# 操作系统杂项
+.DS_Store
+Thumbs.db

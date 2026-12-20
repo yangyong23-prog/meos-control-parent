@@ -1,0 +1,11 @@
+package com.persagy.apccontrol.logtrace.persistence;
+
+import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+
+import com.persagy.apccontrol.logtrace.mapper.LogNodeRelationMapper;
+import com.persagy.apccontrol.logtrace.po.LogNodeRelationPo;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public class LogNodeRelationRepositoryImpl extends ServiceImpl<LogNodeRelationMapper, LogNodeRelationPo> implements LogNodeRelationRepository {
+}

@@ -1,0 +1,88 @@
+# =============================================================================
+# 【引导壳 workflow】全部构建逻辑集中在中央仓库 ci-template-infra 维护
+#
+#   - 每个步骤只调用中央编排脚本的一个阶段：
+#       bash .ci-infra/infra/build_java.sh <阶段>
+#     步骤名与阶段一一对应，Gitea UI 可按步骤直接定位失败点
+#   - 改构建/发布逻辑请改 ci-template-infra:infra/build_java.sh，
+#     一处生效，所有业务仓库下次构建自动跟随（本文件无需逐仓同步）
+#   - 本文件仅在调整触发分支 / Secrets 接线 / 步骤编排时才需要改动
+#   - 步骤间为独立 shell：参数由各步重新加载（幂等），
+#     镜像 Tag 等产物经 /tmp/cm_*.txt 接力（cm_pipeline 双通道读取）
+#
+# ⚠️ 说明：Gitea 1.22 不支持跨仓 workflow_call（实测 user does not exist），
+#    因此用"引导壳 + 中央脚本"实现同等集中维护效果。
+# =============================================================================
+name: 构建推送Harbor镜像并由配置中心生成部署配置
+
+on:
+  push:
+    branches: ["dev*", "!develop*", "qa*"]
+  workflow_dispatch:
+
+jobs:
+  build_docker:
+    runs-on: self-hosted
+    env:
+      CM_API_KEY: ${{ secrets.CM_API_KEY }}
+      HARBOR_USER: ${{ secrets.HARBOR_USER }}
+      HARBOR_PWD: ${{ secrets.HARBOR_PWD }}
+      DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
+      DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
+    steps:
+      - name: 检出源码
+        env:
+          GIT_PAT: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          unset AUTHORIZATION HTTP_AUTHORIZATION FORGEJO_TOKEN GITHUB_TOKEN
+          # Runner 复用 /tmp：先清上一次运行的跨阶段传值与通知去重标记，
+          # 再把本步骤名落盘：中央脚本还没开始跑，失败了只能靠这行定位
+          rm -f /tmp/cm_*.txt
+          echo "检出源码" > /tmp/cm_stage.txt
+          git clone https://${GITHUB_REPOSITORY_OWNER}:"${GIT_PAT}"@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY}.git .
+          CHECKOUT_REF="${GITEA_SHA:-${GITHUB_SHA:-${GITEA_REF_NAME:-${GITHUB_REF_NAME}}}}"
+          if [ -z "${CHECKOUT_REF}" ]; then
+            echo "❌ 无法确定检出目标（GITEA_SHA/GITHUB_SHA/REF_NAME 均为空）"
+            exit 1
+          fi
+          git checkout "${CHECKOUT_REF}"
+
+      - name: 拉取基线并加载参数
+        env:
+          GITEA_TOKEN: ${{ secrets.CONFIG_REPO_TOKEN }}
+        run: |
+          unset AUTHORIZATION HTTP_AUTHORIZATION FORGEJO_TOKEN GITHUB_TOKEN
+          echo "拉取基线并加载参数" > /tmp/cm_stage.txt
+          rm -rf .ci-infra
+          if ! git clone --depth 1 https://ci-robot:"${GITEA_TOKEN}"@${GITHUB_SERVER_URL#https://}/${GITHUB_REPOSITORY_OWNER}/ci-template-infra.git .ci-infra; then
+            echo "❌ 基线仓库克隆失败：请确认 Secret CONFIG_REPO_TOKEN（ci-robot 的 PAT）已配置且有 ci-template-infra 读权限"
+            exit 1
+          fi
+          bash .ci-infra/infra/build_java.sh init
+
+      - name: Maven打包
+        run: bash .ci-infra/infra/build_java.sh maven
+
+      - name: 构建推送Harbor镜像
+        run: bash .ci-infra/infra/build_java.sh docker
+
+      - name: 登记镜像到配置中心
+        run: bash .ci-infra/infra/build_java.sh report-image
+
+      - name: 上报部署参数到配置中心
+        run: bash .ci-infra/infra/build_java.sh report-params
+
+      - name: 提交配置变更单
+        run: bash .ci-infra/infra/build_java.sh submit-changes
+
+      - name: 触发配置中心发布
+        run: bash .ci-infra/infra/build_java.sh publish
+
+      - name: 发布单线上确认
+        run: bash .ci-infra/infra/build_java.sh confirm
+
+      # 兜底：上面任一步失败时推送钉钉告警。失败阶段名由中央脚本从
+      # /tmp/cm_stage.txt 自行认出，阶段内已发过通知则自动去重
+      - name: 推送构建失败通知
+        if: failure()
+        run: bash .ci-infra/infra/build_java.sh notify-failure

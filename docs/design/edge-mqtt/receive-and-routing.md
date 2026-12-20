@@ -1,6 +1,6 @@
 # 接收与分流
 
-`MqttReceiveServiceImpl` 是边缘 MQTT 消息接收入口，实现 `com.persagy.framework.mqtt.service.MqttReceiveService`。starter-mqtt 收到消息后，通过单条或批量方法回调该服务。
+`MqttReceiveServiceImpl` 是边缘 MQTT 消息接收入口，实现 `com.persagy.framework.mqtt.service.MqttReceiveService`。ys-mqtt-starter 收到消息后，通过单条或批量方法回调该服务。
 
 ## 接收入口
 

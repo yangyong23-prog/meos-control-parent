@@ -1,6 +1,6 @@
 # 配置与订阅初始化
 
-边缘 MQTT 配置由 `local/meos-control-common-edge/src/main/resources/application-paas.yml` 提供默认值，实际部署参数通过外部配置注入。边缘计算服务 `meos-control-compute-edge` 引入 `starter-mqtt`，并在启动初始化阶段向 DTP Twin 注册需要订阅的对象类。
+边缘 MQTT 配置由 `local/meos-control-common-edge/src/main/resources/application-paas.yml` 提供默认值，实际部署参数通过外部配置注入。边缘计算服务 `meos-control-compute-edge` 引入 `ys-mqtt-starter`，并在启动初始化阶段向 DTP Twin 注册需要订阅的对象类。
 
 ## Maven 依赖
 
@@ -9,7 +9,7 @@
 ```xml
 <dependency>
     <groupId>com.persagy</groupId>
-    <artifactId>starter-mqtt</artifactId>
+    <artifactId>ys-mqtt-starter</artifactId>
 </dependency>
 ```
 
@@ -32,7 +32,7 @@
 | `completion-timeout` | 发送或订阅操作超时时间。 |
 | `client` | 客户端名称，当前为 `${spring.application.name}_client`。 |
 | `client-id-random` | 是否追加随机 clientId，避免多实例冲突。 |
-| `comsumer` | 消费批量、缓冲队列、拒绝策略和消费线程池配置。 |
+| `consumer` | 消费批量、缓冲队列、拒绝策略和消费线程池配置。 |
 
 当前默认订阅 topic：
 
@@ -46,18 +46,18 @@
 
 ## 消费线程池
 
-`paas.mqtt.comsumer` 控制 MQTT 消费缓冲和线程池：
+`paas.mqtt.consumer` 控制 MQTT 消费线程池；批量消费参数在 `paas.mqtt.disruptor` 下（ys-mqtt-starter 2026.10.3 起）：
 
 | 配置 | 当前值 | 说明 |
 | --- | --- | --- |
-| `consumer-batch-size` | `50` | 批量消费一次处理的数据量。 |
-| `consumer-buffer-queue-size` | `102400` | MQTT 消费缓冲队列长度。 |
-| `handler` | `drop` | 队列阻塞时丢弃，避免主线程执行导致断联重连风险。 |
-| `consumer-thread.core-pool-size` | `5` | 消费线程核心数。 |
-| `consumer-thread.maximum-pool-size` | `50` | 消费线程最大数。 |
-| `consumer-thread.capacity` | `1024` | 消费线程等待队列容量。 |
+| `disruptor.consumer-batch-size` | `50` | 批量消费一次处理的数据量。 |
+| `disruptor.ring-buffer-size` | 框架默认 | 消费缓冲队列长度（必须是 2 的幂；旧框架 `consumer-buffer-queue-size: 102400` 在新框架无对应字段，不能直接配）。 |
+| `consumer.consumer-thread.handler` | `DROP` | 队列满时的拒绝策略。**升级后才首次生效**（旧 starter 无此字段），需压测确认不丢消息。 |
+| `consumer.consumer-thread.core-pool-size` | `5` | 消费线程核心数。 |
+| `consumer.consumer-thread.maximum-pool-size` | `50` | 消费线程最大数。 |
+| `consumer.consumer-thread.capacity` | `1024` | 消费线程等待队列容量。 |
 
-`local/meos-control-server-edge/src/main/resources/bootstrap.yml` 中的 `server.thread.prefix: async-mqtt-` 是边缘服务线程命名前缀，不等同于 MQTT broker 配置。
+`local/meos-control-server-edge/src/main/resources/application.yml` 中的 `server.thread.prefix: async-mqtt-` 是边缘服务线程命名前缀，不等同于 MQTT broker 配置。
 
 ## 订阅初始化入口
 
@@ -103,4 +103,4 @@
 - 新增边缘接收 topic 时，先更新 `paas.mqtt.receive-topics`，再在 `MqttReceiveServiceImpl` 增加分流逻辑。
 - 新增需要 Twin 推送的对象类时，优先检查 `InfoCodeConfigService#getClassCodesForTwinSubscribe` 是否能产出对应 classCode。
 - 不要在 SaaS 配置文件中复制 `paas.mqtt` 作为接入配置。
-- `comsumer` 是当前配置键名，修改拼写会影响 starter 绑定，除非同步检查 starter-mqtt 的属性绑定。
+- `consumer` 是当前配置键名，修改拼写会影响 starter 绑定，除非同步检查 ys-mqtt-starter 的属性绑定。

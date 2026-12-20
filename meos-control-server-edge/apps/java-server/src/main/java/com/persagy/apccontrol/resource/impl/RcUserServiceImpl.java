@@ -1,0 +1,39 @@
+package com.persagy.apccontrol.resource.impl;
+
+import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
+import com.persagy.apccontrol.basic.model.base.CommonConst;
+import com.persagy.apccontrol.basic.outside.feign.service.MidPermissionClientService;
+import com.persagy.apccontrol.mapper.RcUserMapper;
+import com.persagy.apccontrol.model.entity.RcUser;
+import com.persagy.apccontrol.resource.RcUserService;
+import com.persagy.framework.database.service.SuperServiceImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+/**
+ * @author yuyao
+ * @description 针对表【rc_user(本地用户信息表)】的数据库操作Service实现
+ * @createDate 2023-03-15 20:30:22
+ */
+@Service
+public class RcUserServiceImpl extends SuperServiceImpl<RcUserMapper, RcUser>
+        implements RcUserService {
+
+    @Autowired
+    private MidPermissionClientService midPermissionClientService;
+
+    @Override
+    public RcUser queryUserByUserName(String projectId, String userName) {
+        LambdaQueryWrapper<RcUser> queryWrapper = new LambdaQueryWrapper<RcUser>();
+        queryWrapper.eq(RcUser::getProjectId, projectId);
+        queryWrapper.eq(RcUser::getUserName, userName);
+        queryWrapper.last(CommonConst.LIMIT_ONE);
+        return this.getOne(queryWrapper);
+    }
+
+
+}
+
+
+
+

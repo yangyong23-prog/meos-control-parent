@@ -1,0 +1,195 @@
+# ------------------------- Tomcat Setting -------------------------
+server:
+  port: 8080
+  # 旧公共配置有 server.tomcat.threads.max=400 / accept-count=200，新公共配置删除后会掉到
+  # Tomcat 默认 200/100；边缘盒子并发上传时排队变长，这里保持旧值
+  tomcat:
+    threads:
+      max: 400
+    accept-count: 200
+  # 服务线程池大小配置
+  thread:
+    prefix: async-mqtt-
+    core-pool-size: 10
+    maximum-pool-size: 20
+    keep-alive-time: 60
+
+# SSE 数据 推送的 线程池配置
+executor:
+  pool:
+    sse:
+      core-pool-size: 20
+      max-pool-size: 30
+      queue-capacity: 1000000
+      keep-alive-seconds: 300
+
+# ------------------------- 健康监测 -------------------------
+management:
+  health:
+    elasticsearch:
+      enabled: false
+    redis:
+      enabled: false
+
+# ------------------------- Spring Setting -------------------------
+spring:
+  application:
+    name: meos-control-server-edge
+  # Boot 4 不再加载 bootstrap.yml：Nacos 远端配置改为 spring.config.import 导入
+  # optional: 前缀保证配置中心不可用时可本地启动（本地开发兜底）
+  config:
+    import:
+      # 键名与云端统一为 NACOS_*：云边共用一套启动参数，部署脚本不必按端区分变量名。
+      # import 里的 group 占位符必须有默认值，否则未传环境变量时在解析阶段直接启动失败。
+      - optional:nacos:x-common-edge.yml?group=${NACOS_GROUP:X}&refreshEnabled=true
+      - optional:nacos:${spring.application.name}.yml?group=${NACOS_GROUP:X}&refreshEnabled=true
+  cloud:
+    nacos:
+      config:
+        enabled: true
+        # 保持配置中心可覆盖本地 application-*.yml 的部署参数。
+        preference: REMOTE
+        # 与云端一致：一个 NACOS_SERVERS 直接给 host:port，不再拆成 ip/port 两个键。
+        server-addr: ${NACOS_SERVERS:127.0.0.1:8848}
+        username: ${NACOS_USERNAME:nacos}
+        # 不设默认值：缺了立即启动失败，避免静默连到某个默认环境的配置中心。
+        password: ${NACOS_PASSWORD}
+        # 边缘端各环境 namespace 都是独立 ID，没有可通用的值，空值即 public。
+        namespace: ${NACOS_NAMESPACE:}
+        group: ${NACOS_GROUP:X}
+        file-extension: yml
+      discovery:
+        username: ${NACOS_USERNAME:nacos}
+        password: ${NACOS_PASSWORD}
+        server-addr: ${NACOS_SERVERS:127.0.0.1:8848}
+        namespace: ${NACOS_NAMESPACE:}
+        # 未单独给发现组时回落到配置组，保证云边同一套参数下注册与订阅同组。
+        group: ${NACOS_DISCOVERY_GROUP:${NACOS_GROUP:X}}
+        metadata: # 元数据，用于权限服务实时获取各个服务的所有接口
+          management.context-path: ${server.servlet.context-path:}${spring.mvc.servlet.path:}${management.endpoints.web.base-path:}
+  jackson:
+    deserialization:
+      # Jackson 3 的 FAIL_ON_NULL_FOR_PRIMITIVES 默认 true（Jackson 2 为 false），
+      # 显式 null 传给原始类型字段（int/boolean 等 34 处）会 400，保持旧行为需关闭
+      fail-on-null-for-primitives: false
+  servlet:
+    multipart:
+      # 旧公共配置 200MB/200MB，新公共配置删除后掉到 Boot 默认 1MB/10MB，文件上传会直接 413
+      max-file-size: 200MB
+      max-request-size: 200MB
+  messages:
+    basename: i18n/messages_meos  # 业务独立语言包；框架自动追加 i18n/messages，避免同名资源相互遮蔽
+    encoding: UTF-8
+  profiles:
+    include:
+      - paas
+      - db
+      - redis
+      - knife4j
+      - xxljob
+      - kafka
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 10
+        queue-capacity: 50
+        keep-alive: 120s
+      shutdown:
+        await-termination: true
+        await-termination-period: 30s
+      thread-name-prefix: apc-task
+
+# 引擎图标host,需要修改为对应环境host
+# 键名跟公共配置对齐：x-common-edge.yml 里配的是 inner-url.paas.paas-filetransfer.service
+system:
+  legend:
+    icon:
+      host: ${inner-url.paas.paas-filetransfer.service}/downloadFromDB/
+# 图标 host：minio 已换成 rustFS，直接引用公共配置的 rustFS.url
+edge:
+  graph:
+    pic:
+      host: ${inner-url.paas.paas-datatransfer.service}/downloadFile?fileURL=${rustFS.url}
+
+# 边缘端异常事件服务
+persagy.service-name.exp: yiheng-server-edge
+
+# 风险事件配置
+persagy.service-name.yiheng-compute: yiheng-compute-server-edge
+
+# 弱电系统关系配置
+weak-power:
+  # 最大层级深度限制
+  max-hierarchy-depth: 10
+  # 动态关系配置
+  relations:
+    - master: "服务器"
+      master-code: "WEICSV"
+      graph-type: "WENetwork"
+      edge-type: "Normal"
+      slave-types:              # to端可能出现的所有类型
+        - "服务器"
+        - "网关"
+        - "DDC直接数字控制器"
+        - "PLC可编程逻辑控制器"
+        - "数据采集器"
+        - "各类传感器"
+      remark: ~
+    - master: "网关"
+      master-code: "WENCGW"
+      graph-type: "WENetwork"
+      edge-type: "Normal"
+      slave-types:
+        - "传感器等"
+        - "服务器"
+        - "控制器"
+        - "采集器"
+      remark: ~
+    - master: "DDC直接数字控制器"
+      master-code: "WEFCDD"
+      graph-type: "MechCtrl"
+      edge-type: "EqCtrl"
+      slave-types:
+        - "末端冷机等设备实例"
+      remark: "两种关系都需要查询，结果取并集"
+    - master: "DDC直接数字控制器"
+      master-code: "WEFCDD"
+      graph-type: "WENetwork"
+      edge-type: "Normal"
+      slave-types:
+        - "各类传感器"
+        - "电水表"
+        - "服务器网关等"
+      remark: "两种关系都需要查询，结果取并集"
+    - master: "PLC可编程逻辑控制器"
+      master-code: "WEFCPL"
+      graph-type: "MechCtrl"
+      edge-type: "EqCtrl"
+      slave-types:
+        - "水泵等设备实例等"
+      remark: "两种关系都需要查询，结果取并集"
+    - master: "PLC可编程逻辑控制器"
+      master-code: "WEFCPL"
+      graph-type: "WENetwork"
+      edge-type: "Normal"
+      slave-types:
+        - "各类传感器"
+        - "服务器网关等"
+      remark: ~
+    - master: "数据采集器"
+      master-code: "WEFCDC"
+      graph-type: "WENetwork"
+      edge-type: "Normal"
+      slave-types:
+        - "各类传感器"
+        - "服务器网关等"
+      remark: ~
+
+  # 中间设备类型（需要继续查询的设备）
+  intermediate-device-types:
+    - "WEICSV"  # 服务器
+    - "WENCGW"  # 网关
+    - "WEFCDD"  # DDC直接数字控制器
+    - "WEFCPL"  # PLC可编程逻辑控制器
+    - "WEFCDC"  # 数据采集器

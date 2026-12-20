@@ -128,7 +128,7 @@ SSE 策略异步执行使用 `asyncSSEExecutor`：
 | `executor.pool.sse.queueCapacity` | `1024` |
 | `executor.pool.sse.keepAliveSeconds` | `300` |
 
-边缘端 `bootstrap.yml` 当前配置为：
+边缘端 `application.yml` 当前配置为：
 
 | 配置 | 值 |
 | --- | --- |
