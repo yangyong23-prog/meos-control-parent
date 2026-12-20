@@ -3,6 +3,8 @@ package com.persagy.apccontrol.basic.sse;
 import cn.hutool.core.collection.CollUtil;
 import com.baomidou.mybatisplus.core.toolkit.CollectionUtils;
 import com.baomidou.mybatisplus.core.toolkit.IdWorker;
+import com.persagy.apccontrol.basic.opt.OptSseKeepalive;
+import com.persagy.apccontrol.basic.opt.OptSsePushDedupe;
 import com.persagy.apccontrol.basic.sse.annotation.SsePollingParam;
 import com.persagy.apccontrol.basic.utils.DailyStringCounter;
 import lombok.Getter;
@@ -10,6 +12,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Scope;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Component;
@@ -43,6 +46,10 @@ public class SseEmitters {
     @Qualifier("asyncSSEExecutor")
     private ThreadPoolTaskExecutor asyncSSEExecutor;
 
+    @Lazy
+    @Autowired(required = false)
+    private OptSsePushDedupe optSsePushDedupe;
+
     /**
      * key:   eventId
      * value: 客户端集合
@@ -65,7 +72,8 @@ public class SseEmitters {
      */
     public SseEmitter add(String eventKey, SseSubscribeParam param) {
         sseParamMap.put(eventKey, param);
-        return add(eventKey, new CustomSseEmitter(0L));
+        // opt B9：switch.opt.sseKeepalive 打开时带超时，关闭时为 0L（永不超时）
+        return add(eventKey, new CustomSseEmitter(OptSseKeepalive.emitterTimeout()));
     }
 
     /**
@@ -89,7 +97,11 @@ public class SseEmitters {
         if (emitter == null) {
             return;
         }
-        this.multiEmitters.get(eventKey).remove(emitter);
+        // 16.17：onCompletion / onError / onTimeout 可能先后触发，key 已被清理时不再 NPE
+        CopyOnWriteArrayList<SseEmitter> emitters = this.multiEmitters.get(eventKey);
+        if (emitters != null) {
+            emitters.remove(emitter);
+        }
         if (CollUtil.isEmpty(this.multiEmitters.get(eventKey))) {
             sseParamMap.remove(eventKey);
             multiEmitters.remove(eventKey);
@@ -105,6 +117,10 @@ public class SseEmitters {
      */
     private SseEmitter add(String eventKey, SseEmitter emitter) {
         this.multiEmitters.computeIfAbsent(eventKey, v -> new CopyOnWriteArrayList<>()).add(emitter);
+        // opt B9：新连接必须立即拿到全量数据，清除“无变化不推”的记录
+        if (optSsePushDedupe != null) {
+            optSsePushDedupe.forget(eventKey);
+        }
         log.info("eventKey: {}, Emitter count: {}, key count: {}", eventKey, multiEmitters.get(eventKey).size(), multiEmitters.keySet().size());
         emitter.onCompletion(() -> {
             log.info("eventKey: {}, Emitter completed: {}", eventKey, emitter);

@@ -1,5 +1,9 @@
 package com.persagy.apccontrol.basic.sse.strategy;
 
+import com.persagy.apccontrol.basic.opt.OptMetrics;
+import com.persagy.apccontrol.basic.opt.OptSseCoalescer;
+import com.persagy.apccontrol.basic.opt.OptSsePushDedupe;
+import com.persagy.apccontrol.basic.opt.OptSwitch;
 import cn.hutool.core.collection.CollUtil;
 import com.alibaba.nacos.api.cmdb.pojo.EntityEventType;
 import tools.jackson.core.type.TypeReference;
@@ -13,6 +17,7 @@ import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -44,6 +49,14 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
     @Autowired
     @Qualifier("asyncSSEExecutor")
     private ThreadPoolTaskExecutor asyncSSEExecutor;
+
+    @Lazy
+    @Resource
+    private OptSseCoalescer optSseCoalescer;
+
+    @Lazy
+    @Resource
+    private OptSsePushDedupe optSsePushDedupe;
 
     /**
      * 锁等待和自动释放时间定义
@@ -95,6 +108,17 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
             throw new IllegalArgumentException("projectId and subscribeType must not be null");
         }
 
+        // opt B9（switch.opt.sseCoalesce）：照明等全量重算事件按窗口合并
+        String eventType = getEventType() == null ? null : getEventType().name();
+        if (optSseCoalescer.applies(eventType)
+                && optSseCoalescer.offer(eventType + "|" + projectId + "|" + subscribeType,
+                () -> doOperationNow(projectId, subscribeType))) {
+            return;
+        }
+        doOperationNow(projectId, subscribeType);
+    }
+
+    private void doOperationNow(String projectId, SubscribeTypeEnum subscribeType) {
         // 根据项目ID获取所有订阅者
         Map<String, SseSubscribeParam> eventKeyMap = sseEmitterServer.getEventKeys(projectId, subscribeType);
         if (CollUtil.isEmpty(eventKeyMap)) {
@@ -125,7 +149,7 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
 
         // 异步执行发布事件任务
         eventKeyMap.forEach((eventKey, sseSubscribeParam) -> {
-            if (isSubscribedEventType(sseSubscribeParam)) {
+            if (isSubscribedEventType(sseSubscribeParam) || preFiltered(sseSubscribeParam, condition)) {
                 return;
             }
             asyncSSEExecutor.execute(() -> publishEvent(eventKey, sseSubscribeParam, condition));
@@ -181,7 +205,12 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
             ContextUtil.setTenant(subscriberParam.getGroupCode());
             ContextUtil.setProjectId(subscriberParam.getProjectId());
             // 设置上下文，并执行事件发布逻辑
-            sseEmitterServer.publishEvent(eventKey, getSseEmitterObject(subscriberParam));
+            SseEmitterObject object = getSseEmitterObject(subscriberParam);
+            // opt B9（switch.opt.ssePushDedupe）：内容未变化且未到兜底时间不推
+            if (object != null && optSsePushDedupe.shouldSkip(eventKey, String.valueOf(object.getEventType()), object.getData())) {
+                return;
+            }
+            sseEmitterServer.publishEvent(eventKey, object);
         } catch (Exception e) {
             log.error("发布事件失败。Event Key: {}, param:{}", eventKey, subscriberParam, e);
         } finally {
@@ -284,7 +313,7 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
 
         // 异步执行发布事件任务
         eventKeyMap.forEach((eventKey, sseSubscribeParam) -> {
-            if (isSubscribedEventType(sseSubscribeParam)) {
+            if (isSubscribedEventType(sseSubscribeParam) || preFiltered(sseSubscribeParam, condition)) {
                 return;
             }
             asyncSSEExecutor.execute(() -> publishEvent(eventKey, sseSubscribeParam, condition));
@@ -319,6 +348,34 @@ public abstract class AbstractSseEventStrategyTemplate implements SseEventStrate
     protected SseEmitterObject getSseEmitterObject(SseSubscribeParam param, Object condition) {
         log.error("实现类未重写，不支持改方法调用");
         return null;
+    }
+
+    /**
+     * opt B9（switch.opt.ssePreFilter）：提交线程池前判断该订阅者是否一定收不到这条消息。
+     * 子类只在结论确定时返回 true（与 getSseEmitterObject 会返回 null 的条件一致），默认不过滤。
+     *
+     * @param param     订阅参数
+     * @param condition 触发条件
+     * @return true 表示跳过，不提交计算任务
+     */
+    protected boolean skipBeforeCompute(SseSubscribeParam param, Object condition) {
+        return false;
+    }
+
+    private boolean preFiltered(SseSubscribeParam param, Object condition) {
+        if (!OptSwitch.on(OptSwitch.SSE_PRE_FILTER)) {
+            return false;
+        }
+        try {
+            boolean skip = skipBeforeCompute(param, condition);
+            if (skip) {
+                OptMetrics.inc("sse.preFiltered");
+            }
+            return skip;
+        } catch (Exception e) {
+            // 判断出错时按原逻辑提交，由计算阶段处理
+            return false;
+        }
     }
 
     /**
