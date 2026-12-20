@@ -5,6 +5,7 @@ import com.persagy.apccontrol.basic.config.NacosSwitchConfig;
 import com.persagy.apccontrol.basic.config.xxljob.XxlJobConfig;
 import com.persagy.apccontrol.basic.config.xxljob.XxlJobService;
 import com.persagy.apccontrol.basic.config.xxljob.XxlJobVo;
+import com.persagy.apccontrol.basic.opt.OptEdgeScope;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
 import com.persagy.apccontrol.config.SystemInitService;
 import com.xxl.job.core.constant.ExecutorBlockStrategyEnum;
@@ -64,8 +65,10 @@ public class InitXxlJob implements SystemInitService {
 
         //重新创建任务
         List<XxlJobVo> list = ListUtil.toList();
-        // meos-ai 平台无上游服务，蓄冷蓄热历史存储任务在注册时即排除（不注册），而非执行时跳过
-        if (!Boolean.TRUE.equals(nacosSwitchConfig.getMeosAi())) {
+        // meos-ai 平台无上游服务，蓄冷蓄热历史存储任务在注册时即排除（不注册），而非执行时跳过；
+        // opt：边缘盒子不部署 ai-au（switch.opt.edgeNoAiAu=true）时同样不注册，
+        // 已存在的任务会被下面的 removeJob(list) 当作“不在列表中”删除
+        if (!Boolean.TRUE.equals(nacosSwitchConfig.getMeosAi()) && !OptEdgeScope.noAiAu()) {
             list.add(new XxlJobVo(LocaleMessageUtil.getMessage("key_7050bf83c2e24116a819c1bc5795282e"), "0 5 0 * * ?", "historyStorageHandler"
                     , ExecutorBlockStrategyEnum.DISCARD_LATER, ""));
         }

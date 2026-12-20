@@ -5,6 +5,8 @@ import cn.hutool.core.util.ObjectUtil;
 import cn.hutool.core.util.StrUtil;
 import com.alibaba.fastjson.JSONObject;
 import com.google.common.collect.Lists;
+import com.persagy.apccontrol.basic.opt.OptTwinResponses;
+import com.persagy.apccontrol.basic.outside.feign.model.response.CustomerResponse;
 import com.persagy.apccontrol.basic.config.ProjectCfg;
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;
 import com.persagy.apccontrol.basic.model.dto.QueryTwinDataDTO;
@@ -20,12 +22,16 @@ import com.persagy.apccontrol.basic.outside.feign.model.param.rwd.common.DtpRwdC
 import com.persagy.apccontrol.basic.outside.feign.service.DtpTwinClientService;
 import com.persagy.apccontrol.basic.utils.BeanUtil;
 import com.persagy.apccontrol.basic.utils.i18n.LocaleMessageUtil;
+import com.persagy.apccontrol.opt.OptHubTwinReader;
+import com.persagy.apccontrol.opt.OptRealtimeTwinReader;
+import com.persagy.apccontrol.opt.OptTwinWriteGuard;
 import com.persagy.apccontrol.outside.feign.DtpTwinClient;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.enums.ResponseCode;
 import com.persagy.framework.common.exception.BusinessException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.collections4.CollectionUtils;
+import org.springframework.context.annotation.Lazy;
 import org.jspecify.annotations.NonNull;
 import org.springframework.stereotype.Service;
 
@@ -53,6 +59,21 @@ public class DtpTwinClientServiceImpl implements DtpTwinClientService, BaseFeign
     @Resource
     private DtpTwinClient dtpTwinClient;
 
+    /** opt 分支 B2（switch.opt.realtimeCacheRead）：当前值查询先读共享缓存 */
+    @Lazy
+    @Resource
+    private OptRealtimeTwinReader optRealtimeTwinReader;
+
+    /** opt 孪生数据源切换（switch.opt.twinSource）：当前值改读 meos-hub */
+    @Lazy
+    @Resource
+    private OptHubTwinReader optHubTwinReader;
+
+    /** opt 分支 B8：壳配置定时同步只写差量 */
+    @Lazy
+    @Resource
+    private OptTwinWriteGuard optTwinWriteGuard;
+
     /**
      * @author wxf
      * @description 用于统一记录IOT数据供前端计算过期时间
@@ -77,6 +98,17 @@ public class DtpTwinClientServiceImpl implements DtpTwinClientService, BaseFeign
 
     @Override
     public List<DtpTwinIotData> queryTwinDataOnMoment(String groupCode, String projectId, String userId, QueryTwinDataDTO queryTwinDataDTO) {
+        if (optRealtimeTwinReader.handles(queryTwinDataDTO)) {
+            List<DtpTwinIotData> content = optRealtimeTwinReader.query(queryTwinDataDTO,
+                    dto -> queryTwinDataOnMomentFromSource(groupCode, projectId, userId, dto));
+            handleTwinDataOnMoment(content);
+            return content;
+        }
+        if (optHubTwinReader.handles(queryTwinDataDTO)) {
+            List<DtpTwinIotData> content = queryTwinDataOnMomentFromSource(groupCode, projectId, userId, queryTwinDataDTO);
+            handleTwinDataOnMoment(content);
+            return content;
+        }
         try {
             // log.info("查看当前反馈孪生:"+ JSONObject.toJSONString(queryTwinDataDTO));
             DtpTwinR<DtpTwinIotData> dtpTwinIotDataDtpTwinR = dtpTwinClient.queryTwinDataOnMoment(groupCode, projectId, userId, queryTwinDataDTO);
@@ -84,6 +116,36 @@ public class DtpTwinClientServiceImpl implements DtpTwinClientService, BaseFeign
                 List<DtpTwinIotData> content = dtpTwinIotDataDtpTwinR.getContent();
                 handleTwinDataOnMoment(content);
                 return content;
+            }
+        } catch (Exception e) {
+            throw new BusinessException(ResponseCode.USER_ERROR_A0400.getCode(), LocaleMessageUtil.getMessage("key_0f41958a07e54e9d8e64a0a967358e71"));
+        }
+        return Lists.newArrayList();
+    }
+
+    /**
+     * opt 孪生数据源切换：按 switch.opt.twinSource 取当前值（twin 原样调 dtp-twin；verify 返回 dtp-twin 并与 meos-hub 比对；
+     * hub 改读 meos-hub）。meos-hub 调用失败与 dtp-twin 失败同样抛业务异常。
+     */
+    private List<DtpTwinIotData> queryTwinDataOnMomentFromSource(String groupCode, String projectId, String userId, QueryTwinDataDTO queryTwinDataDTO) {
+        try {
+            return optHubTwinReader.fetch(queryTwinDataDTO, dto -> queryTwinDataOnMomentFromTwin(groupCode, projectId, userId, dto));
+        } catch (BusinessException e) {
+            throw e;
+        } catch (Exception e) {
+            log.error("[opt] 查询 meos-hub 孪生当前值失败", e);
+            throw new BusinessException(ResponseCode.USER_ERROR_A0400.getCode(), LocaleMessageUtil.getMessage("key_0f41958a07e54e9d8e64a0a967358e71"));
+        }
+    }
+
+    /**
+     * opt 分支 B2：与 queryTwinDataOnMoment 原逻辑相同、但不做前端过期提示记录的 Twin 调用，供缓存回源和双读校验使用。
+     */
+    private List<DtpTwinIotData> queryTwinDataOnMomentFromTwin(String groupCode, String projectId, String userId, QueryTwinDataDTO queryTwinDataDTO) {
+        try {
+            DtpTwinR<DtpTwinIotData> r = dtpTwinClient.queryTwinDataOnMoment(groupCode, projectId, userId, queryTwinDataDTO);
+            if (r != null && r.getIsSuccess()) {
+                return r.getContent() == null ? Lists.newArrayList() : r.getContent();
             }
         } catch (Exception e) {
             throw new BusinessException(ResponseCode.USER_ERROR_A0400.getCode(), LocaleMessageUtil.getMessage("key_0f41958a07e54e9d8e64a0a967358e71"));
@@ -110,6 +172,21 @@ public class DtpTwinClientServiceImpl implements DtpTwinClientService, BaseFeign
             return;
         }
         insert(false, LocaleMessageUtil.getMessage("key_b29f91f5b39b4e6aa296018c3e1e35fa"), params, () -> dtpTwinClient.autoCommandBatchSend(params));
+    }
+
+    /**
+     * opt B8：同 {@link #autoCommandBatchSend}（同样的错误日志、不抛 FeignException），但返回是否成功。
+     */
+    @Override
+    public boolean autoCommandBatchSendChecked(@NonNull List<DtpTwinAutoBatchSendDTO> params) {
+        if (CollectionUtils.isEmpty(params)) {
+            return true;
+        }
+        CustomerResponse<Object> response = baseOperation(false, getGroupCode(), getProjectId(),
+                LocaleMessageUtil.getMessage("key_6cc5c1e16b074d669b45cdbd4f5a5d91"),
+                LocaleMessageUtil.getMessage("key_b29f91f5b39b4e6aa296018c3e1e35fa"), params,
+                () -> dtpTwinClient.autoCommandBatchSend(params));
+        return OptTwinResponses.succeeded(response == null, response == null ? null : response.getUndefinedProperties());
     }
 
     @Override
@@ -163,37 +240,50 @@ public class DtpTwinClientServiceImpl implements DtpTwinClientService, BaseFeign
 
     @Override
     public void saveList(List<JSONObject> paramList) {
-        this.dtpTwinClient.saveList(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("conf", "saveList", paramList,
+                () -> this.dtpTwinClient.saveList(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void saveClassConfs(List<JSONObject> paramList) {
-        this.dtpTwinClient.saveClassConfs(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("classConf", "saveClassConfs", paramList,
+                () -> this.dtpTwinClient.saveClassConfs(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void deleteByClassConf(List<JSONObject> paramList) {
-        this.dtpTwinClient.deleteByClassConf(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("classConf", "deleteByClassConf", paramList,
+                () -> this.dtpTwinClient.deleteByClassConf(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void saveExclusions(List<JSONObject> paramList) {
-        this.dtpTwinClient.saveExclusions(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("conf", "saveExclusions", paramList,
+                () -> this.dtpTwinClient.saveExclusions(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void deleteByConf(List<JSONObject> paramList) {
-        this.dtpTwinClient.deleteByConf(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("conf", "deleteByConf", paramList,
+                () -> this.dtpTwinClient.deleteByConf(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void saveStartIntervals(List<JSONObject> paramList) {
-        this.dtpTwinClient.saveStartIntervals(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList);
+        // opt B8：定时同步内且 switch.opt.twinWriteDiff 打开时只写变化，否则原样调用
+        optTwinWriteGuard.write("conf", "saveStartIntervals", paramList,
+                () -> this.dtpTwinClient.saveStartIntervals(projectCfg.getGroupCode(), projectCfg.getProjectId(), paramList));
     }
 
     @Override
     public void reviseObjectInSys(JSONObject param) {
-        this.dtpTwinClient.reviseObjectInSys(projectCfg.getGroupCode(), projectCfg.getProjectId(), param);
+        optTwinWriteGuard.write("revise", "reviseObjectInSys", Collections.singletonList(param),
+                () -> this.dtpTwinClient.reviseObjectInSys(projectCfg.getGroupCode(), projectCfg.getProjectId(), param));
     }
 
 

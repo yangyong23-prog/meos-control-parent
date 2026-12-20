@@ -9,12 +9,14 @@ import com.persagy.apccontrol.basic.model.entity.RcRunningLog;
 import com.persagy.apccontrol.basic.model.entity.RunningLog;
 import com.persagy.apccontrol.config.properties.MysqlCfgProperties;
 import com.persagy.apccontrol.model.vo.PaasDataCacheVo;
+import com.persagy.apccontrol.opt.OptRunningLogUploader;
 import com.persagy.apccontrol.outside.feign.PaasDatatransferClient;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.util.json.JsonUtils;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 import java.time.LocalDateTime;
@@ -43,6 +45,11 @@ public class PaasDatatransferServer {
 
     @Autowired
     private PaasDatatransferClient paasDatatransferClient;
+
+    /** opt 分支 B1：switch.opt.runningLogQueue 打开时运行日志改为入本地队列异步合批发送 */
+    @Lazy
+    @Autowired(required = false)
+    private OptRunningLogUploader optRunningLogUploader;
 
     /**
      * 主库名（含 Nacos 环境后缀），与 JDBC URL、租户库前缀同源；
@@ -270,6 +277,10 @@ public class PaasDatatransferServer {
         if (runningLog != null) {
             try {
                 PaasDataCacheVo kafkaMessage = getKafkaMessage(ContextUtil.getGroupCode(), runningLog, this.mysqlCfgProperties.getDatabase().getTenantCaseSensitive());
+                if (optRunningLogUploader != null && optRunningLogUploader.enabled()) {
+                    optRunningLogUploader.offer(Lists.newArrayList(kafkaMessage));
+                    return;
+                }
                 this.paasDatatransferClient.sendDataToKafka(Lists.newArrayList(kafkaMessage));
             } catch (Exception e) {
                 log.error("运行日志云边同步异常，异常数据: {}", JsonUtils.toJson(runningLog), e);
@@ -282,6 +293,12 @@ public class PaasDatatransferServer {
             try {
                 //先删除
                 PaasDataCacheVo kafkaMessageDelete = getKafkaMessageDelete(ContextUtil.getGroupCode(), runningLog, this.mysqlCfgProperties.getDatabase().getTenantCaseSensitive());
+                if (optRunningLogUploader != null && optRunningLogUploader.enabled()) {
+                    // 先删后增两条按顺序入队，由单线程按序发送
+                    optRunningLogUploader.offer(Lists.newArrayList(kafkaMessageDelete,
+                            getKafkaMessage(ContextUtil.getGroupCode(), runningLog, this.mysqlCfgProperties.getDatabase().getTenantCaseSensitive())));
+                    return;
+                }
                 this.paasDatatransferClient.sendDataToKafka(Lists.newArrayList(kafkaMessageDelete));
                 //新增
                 PaasDataCacheVo kafkaMessage = getKafkaMessage(ContextUtil.getGroupCode(), runningLog, this.mysqlCfgProperties.getDatabase().getTenantCaseSensitive());

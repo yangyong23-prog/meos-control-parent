@@ -1,6 +1,7 @@
 package com.persagy.apccontrol.basic.controller;
 
 import com.persagy.apccontrol.basic.config.cache.LocalContextStorage;
+import com.persagy.apccontrol.basic.opt.OptSseKeepalive;
 import com.persagy.apccontrol.basic.sse.SseEmitterObject;
 import com.persagy.apccontrol.basic.sse.SseEmitterServer;
 import com.persagy.apccontrol.basic.sse.SseEmitters;
@@ -10,6 +11,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
@@ -39,6 +41,10 @@ public class SseEmitterController {
     @Autowired
     private SseEmitters sseEmitters;
 
+    @Lazy
+    @Autowired
+    private OptSseKeepalive optSseKeepalive;
+
     @GetMapping(path = "/sse/subscribe", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public SseEmitter addClient(@Validated @ModelAttribute SseSubscribeParam param) {
         param.setGroupCode(ContextUtil.getGroupCode());
@@ -50,6 +56,14 @@ public class SseEmitterController {
     public SseEmitter multiSubscribe(@Validated @RequestBody List<SseSubscribeParam> params) {
         params.forEach(p -> p.setRemoveDefaultIpType(LocalContextStorage.isRemoveDefaultIpType()));
         return sseEmitterServer.addMulti(params);
+    }
+
+    /**
+     * opt B9：客户端保活。eventKey 为连接建立时 EVENT_ID 事件里的值；switch.opt.sseKeepalive 关闭时为空操作。
+     */
+    @GetMapping(path = "/sse/ping")
+    public void ping(@RequestParam("eventKey") String eventKey) {
+        optSseKeepalive.ping(eventKey);
     }
 
     @PostMapping(path = "/sse/send")

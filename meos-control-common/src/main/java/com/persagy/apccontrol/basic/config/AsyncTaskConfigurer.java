@@ -2,6 +2,7 @@ package com.persagy.apccontrol.basic.config;
 
 import com.alibaba.ttl.TtlRunnable;
 import com.persagy.apccontrol.basic.executor.log.LogExecutor;
+import com.persagy.apccontrol.basic.opt.OptRejectedExecutionHandler;
 import com.persagy.framework.common.context.ContextUtil;
 import com.persagy.framework.common.context.ThreadLocalParam;
 import org.apache.commons.lang3.tuple.Pair;
@@ -44,7 +45,11 @@ public class AsyncTaskConfigurer implements AsyncConfigurer {
 
     private static final String LOG_TAG = "异步任务";
 
-    public static final RejectedExecutionHandler REJECTED_EXECUTION_HANDLER = new ThreadPoolExecutor.CallerRunsPolicy();
+    /**
+     * 默认 CallerRuns；opt 分支 B0：switch.opt.asyncDiscardOnFull=true 时改为丢弃并计数
+     */
+    public static final RejectedExecutionHandler REJECTED_EXECUTION_HANDLER =
+            new OptRejectedExecutionHandler(new ThreadPoolExecutor.CallerRunsPolicy());
 
     @Autowired
     private TaskExecutionProperties properties;
@@ -63,30 +68,37 @@ public class AsyncTaskConfigurer implements AsyncConfigurer {
             ThreadLocalParam context = ContextUtil.getContextOrNull();
             ThreadLocalParam snapshot = context == null ? null : context.copy();
             Map<String, String> submittedMdc = MDC.getCopyOfContextMap();
-            Runnable captured = Objects.requireNonNull(TtlRunnable.get(() -> {
-                // TTL 默认按引用捕获；复制框架上下文，避免任务修改调用方对象。
-                if (snapshot == null) {
-                    ContextUtil.remove();
-                } else {
-                    ContextUtil.setContext(snapshot.copy());
-                }
-                if (submittedMdc == null) {
-                    MDC.clear();
-                } else {
-                    MDC.setContextMap(submittedMdc);
-                }
-                runnable.run();
-            }));
-            return () -> {
-                Map<String, String> previousMdc = MDC.getCopyOfContextMap();
-                try {
-                    captured.run();
-                } finally {
-                    // MDC 不是 TTL；必须在 TTL 自身的 trace 清理完成后恢复。
-                    if (previousMdc == null) {
+            // opt：用具名包装类（而不是 lambda），拒绝策略需要拆包看到原始任务，判断是否有人在等它完成
+            Runnable captured = Objects.requireNonNull(TtlRunnable.get(new OptRejectedExecutionHandler.WrappedRunnable(runnable) {
+                @Override
+                public void run() {
+                    // TTL 默认按引用捕获；复制框架上下文，避免任务修改调用方对象。
+                    if (snapshot == null) {
+                        ContextUtil.remove();
+                    } else {
+                        ContextUtil.setContext(snapshot.copy());
+                    }
+                    if (submittedMdc == null) {
                         MDC.clear();
                     } else {
-                        MDC.setContextMap(previousMdc);
+                        MDC.setContextMap(submittedMdc);
+                    }
+                    runnable.run();
+                }
+            }));
+            return new OptRejectedExecutionHandler.WrappedRunnable(captured) {
+                @Override
+                public void run() {
+                    Map<String, String> previousMdc = MDC.getCopyOfContextMap();
+                    try {
+                        captured.run();
+                    } finally {
+                        // MDC 不是 TTL；必须在 TTL 自身的 trace 清理完成后恢复。
+                        if (previousMdc == null) {
+                            MDC.clear();
+                        } else {
+                            MDC.setContextMap(previousMdc);
+                        }
                     }
                 }
             };

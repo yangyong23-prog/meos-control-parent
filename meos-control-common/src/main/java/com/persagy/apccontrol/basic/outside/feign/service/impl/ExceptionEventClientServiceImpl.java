@@ -1,5 +1,6 @@
 package com.persagy.apccontrol.basic.outside.feign.service.impl;
 
+import com.persagy.apccontrol.basic.opt.OptEdgeScope;
 import com.persagy.apccontrol.basic.config.NacosSwitchConfig;
 import com.persagy.apccontrol.basic.outside.feign.client.DangerEventClient;
 import com.persagy.apccontrol.basic.outside.feign.model.param.exceptionevent.DangerEventQueryParam;
@@ -38,6 +39,11 @@ public class ExceptionEventClientServiceImpl implements ExceptionEventClientServ
 
     @Override
     public List<DangerEventInstance> listDangerEvent(@NonNull DangerEventQueryParam param) throws FeignException {
+        if (OptEdgeScope.noYiheng()) {
+            // opt（switch.opt.edgeNoYiheng）：边缘盒子已无 yiheng 风险事件服务
+            return new ArrayList<>();
+        }
+
         // meos-ai 平台无异常/风险事件服务，屏蔽查询
         if (Boolean.TRUE.equals(nacosSwitchConfig.getMeosAi())) {
             return new ArrayList<>();
@@ -48,6 +54,9 @@ public class ExceptionEventClientServiceImpl implements ExceptionEventClientServ
 
     @Override
     public List<DangerInstanceTreeResponse> listDangerInstanceTree(DangerInstanceTreeQueryParam param) {
+        if (OptEdgeScope.noYiheng()) {
+            return new ArrayList<>();
+        }
         // meos-ai 平台无异常/风险事件服务，屏蔽查询
         if (Boolean.TRUE.equals(nacosSwitchConfig.getMeosAi())) {
             return new ArrayList<>();
@@ -61,4 +70,4 @@ public class ExceptionEventClientServiceImpl implements ExceptionEventClientServ
     public String logTag() {
         return LOG_TAG;
     }
-}
+}
